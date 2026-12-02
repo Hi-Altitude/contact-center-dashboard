@@ -5244,8 +5244,10 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   /* On narrow viewports the expand modal caps at 95vw, which is no wider than the card itself —
      expanding shrinks the chart instead of enlarging it. Hide the expand affordance there. */
   @media (max-width: 700px) { [data-expand-btn] { display: none !important; } }
-  /* Executive Summary cards: a 2x2 grid (graded cards on top), or one column when there isn't room for two. */
-  @media (max-width: 1099px) { [data-exec-cards] { grid-template-columns: 1fr !important; row-gap: 20px !important; } [data-exec-cards] > div { grid-row: auto !important; display: flex !important; flex-direction: column; } }
+  /* Executive Summary cards: four across in Summary View so nothing sits below the fold (two across in Detailed View,
+     whose per-channel rows need the width); two across below 1280px, one column below 760px. */
+  @media (max-width: 1279px) { [data-exec-cards] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  @media (max-width: 759px) { [data-exec-cards] { grid-template-columns: 1fr !important; row-gap: 20px !important; } [data-exec-cards] > div { grid-row: auto !important; display: flex !important; flex-direction: column; } [data-exec-dots] { gap: 14px !important; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -7550,16 +7552,17 @@ a:hover{color:var(--ink-deep);}
 
 <sc-if value="{{ showExecSummary }}" hint-placeholder-val="{{ false }}">
 <div style="height:100vh;overflow-y:auto;background:var(--cream);font-family:'Lato',sans-serif;box-sizing:border-box;">
-  <div style="max-width:1400px;margin:0 auto;padding:36px 48px 60px;">
+  <div style="max-width:1560px;margin:0 auto;padding:36px 48px 60px;">
 
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
       <div style="min-width:0;flex:1 1 380px;">
         <span sc-camel-on-click="{{ backToDashboardFromExec }}" style="cursor:pointer;display:inline-block;font:700 12px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">← Full Dashboard</span>
-        <div style="font:600 30px/1.15 'Playfair Display';color:var(--sage-deep);white-space:nowrap;">How is the Contact Center doing?</div>
+        <div style="font:600 30px/1.15 'Playfair Display';color:var(--sage-deep);">How is the Contact Center doing?</div>
         <div style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px;border-radius:16px;background:var(--sage-tint);">
           <span style="font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--sage-deep);">Data shown:</span>
           <span style="font:700 15px/1 'Lato';color:var(--sage-deep);">{{ execPeriodLabel }}</span>
         </div>
+        <sc-if value="{{ execHasLagNote }}" hint-placeholder-val="{{ false }}"><div style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:8px;max-width:520px;">{{ execLagNote }}</div></sc-if>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex-shrink:0;">
       <div style="background:var(--card);border:2px solid var(--sage-deep);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;">
@@ -7603,28 +7606,32 @@ a:hover{color:var(--ink-deep);}
       </div>
     </div>
 
-    <div style="margin-top:24px;background:{{ goalsBannerBg }};border-radius:14px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+    <div style="margin-top:24px;background:{{ goalsBannerBg }};border-radius:14px;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:18px;">
         <div style="width:44px;height:44px;border-radius:50%;background:{{ goalsBannerIconBg }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 22px/1 'Lato';flex-shrink:0;">{{ goalsBannerIcon }}</div>
         <div>
           <div style="font:700 24px/1.15 'Lato';letter-spacing:.02em;text-transform:uppercase;color:var(--ink);">{{ goalsBannerLabel }}</div>
-          <div style="font:400 14px/1.2 'Lato';color:var(--muted);margin-top:2px;">{{ execPeriodLabel }} results</div>
+          <div style="font:400 15px/1.3 'Lato';color:var(--ink);margin-top:3px;">{{ execBannerDetail }}</div>
         </div>
       </div>
-      <div style="text-align:right;flex-shrink:0;">
-        <div style="font:600 40px/1 'Playfair Display';color:var(--sage-deep);">{{ goalsMet }}/{{ goalsTotal }}</div>
-        <div style="font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);">Goals Met</div>
+      <div data-exec-dots="" style="display:flex;gap:22px;flex-shrink:0;">
+        <sc-for list="{{ execStatusDots }}" as="d" hint-placeholder-count="4">
+          <div title="{{ d.tip }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px;cursor:default;">
+            <div style="width:30px;height:30px;border-radius:50%;background:{{ d.bg }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 'Lato';">{{ d.icon }}</div>
+            <div style="font:700 11px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--ink);white-space:nowrap;">{{ d.label }}</div>
+          </div>
+        </sc-for>
       </div>
     </div>
 
-    <div data-exec-cards="" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 20px;margin-top:20px;">
+    <div data-exec-cards="" style="display:grid;grid-template-columns:repeat({{ execCardCols }},minmax(0,1fr));gap:20px 16px;margin-top:20px;">
 
-      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;">
         <div data-exec-row="top">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:60px;">
           <div>
-            <div style="font:700 15px/1.2 'Lato';letter-spacing:.04em;text-transform:uppercase;color:var(--sage-deep);">Customer Satisfaction (CSAT)</div>
-            <div style="font:400 15px/1.3 'Lato';color:var(--muted);margin-top:4px;">Customer survey results &middot; all channels, AI and agents combined</div>
+            <div style="font:700 15px/1.2 'Lato';letter-spacing:.04em;text-transform:uppercase;color:var(--sage-deep);">Customer Satisfaction</div>
+            <div style="font:400 15px/1.3 'Lato';color:var(--muted);margin-top:4px;">CSAT &middot; survey results, all channels, AI and agents</div>
           </div>
           <div style="width:32px;height:32px;border-radius:50%;background:{{ csatIconBg }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 16px/1 'Lato';flex-shrink:0;">{{ csatGoalMetIcon }}</div>
         </div>
@@ -7636,11 +7643,12 @@ a:hover{color:var(--ink-deep);}
         </div>
         <div data-exec-row="gauge">
         <sc-if value="{{ csatGauge.has }}" hint-placeholder-val="{{ true }}">
-        <div style="width:100%;max-width:300px;margin:18px auto 0;">
+        <div style="width:100%;max-width:230px;margin:14px auto 0;">
           <div style="position:relative;">
             <svg viewBox="0 0 220 128" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
               <defs>
                 <pattern id="gh-bad-csat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6E4E1"></rect><rect width="3" height="6" fill="#AF4848"></rect></pattern>
+                <pattern id="gh-near-csat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6EBD9"></rect><rect width="3" height="6" fill="#B9852F"></rect></pattern>
                 <pattern id="gh-good-csat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E8EFE6"></rect><rect width="3" height="6" fill="#5F7D5E"></rect></pattern>
               </defs>
               <path d="M24 118 A86 86 0 0 1 196 118" fill="none" style="stroke:#EFE9DE;stroke-width:10;"></path>
@@ -7698,7 +7706,7 @@ a:hover{color:var(--ink-deep);}
         </div>
       </div>
 
-      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;">
         <div data-exec-row="top">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:60px;">
           <div>
@@ -7708,17 +7716,18 @@ a:hover{color:var(--ink-deep);}
           <div style="width:32px;height:32px;border-radius:50%;background:{{ slaIconBg }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 16px/1 'Lato';flex-shrink:0;">{{ slaGoalMetIcon }}</div>
         </div>
         <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:14px;">
-          <span style="font:600 62px/1 'Playfair Display';color:var(--ink);">{{ slaLabel }}</span>
+          <span style="font:600 48px/1 'Playfair Display';color:var(--ink);">{{ slaLabel }}</span>
           <span style="font:700 15px/1.3 'Lato';color:var(--ink);max-width:220px;">of phone, email, chat &amp; SMS contacts were answered on time</span>
         </div>
         </div>
         <div data-exec-row="gauge">
         <sc-if value="{{ slaGauge.has }}" hint-placeholder-val="{{ true }}">
-        <div style="width:100%;max-width:300px;margin:18px auto 0;">
+        <div style="width:100%;max-width:230px;margin:14px auto 0;">
           <div style="position:relative;">
             <svg viewBox="0 0 220 128" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
               <defs>
                 <pattern id="gh-bad-sla" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6E4E1"></rect><rect width="3" height="6" fill="#AF4848"></rect></pattern>
+                <pattern id="gh-near-sla" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6EBD9"></rect><rect width="3" height="6" fill="#B9852F"></rect></pattern>
                 <pattern id="gh-good-sla" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E8EFE6"></rect><rect width="3" height="6" fill="#5F7D5E"></rect></pattern>
               </defs>
               <path d="M24 118 A86 86 0 0 1 196 118" fill="none" style="stroke:#EFE9DE;stroke-width:10;"></path>
@@ -7776,7 +7785,7 @@ a:hover{color:var(--ink-deep);}
         </div>
       </div>
 
-      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;">
         <div data-exec-row="top">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:60px;">
           <div>
@@ -7794,11 +7803,12 @@ a:hover{color:var(--ink-deep);}
         </div>
         <div data-exec-row="gauge">
         <sc-if value="{{ costGauge.has }}" hint-placeholder-val="{{ true }}">
-        <div style="width:100%;max-width:300px;margin:18px auto 0;">
+        <div style="width:100%;max-width:230px;margin:14px auto 0;">
           <div style="position:relative;">
             <svg viewBox="0 0 220 128" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
               <defs>
                 <pattern id="gh-bad-cost" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6E4E1"></rect><rect width="3" height="6" fill="#AF4848"></rect></pattern>
+                <pattern id="gh-near-cost" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6EBD9"></rect><rect width="3" height="6" fill="#B9852F"></rect></pattern>
                 <pattern id="gh-good-cost" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E8EFE6"></rect><rect width="3" height="6" fill="#5F7D5E"></rect></pattern>
               </defs>
               <path d="M24 118 A86 86 0 0 1 196 118" fill="none" style="stroke:#EFE9DE;stroke-width:10;"></path>
@@ -7817,7 +7827,7 @@ a:hover{color:var(--ink-deep);}
         </div>
         </sc-if>
         <sc-if value="{{ costNoBudget }}" hint-placeholder-val="{{ false }}">
-        <div style="margin:18px auto 0;max-width:300px;border:1px dashed var(--line);border-radius:12px;padding:22px 18px;text-align:center;">
+        <div style="margin:14px auto 0;max-width:250px;border:1px dashed var(--line);border-radius:12px;padding:18px 16px;text-align:center;">
           <div style="font:700 12px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);">Budget starts Jan 2027</div>
           <div style="font:400 13px/1.4 'Lato';color:var(--muted);margin-top:8px;">From January this card is graded against the contact center budget. Until then, spend is shown for reference.</div>
         </div>
@@ -7839,12 +7849,12 @@ a:hover{color:var(--ink-deep);}
         </div>
       </div>
 
-      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;">
         <div data-exec-row="top">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:60px;">
           <div>
-            <div style="font:700 15px/1.2 'Lato';letter-spacing:.04em;text-transform:uppercase;color:var(--sage-deep);">Agent Workload per 100 Orders</div>
-            <div style="font:400 15px/1.3 'Lato';color:var(--muted);margin-top:4px;">Conversations a person handled for every 100 orders</div>
+            <div style="font:700 15px/1.2 'Lato';letter-spacing:.04em;text-transform:uppercase;color:var(--sage-deep);">Agent Workload</div>
+            <div style="font:400 15px/1.3 'Lato';color:var(--muted);margin-top:4px;">Conversations a person handled per 100 orders</div>
           </div>
           <div style="width:32px;height:32px;border-radius:50%;background:{{ workloadIconBg }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 16px/1 'Lato';flex-shrink:0;">{{ workloadIcon }}</div>
         </div>
@@ -7857,7 +7867,7 @@ a:hover{color:var(--ink-deep);}
         </div>
         <div data-exec-row="gauge">
         <sc-if value="{{ workloadSpark.has }}" hint-placeholder-val="{{ true }}">
-        <div style="width:100%;max-width:320px;margin:18px auto 0;">
+        <div style="width:100%;max-width:250px;margin:14px auto 0;">
           <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);">&#9660; Lower is better</span></div>
           <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
             <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
@@ -10577,6 +10587,13 @@ class Component extends DCLogic {
     const hasCostBudget = budgetRows.length > 0 && costBudget > 0;
     const costPctOfBudget = hasCostBudget ? costSpendBudgeted / costBudget * 100 : null;
     const goal4 = hasCostBudget && costSpendBudgeted <= costBudget;
+    // Near miss: within NEAR_MISS_PTS of goal (or within that % over budget) shows amber "Just below goal", not red.
+    // Fixed tolerance for every goal and month: a 1-pt CSAT gap is inside the survey's own margin of error.
+    const NEAR_MISS_PTS = 2;
+    const near1 = !goal1 && csatShown != null && csatShown >= csatGoalVal - NEAR_MISS_PTS;
+    const near2 = !goal2 && slaShown != null && slaShown >= slaGoalVal - NEAR_MISS_PTS;
+    const near4 = hasCostBudget && !goal4 && costSpendBudgeted <= costBudget * (1 + NEAR_MISS_PTS / 100);
+    const statusBg = (met, near) => met ? 'var(--sage-deep)' : (near ? '#B9852F' : '#AF4848');
     const costPerOrder = selOrders > 0 && costSpend > 0 ? costSpend / selOrders : null;
     const goalsTotal = 2 + (hasCostBudget ? 1 : 0); // CSAT, service level, and spend vs budget once a budget exists; workload is a trend metric
     const goalsMet = [goal1, goal2].concat(hasCostBudget ? [goal4] : []).filter(g => g === true).length;
@@ -10591,8 +10608,9 @@ class Component extends DCLogic {
     // "Year" mode selects Jan through the latest available month, not a full 12 months whenever
     // the year is still in progress — label it YTD so it isn't mistaken for a completed year.
     if (mode === 'year' && !isCustomSel && isYearIncomplete) periodLabel = latestYear + ' YTD (' + periodLabel + ')';
-    const goalChip = (met) => met ? { icon: '✓', bg: 'var(--sage-tint)', color: 'var(--sage-deep)', label: 'GOAL MET' } : { icon: '!', bg: '#F6E4E1', color: '#AF4848', label: 'BELOW GOAL' };
-    const g1c = goalChip(goal1), g2c = goalChip(goal2), g3c = goalChip(goal3);
+    const goalChip = (met, near) => met ? { icon: '✓', bg: 'var(--sage-tint)', color: 'var(--sage-deep)', label: 'GOAL MET' }
+      : near ? { icon: '!', bg: '#FBF1E7', color: '#8C6A3F', label: 'JUST BELOW GOAL' } : { icon: '!', bg: '#F6E4E1', color: '#AF4848', label: 'BELOW GOAL' };
+    const g1c = goalChip(goal1, near1), g2c = goalChip(goal2, near2), g3c = goalChip(goal3);
     // Goal gauge: a half-dial on a fixed, zoomed-in scale per metric (goal −20 to goal +10 for the
     // percentages; goal +15 to goal −15 for contacts), always oriented so RIGHT = BETTER. Left of the
     // goal tick is the red "below goal" arc, right of it the green "goal met" arc; the stretch between
@@ -10625,16 +10643,18 @@ class Component extends DCLogic {
         gapText: margin === 0 ? 'Met the goal exactly' : (margin > 0 ? 'Beat the goal by ' : 'Missed the goal by ') + n + u,
       };
     };
-    const csatGauge = goalGauge('csat', csatShown, csatGoalVal, false, 'pts');
-    const slaGauge = goalGauge('sla', slaShown, slaGoalVal, false, 'pts');
+    const nearGauge = (g, key, near) => (!near || !g.has) ? g : Object.assign(g, { color: '#B9852F', hatchStroke: 'url(#gh-near-' + key + ')',
+      gapText: g.gapText.replace('Missed the goal by', 'Just below goal, by') });
+    const csatGauge = nearGauge(goalGauge('csat', csatShown, csatGoalVal, false, 'pts'), 'csat', near1);
+    const slaGauge = nearGauge(goalGauge('sla', slaShown, slaGoalVal, false, 'pts'), 'sla', near2);
     const contactsGauge = goalGauge('contacts', contactsPer100, contactsGoalVal, true, '');
     const costGauge = (() => {
       if (!hasCostBudget) return { has: false };
       const g = goalGauge('cost', costPctOfBudget, 100, true, 'pts');
       const diff = costBudget - costSpendBudgeted, pct = Math.abs(Math.round(diff / costBudget * 100));
       return Object.assign(g, { goalText: 'BUDGET', loText: '115% of budget', hiText: '85%',
-        color: diff >= 0 ? 'var(--sage-deep)' : '#AF4848',
-        hatchStroke: 'url(#gh-' + (diff >= 0 ? 'good' : 'bad') + '-cost)',
+        color: diff >= 0 ? 'var(--sage-deep)' : (near4 ? '#B9852F' : '#AF4848'),
+        hatchStroke: 'url(#gh-' + (diff >= 0 ? 'good' : (near4 ? 'near' : 'bad')) + '-cost)',
         gapText: Math.round(diff) === 0 ? 'Exactly on budget' : (diff > 0 ? 'Under budget by ' : 'Over budget by ') + usd0(Math.abs(diff)) + ' (' + pct + '%)' });
     })();
     // Read-only history list (newest first) for the Detailed View "goal changes" panel, plus draft
@@ -10698,15 +10718,35 @@ class Component extends DCLogic {
       execIsDetailed1: this.state.execSubMode === 'detailed', execIsDetailed2: this.state.execSubMode === 'detailed',
       execIsDetailed3: this.state.execSubMode === 'detailed', execIsDetailed4: this.state.execSubMode === 'detailed',
       execIsDetailed5: this.state.execSubMode === 'detailed',
+      execCardCols: this.state.execSubMode === 'detailed' ? 2 : 4,
+      // Month-end close: explain why the newest finished month isn't shown yet (e.g. on Dec 2, "November is still closing").
+      ...(() => {
+        const now = new Date(), prevD = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const lastDone = MONTH_NAMES[prevD.getMonth()] + ' ' + prevD.getFullYear();
+        const shownEnd = monthIdx(periodEndMonth), gap = monthIdx(lastDone) - shownEnd;
+        if (isCustomSel || !(gap > 0)) return { execHasLagNote: false, execLagNote: '' };
+        const full = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        const note = gap === 1
+          ? full[prevD.getMonth()] + ' is still closing, like a month-end close in accounting. Its numbers usually finalize in the first week of ' + full[now.getMonth()] + ', so ' + periodEndMonth + ' is the latest complete month.'
+          : 'Showing ' + periodEndMonth + ', the latest month with complete data. Newer months are not in the feed yet.';
+        return { execHasLagNote: true, execLagNote: note };
+      })(),
+      // Banner status dots: one per card, same icon and color as the card's own badge.
+      execStatusDots: [
+        { label: 'CSAT', icon: g1c.icon, bg: statusBg(goal1, near1), tip: 'Customer satisfaction: ' + pctLbl(blendedCsat) + ' vs goal ' + csatGoalVal + '% \u2014 ' + (goal1 ? 'goal met' : (near1 ? 'just below goal' : 'below goal')) },
+        { label: 'On time', icon: g2c.icon, bg: statusBg(goal2, near2), tip: 'Helped on time: ' + pctLbl(blendedSla) + ' vs goal ' + slaGoalVal + '% \u2014 ' + (goal2 ? 'goal met' : (near2 ? 'just below goal' : 'below goal')) },
+        { label: 'Spend', icon: !hasCostBudget ? '\u2022' : (goal4 ? '\u2713' : '!'), bg: !hasCostBudget ? 'var(--muted)' : statusBg(goal4, near4), tip: !hasCostBudget ? 'Spend: not graded until the budget starts in Jan 2027' : ('Spend vs budget \u2014 ' + (goal4 ? 'on budget' : (near4 ? 'just over budget' : 'over budget'))) },
+        { label: 'Workload', icon: wlChange == null ? '\u2022' : (wlChange <= 0 ? '\u2193' : '\u2191'), bg: wlChange == null ? 'var(--muted)' : (wlChange <= 0 ? 'var(--sage-deep)' : '#B9852F'), tip: 'Agent workload: tracked as a trend, no target' + (wlChange == null ? '' : ' \u2014 ' + (wlChange <= 0 ? 'down' : 'up') + ' vs a year ago') },
+      ],
       ...reasonsVals,
       costGauge, costNoBudget: !hasCostBudget,
-      costSpendLabel: costSpend > 0 ? usd0(costSpend) : em, costValueSize: costSpend > 0 ? '54px' : '38px',
+      costSpendLabel: costSpend > 0 ? usd0(costSpend) : em, costValueSize: costSpend > 0 ? '42px' : '32px',
       costSpendCaption: hasCostBudget && budgetRows.length === selCostRows.length ? 'spent of ' + usd0(costBudget) + ' budgeted' : 'contact center spend',
       hasCostPerOrder: costPerOrder != null, costPerOrderLabel: costPerOrder == null ? '' : '$' + costPerOrder.toFixed(2),
       costPartialBudget: hasCostBudget && budgetRows.length < selCostRows.length,
       costPartialNote: 'Graded on the ' + budgetRows.length + ' month' + (budgetRows.length === 1 ? '' : 's') + ' with a budget (Jan 2027 on): ' + usd0(costSpendBudgeted) + ' spent of ' + usd0(costBudget) + '. The total above covers all ' + selCostRows.length + ' months.',
       costIcon: !hasCostBudget ? '\u2022' : (goal4 ? '\u2713' : '!'),
-      costIconBg: !hasCostBudget ? 'var(--muted)' : (goal4 ? 'var(--sage-deep)' : '#AF4848'),
+      costIconBg: !hasCostBudget ? 'var(--muted)' : statusBg(goal4, near4),
       costLaborLabel: usd0(costLabor), costTelephonyLabel: usd0(costTelephony), costPlatformsLabel: usd0(Math.max(0, costSpend - costLabor - costTelephony)),
       costBudgetLabel: hasCostBudget ? usd0(costBudget) : 'Starts Jan 2027',
       costFooterLabel: hasCostBudget ? 'Goal: spend at or under the contact center budget. Lower is better.' : 'Not graded until the 2027 budget starts. Lower is better.',
@@ -10717,12 +10757,29 @@ class Component extends DCLogic {
       setExecMode: () => this.setExecSubMode('executive'), setDetailMode: () => this.setExecSubMode('detailed'),
       backToDashboardFromExec: this.backToDashboardFromExec,
       goalsMet, goalsTotal, goalsAllMet: goalsAll,
-      goalsBannerLabel: goalsAll ? 'Contact Center Met All ' + goalsTotal + ' Goals' : goalsMet + ' of ' + goalsTotal + ' Goals Met',
-      goalsBannerBg: goalsAll ? 'var(--sage-tint)' : '#FBF1E7', goalsBannerIconBg: goalsAll ? 'var(--sage-deep)' : '#B9852F',
-      goalsBannerIcon: goalsAll ? '✓' : '!',
+      // Banner headline never counts goals (a "1 of 2" next to four dots reads as a contradiction). It says whether anything
+      // needs attention and names it; the dots carry the per-measure status.
+      ...(() => {
+        // One clause per measure, worst first: below goal / over budget, then just below / just over, then rising workload.
+        const hard = [], soft = [];
+        if (!goal1 && csatShown != null) (near1 ? soft : hard).push(near1 ? 'customer satisfaction is just below goal' : 'customer satisfaction is below goal');
+        if (!goal2 && slaShown != null) (near2 ? soft : hard).push(near2 ? 'on-time response is just below goal' : 'on-time response is below goal');
+        if (hasCostBudget && !goal4) (near4 ? soft : hard).push(near4 ? 'spend is just over budget' : 'spend is over budget');
+        const wlRising = wlChange != null && wlChange > 0;
+        const missed = hard;
+        const parts = hard.concat(soft, wlRising ? ['agent workload is up vs a year ago'] : []);
+        const ok = !parts.length, attention = missed.length > 0 || wlRising;
+        const detail = ok ? 'Every graded measure met its goal' : parts.join('; ').replace(/^./, c => c.toUpperCase());
+        return {
+          goalsBannerLabel: ok ? 'On track' : (attention ? 'Needs attention' : 'Close to goal'),
+          execBannerDetail: detail + ' \u00b7 ' + periodLabel,
+          goalsBannerBg: ok ? 'var(--sage-tint)' : '#FBF1E7', goalsBannerIconBg: ok ? 'var(--sage-deep)' : '#B9852F',
+          goalsBannerIcon: ok ? '\u2713' : '!',
+        };
+      })(),
 
-      csatLabel: pctLbl(blendedCsat), csatValueSize: blendedCsat == null ? '38px' : '62px', csatGoalMetIcon: g1c.icon, csatChipBg: g1c.bg, csatChipColor: g1c.color, csatChipLabel: g1c.label,
-      csatIconBg: goal1 ? 'var(--sage-deep)' : '#AF4848',
+      csatLabel: pctLbl(blendedCsat), csatValueSize: blendedCsat == null ? '32px' : '48px', csatGoalMetIcon: g1c.icon, csatChipBg: g1c.bg, csatChipColor: g1c.color, csatChipLabel: g1c.label,
+      csatIconBg: statusBg(goal1, near1),
       csatGauge,
       csatGoalVal, csatGoalLabel: 'Goal: ' + csatGoalVal + '% or higher',
       csatGoalHistory: fmtGoalHistory('csat').map(g => ({ label: g.value + '% or higher · as of ' + g.effective })),
@@ -10733,7 +10790,7 @@ class Component extends DCLogic {
       csatSpansGorgiasSwitch: csatSpansSwitch,
 
       slaLabel: pctLbl(blendedSla), slaGoalMetIcon: g2c.icon, slaChipBg: g2c.bg, slaChipColor: g2c.color, slaChipLabel: g2c.label,
-      slaIconBg: goal2 ? 'var(--sage-deep)' : '#AF4848',
+      slaIconBg: statusBg(goal2, near2),
       slaGauge,
       slaGoalVal, slaGoalLabel: 'Goal: ' + slaGoalVal + '% or higher',
       slaGoalHistory: fmtGoalHistory('sla').map(g => ({ label: g.value + '% or higher · as of ' + g.effective })),
@@ -10742,7 +10799,7 @@ class Component extends DCLogic {
       slaPhoneLabel: pctLbl(byChan(slaItems, 'phone')), slaEmailLabel: pctLbl(byChan(slaItems, 'email')), slaChatLabel: pctLbl(byChan(slaItems, 'chat')), slaSmsLabel: pctLbl(byChan(slaItems, 'sms')),
       slaPhoneGoalNote: 'Target: 1 min', slaEmailGoalNote: 'Target: 2 hrs', slaChatGoalNote: 'Target: 5 mins', slaSmsGoalNote: 'Target: 30 mins',
 
-      workloadLabel: wlNow == null ? em : String(wlNow), workloadValueSize: wlNow == null ? '38px' : '62px',
+      workloadLabel: wlNow == null ? em : String(wlNow), workloadValueSize: wlNow == null ? '32px' : '48px',
       hasWorkloadPy: wlChange != null,
       workloadPyLabel: wlChange == null ? '' : feedDagger((wlChange <= 0 ? 'Down from ' : 'Up from ') + wlPy + ' in ' + wlPyMonthLabel + ' (' + (wlChange <= 0 ? '\u2212' : '+') + Math.abs(Math.round(wlChange * 100)) + '%)', wlCross),
       workloadPyColor: wlChange == null ? 'var(--muted)' : (wlChange <= 0 ? 'var(--sage-deep)' : '#AF4848'),
