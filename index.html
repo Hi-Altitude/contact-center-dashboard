@@ -5469,6 +5469,13 @@ a:hover{color:var(--ink-deep);}
       <div sc-camel-on-click="{{ goToRevenue }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:{{ revNavBg }};font:700 16px/1 'Lato';cursor:pointer;">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--revenue);flex-shrink:0;"></span>Revenue
       </div>
+      <div style="display:flex;align-items:stretch;margin-top:-6px;">
+        <div style="width:24px;flex-shrink:0;position:relative;margin-left:17px;">
+          <div style="position:absolute;left:0;top:-4px;height:calc(50% + 4px);width:1.5px;background:rgba(255,255,255,.35);"></div>
+          <div style="position:absolute;left:0;top:50%;width:14px;height:1.5px;background:rgba(255,255,255,.35);"></div>
+        </div>
+        <div sc-camel-on-click="{{ goToPhoneSales }}" style="flex:1;display:flex;align-items:center;padding:12px 14px 12px 4px;border-radius:8px;background:{{ phoneSalesNavBg }};font:700 16px/1 'Lato';cursor:pointer;">Phone Sales</div>
+      </div>
       <div sc-camel-on-click="{{ goToReturns }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:{{ returnsNavBg }};font:700 16px/1 'Lato';cursor:pointer;">
         <span style="width:8px;height:8px;border-radius:50%;background:#3E7A7E;flex-shrink:0;"></span>Returns
       </div>
@@ -6036,7 +6043,7 @@ a:hover{color:var(--ink-deep);}
 
       </div>
 
-      <div style="text-align:center;font:400 12px/1 'Lato';color:var(--muted);margin-top:2px;">Email = team emails sent&nbsp;·&nbsp;Phone = calls answered (agents + FlipCX) · Chat = Gorgias chat conversations&nbsp;·&nbsp;SMS = unique conversations&nbsp;·&nbsp;Monthly figures from the CX Metrics feed; returns update as new returns arrive · <span style="color:#A0742B;font-style:italic;">&#9888;&#xFE0E; amber italic</span> = comparison spans a data-definition change (e.g., Gorgias replaced Chatty and Kustomer in Sep 2026), so it isn't like-for-like · Automation includes AI, flows and auto-responses, per Gorgias.</div>
+      <div style="text-align:center;font:400 12px/1 'Lato';color:var(--muted);margin-top:2px;">Email = team emails sent&nbsp;·&nbsp;Phone = calls answered (agents + FlipCX) · Chat = Gorgias chat conversations&nbsp;·&nbsp;SMS = unique conversations&nbsp;·&nbsp;Monthly figures from the CX Metrics feed; returns update as new returns arrive · <span style="color:#A0742B;font-style:italic;">&#9888;&#xFE0E; amber italic</span> = comparison spans a data-definition change (e.g., the Mar 2025 Shopify launch for phone figures, or Gorgias replacing Chatty and Kustomer in Sep 2026), so it isn't like-for-like · Automation includes AI, flows and auto-responses, per Gorgias.</div>
     </section>
 
     <section data-report-section="" ref="{{ revSectionRef }}" style="height:100vh;overflow-y:auto;padding:12px 24px 10px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
@@ -6674,6 +6681,10 @@ a:hover{color:var(--ink-deep);}
 
 
       <div style="text-align:center;font:400 12px/1 'Lato';color:var(--muted);margin-top:2px;">Phone Orders &amp; Subscription Rebill = Dialpad call revenue&nbsp;·&nbsp;Web-Assisted Chat = {{ chatAssistedFootLabel }} Shopify orders&nbsp;·&nbsp;AOV = average order value across contact-center-attributed orders</div>
+    </section>
+
+    <section data-report-section="" data-screen-label="Phone Sales" style="flex-shrink:0;min-height:100vh;padding:14px 24px 24px;display:flex;flex-direction:column;box-sizing:border-box;border-top:1px solid var(--line);">
+      <div data-phonesales-root=""></div>
     </section>
 
     <section data-report-section="" data-screen-label="Returns" ref="{{ returnsSectionRef }}" style="flex-shrink:0;min-height:100vh;padding:14px 24px 24px;display:flex;flex-direction:column;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
@@ -9582,17 +9593,32 @@ function feedLocalDate(ymd) { const p = String(ymd).split('-').map(Number); retu
 let FEED_BREAKS_RUNTIME = [];
 const FEED_FIELD_IDS = { emailVol: 'email_sent', chatVol: 'chat_created', smsVol: 'sms_conversations',
   totalContactsAllChannels: 'contacts_total', totalContactsHumanOnly: 'contacts_human', chatOrders: 'chat_sales_revenue',
-  agentCostPerContact: 'cost_per_contact_human', aiCostPerContact: 'cost_per_contact_ai', blendedCostPerContact: 'cost_per_contact_blended' };
-function feedBreakIdx(field) {
-  const id = FEED_FIELD_IDS[field]; if (!id) return null;
-  const b = FEED_BREAKS_RUNTIME.find(x => (x.ids || []).indexOf(id) >= 0);
-  return b ? monthIdx(formatMonthLabel(b.from)) : null;
+  agentCostPerContact: 'cost_per_contact_human', aiCostPerContact: 'cost_per_contact_ai', blendedCostPerContact: 'cost_per_contact_blended',
+  voiceVol: 'voice_calls_answered_total', phoneOrders: 'phone_new_revenue', rebill: 'phone_rebill_revenue' };
+// Shopify launch (web orders moved from UltraCart to Shopify, Mar 2025). Feed.gs carries this break; the copy here only
+// fills in until a feed built with the updated Feed.gs arrives, so the flag never depends on deploy order.
+const SHOPIFY_BREAK = { ids: ['voice_calls_offered', 'voice_calls_answered', 'voice_calls_answered_total', 'voice_true_abandons', 'voice_aht_min',
+  'voice_sub_cancel_calls', 'voice_sub_saves', 'voice_sub_save_rate', 'voice_order_cancel_calls', 'voice_order_save_rate',
+  'phone_new_orders', 'phone_new_revenue', 'phone_aov', 'phone_conversion_rate', 'phone_rebills', 'phone_rebill_revenue',
+  'revenue_per_call', 'phone_orders_share'], from: '2025-03', label: 'Shopify launch',
+  note: 'Web orders moved from UltraCart to Shopify in Mar 2025 (first web orders Mar 11, full traffic by Mar 19; March is a mixed month). The switch changed the phone call mix, so phone figures before and after aren\u2019t like-for-like.' };
+function feedWithDefaultBreaks(breaks) {
+  const b = (breaks || []).slice();
+  if (!b.some(x => x.from === SHOPIFY_BREAK.from && (x.ids || []).indexOf('phone_new_revenue') >= 0)) b.push(SHOPIFY_BREAK);
+  return b;
 }
+// A metric can have more than one definition change (e.g. the Shopify launch and a later tool switch).
+function feedBreakIdxs(field) {
+  const id = FEED_FIELD_IDS[field]; if (!id) return [];
+  return FEED_BREAKS_RUNTIME.filter(x => (x.ids || []).indexOf(id) >= 0).map(b => monthIdx(formatMonthLabel(b.from)));
+}
+function feedBreakIdx(field) { const a = feedBreakIdxs(field); return a.length ? a[0] : null; }
 function feedCrosses(field, rowsA, rowsB) {
-  const k = feedBreakIdx(field); if (k == null) return false;
-  const side = rs => { const ms = (rs || []).filter(Boolean).map(r => monthIdx(r.month)); return { pre: ms.some(m => m < k), post: ms.some(m => m >= k) }; };
-  const a = side(rowsA), b = side(rowsB);
-  return (a.post && b.pre) || (a.pre && b.post);
+  return feedBreakIdxs(field).some(k => {
+    const side = rs => { const ms = (rs || []).filter(Boolean).map(r => monthIdx(r.month)); return { pre: ms.some(m => m < k), post: ms.some(m => m >= k) }; };
+    const a = side(rowsA), b = side(rowsB);
+    return (a.post && b.pre) || (a.pre && b.post);
+  });
 }
 const DEF_BREAK_MARK = '\u2063';
 function feedDagger(label, crosses) { return label && crosses ? DEF_BREAK_MARK + '\u26A0\uFE0E ' + label : label; }
@@ -9716,6 +9742,259 @@ function feedToPhoneSales(feed) {
   return { periods, monthly };
 }
 
+
+
+// ============================================================================================
+// Phone Sales page (feed-driven, self-rendering). Replicates the Phone Sales Performance Analysis sheet: every
+// sale / no-sale period of every month, month and year totals, sale vs no-sale comparison and the sale campaigns.
+// Source: feed.phone_sales (written daily by Feed.gs from the sheet). All rollups sum first, then divide:
+// revenue/day = revenue / days, AOV = revenue / orders, conversion = orders / calls (calls = orders / the period's
+// conversion), so a 1-day period never counts as much as a 26-day one.
+// ============================================================================================
+const PS_SEL_KEY = 'cx_phonesales_sel_v1';
+function psState_() {
+  if (!window.__PS_SEL) {
+    let s = {}; try { s = JSON.parse(localStorage.getItem(PS_SEL_KEY) || '{}') || {}; } catch (e) {}
+    window.__PS_SEL = { year: s.year || null, exp: {}, expandAll: false };
+  }
+  return window.__PS_SEL;
+}
+function psSetYear(y) { const s = psState_(); s.year = String(y); s.exp = {}; try { localStorage.setItem(PS_SEL_KEY, JSON.stringify({ year: s.year })); } catch (e) {} renderPhoneSalesPage(true); }
+function psToggleMonth(ym) { const s = psState_(); s.exp[ym] = !s.exp[ym]; renderPhoneSalesPage(true); }
+function psToggleAll() { const s = psState_(); s.expandAll = !s.expandAll; s.exp = {}; renderPhoneSalesPage(true); }
+
+function renderPhoneSalesPage(force) {
+  const root = document.querySelector('[data-phonesales-root]');
+  const feed = window.__CX_FEED;
+  if (!root || !feed) return;
+  const S = psState_();
+  const key = feed.generated_at + '|' + (root.clientWidth > 1100 ? 'w' : 'n') + '|' + JSON.stringify(S);
+  if (!force && root.dataset.key === key && root.innerHTML) return;
+  const ps = feed.phone_sales || {};
+  if (!ps.periods || !ps.periods.length) { root.innerHTML = '<div style="padding:40px;color:var(--muted);font:400 15px Lato;">No phone sales data in the feed yet.</div>'; root.dataset.key = key; return; }
+
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ACC = 'var(--phone-deep)', SALE = '#5F7D5E', REG = '#CFC8BA', MUTED = 'var(--muted)', RED = '#AF4848', GREEN = 'var(--sage-deep)';
+  const n0 = v => Math.round(v).toLocaleString('en-US');
+  const usd0 = v => '$' + n0(v);
+  const usd2 = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const usdK = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : (v >= 1e4 ? '$' + (v / 1000).toFixed(1) + 'K' : usd0(v));
+  const pc = (v, d) => v == null || isNaN(v) ? '—' : (v * 100).toFixed(d == null ? 1 : d) + '%';
+  const md = s => Number(s.slice(5, 7)) + '/' + Number(s.slice(8, 10));
+
+  // ---- data ----
+  const P = ps.periods.map(p => ({ start: p.start, end: p.end, days: +p.days || 0, sale: !!p.sale, campaign: p.campaign || '',
+    rev: +p.revenue || 0, ord: +p.orders || 0, conv: +p.conversion || 0, ym: p.start.slice(0, 7), y: p.start.slice(0, 4) }))
+    .map(p => Object.assign(p, { calls: p.conv > 0 ? p.ord / p.conv : 0 }));
+  const years = Array.from(new Set(P.map(p => p.y))).sort();
+  const Y = years.indexOf(S.year) >= 0 ? S.year : years[years.length - 1];
+  const PY = String(Number(Y) - 1);
+  const agg = list => {
+    const a = { days: 0, rev: 0, ord: 0, calls: 0, n: list.length };
+    list.forEach(p => { a.days += p.days; a.rev += p.rev; a.ord += p.ord; a.calls += p.calls; });
+    a.revDay = a.days ? a.rev / a.days : null; a.ordDay = a.days ? a.ord / a.days : null;
+    a.aov = a.ord ? a.rev / a.ord : null; a.conv = a.calls ? a.ord / a.calls : null;
+    return a;
+  };
+  const cur = P.filter(p => p.y === Y);
+  const monthsCur = Array.from(new Set(cur.map(p => p.ym))).sort();
+  const mmSet = new Set(monthsCur.map(m => m.slice(5)));
+  const prev = P.filter(p => p.y === PY && mmSet.has(p.ym.slice(5)));
+  const hasPrev = prev.length > 0 && new Set(prev.map(p => p.ym.slice(5))).size === mmSet.size;
+  const A = agg(cur), B = hasPrev ? agg(prev) : null;
+  const span = ms => ms.length === 12 ? 'full year' : (ms.length === 1 ? MN[+ms[0].slice(5) - 1] : MN[+ms[0].slice(5) - 1] + '–' + MN[+ms[ms.length - 1].slice(5) - 1]);
+  const yearLabel = Y + (monthsCur.length < 12 ? ' \u00b7 ' + span(monthsCur) : '');
+  // Definition breaks for phone figures (the Shopify launch, Mar 2025): a comparison whose two sides fall on opposite
+  // sides of a break is shown in amber italic with a warning mark, never as green/red good or bad news.
+  const brks = (typeof FEED_BREAKS_RUNTIME !== 'undefined' ? FEED_BREAKS_RUNTIME : []).filter(b => (b.ids || []).indexOf('phone_new_revenue') >= 0);
+  const crossYm = (a, b) => brks.some(br => { const k = br.from, side = l => ({ pre: l.some(m => m < k), post: l.some(m => m >= k) });
+    const x = side(a), y = side(b); return (x.pre && y.post) || (x.post && y.pre); });
+  let usedBreak = false;
+  const brkNote = brks.length ? brks.map(b => b.note).join(' ') : '';
+  const yoyCross = hasPrev && crossYm(monthsCur, prev.map(p => p.ym));
+  const amber = txt => { usedBreak = true; return '<span title="' + esc(brkNote) + '" style="display:inline-block;font:italic 700 13px/1 Lato;color:#A0742B;background:#F6EFE3;border-radius:12px;padding:5px 10px;">\u26A0\uFE0E ' + txt + '</span>'; };
+  const prevLabel = hasPrev ? (monthsCur.length < 12 ? span(monthsCur) + ' ' + PY : PY) : '';
+
+  // ---- pieces ----
+  const pill = (txt, col, bg) => '<span style="display:inline-block;font:700 13px/1 Lato;color:' + col + ';background:' + bg + ';border-radius:12px;padding:5px 10px;">' + txt + '</span>';
+  // Higher is better for every phone-sales measure: up = green, down = red.
+  const delta = (now, base) => {
+    if (now == null || base == null || !base) return '';
+    const ch = now / base - 1, flat = Math.abs(ch) < 0.005;
+    const txt = (flat ? '\u2248 same' : (ch > 0 ? '\u25B2 +' : '\u25BC ') + (ch * 100).toFixed(1) + '%') + ' vs ' + prevLabel;
+    if (yoyCross) return amber(txt.replace(/^[\u25B2\u25BC] /, ''));
+    return pill(txt, flat ? MUTED : (ch > 0 ? GREEN : RED), flat ? '#F0EDE7' : (ch > 0 ? '#E8EFE6' : '#F6E4E1'));
+  };
+  const card = (title, big, sub, extra) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;min-width:0;">' +
+    '<div style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">' + title + '</div>' +
+    '<div style="font:600 34px/1 \'Playfair Display\';color:var(--ink);">' + big + '</div>' +
+    '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';">' + sub + '</div>' + (extra ? '<div>' + extra + '</div>' : '') + '</div>';
+  const yBtn = y => '<span onclick="psSetYear(\'' + y + '\')" style="cursor:pointer;font:700 13px/1 Lato;padding:8px 14px;' + (y === Y ? 'background:' + ACC + ';color:#fff;' : 'color:var(--ink);') + '">' + y + '</span>';
+
+  // ---- KPI strip ----
+  const kpis = '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;" data-ps-kpis="">' +
+    card('Phone revenue', usdK(A.rev), 'new orders taken by phone agents', delta(A.rev, B && B.rev)) +
+    card('Orders', n0(A.ord), n0(A.ordDay || 0) + ' per day', delta(A.ord, B && B.ord)) +
+    card('Revenue per day', usd0(A.revDay || 0), A.days + ' days', delta(A.revDay, B && B.revDay)) +
+    card('AOV', usd2(A.aov || 0), 'revenue ÷ orders', delta(A.aov, B && B.aov)) +
+    card('Conversion', pc(A.conv), 'orders ÷ inbound calls connected', delta(A.conv, B && B.conv)) +
+  '</div>';
+
+  // ---- sale vs no-sale (the sheet's comparison tab, weighted) ----
+  const sl = agg(cur.filter(p => p.sale)), rg = agg(cur.filter(p => !p.sale));
+  const nCamp = new Set(cur.filter(p => p.sale).map(p => p.campaign)).size;
+  const liftOf = (a, b, k) => (a[k] != null && b[k]) ? a[k] / b[k] - 1 : null;
+  const prevYearAll = P.filter(p => p.y === PY);
+  const plS = prevYearAll.length ? agg(prevYearAll.filter(p => p.sale)) : null, plR = prevYearAll.length ? agg(prevYearAll.filter(p => !p.sale)) : null;
+  const liftTile = (label, k, fmt) => {
+    const l = liftOf(sl, rg, k), lp = plS && plR && plS.days && plR.days ? liftOf(plS, plR, k) : null;
+    const col = l == null ? MUTED : (l >= 0 ? GREEN : RED);
+    return '<div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0;">' +
+      '<div style="font:700 11px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';">' + label + '</div>' +
+      '<div style="font:600 30px/1.1 \'Playfair Display\';color:' + col + ';margin-top:4px;">' + (l == null ? '—' : (l >= 0 ? '+' : '−') + Math.abs(l * 100).toFixed(1) + '%') + '</div>' +
+      '<div style="font:400 12px/1.4 Lato;color:var(--ink);margin-top:4px;"><span style="color:' + SALE + ';font-weight:700;">On sale ' + (sl[k] == null ? '—' : fmt(sl[k])) + '</span> · <span style="color:#8A8273;font-weight:700;">Regular ' + (rg[k] == null ? '—' : fmt(rg[k])) + '</span></div>' +
+      (lp == null ? '' : '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">' + PY + ' full year: ' + (lp >= 0 ? '+' : '−') + Math.abs(lp * 100).toFixed(1) + '%</div>') + '</div>';
+  };
+  const liftCard = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">' +
+      '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">When we’re on sale</div>' +
+      '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';"><b style="color:' + SALE + ';">' + sl.days + ' sale days</b> across ' + nCamp + ' campaign' + (nCamp === 1 ? '' : 's') + ' · ' + rg.days + ' regular days · ' + yearLabel + '</div></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px;">' +
+      liftTile('Revenue per day', 'revDay', usd0) + liftTile('Orders per day', 'ordDay', v => v.toFixed(1)) +
+      liftTile('Conversion', 'conv', v => pc(v)) + liftTile('AOV', 'aov', usd2) + '</div>' +
+    '<div style="font:400 11px/1.4 Lato;color:' + MUTED + ';margin-top:8px;">Change on sale days vs regular (no-sale) days. Each side is summed over all its days before dividing, so short periods don’t count as much as long ones; the sheet’s comparison tab averages periods equally, so its percentages differ. Regular days include the quiet days right before and after a sale, so this is an upper bound on what a sale adds.</div></div>';
+
+  // ---- monthly chart: revenue per month, sale vs regular; last year as a marker ----
+  const byM = {}; cur.forEach(p => { const m = +p.ym.slice(5) - 1; (byM[m] = byM[m] || { sale: 0, reg: 0 }); p.sale ? byM[m].sale += p.rev : byM[m].reg += p.rev; });
+  const pyM = {}; prevYearAll.forEach(p => { const m = +p.ym.slice(5) - 1; pyM[m] = (pyM[m] || 0) + p.rev; });
+  const maxV = Math.max(1, ...Object.keys(byM).map(m => byM[m].sale + byM[m].reg), ...Object.keys(pyM).map(m => pyM[m]));
+  const W = 640, H = 300, padL = 52, padB = 26, padT = 12, bw = (W - padL - 10) / 12;
+  const yv = v => H - padB - (v / maxV) * (H - padB - padT);
+  const nice = (() => { const raw = maxV / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(x => x * p10).find(x => x >= raw); return st; })();
+  let grid = '';
+  for (let v = 0; v <= maxV; v += nice) grid += '<line x1="' + padL + '" x2="' + (W - 6) + '" y1="' + yv(v).toFixed(1) + '" y2="' + yv(v).toFixed(1) + '" stroke="var(--line)" stroke-width="1"></line>' +
+    '<text x="' + (padL - 6) + '" y="' + (yv(v) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#8A8273">' + usdK(v) + '</text>';
+  let bars = '';
+  for (let m = 0; m < 12; m++) {
+    const x = padL + m * bw + bw * 0.18, w = bw * 0.64, d = byM[m];
+    if (d) {
+      const yr = yv(d.reg), ys = yv(d.reg + d.sale);
+      bars += '<rect x="' + x.toFixed(1) + '" y="' + yr.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (H - padB - yr).toFixed(1) + '" fill="' + REG + '"><title>' + FULL[m] + ' ' + Y + ': regular ' + usd0(d.reg) + '</title></rect>';
+      if (d.sale) bars += '<rect x="' + x.toFixed(1) + '" y="' + ys.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (yr - ys).toFixed(1) + '" fill="' + SALE + '"><title>' + FULL[m] + ' ' + Y + ': on sale ' + usd0(d.sale) + '</title></rect>';
+    }
+    if (pyM[m]) bars += '<line x1="' + (x - 3).toFixed(1) + '" x2="' + (x + w + 3).toFixed(1) + '" y1="' + yv(pyM[m]).toFixed(1) + '" y2="' + yv(pyM[m]).toFixed(1) + '" stroke="' + ACC + '" stroke-width="2.5"><title>' + FULL[m] + ' ' + PY + ': ' + usd0(pyM[m]) + '</title></line>';
+    bars += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="11" fill="#8A8273">' + MN[m] + '</text>';
+  }
+  brks.forEach(br => { if (br.from.slice(0, 4) !== Y) return; const m = +br.from.slice(5) - 1, x = (padL + m * bw).toFixed(1);
+    bars += '<line x1="' + x + '" x2="' + x + '" y1="' + padT + '" y2="' + (H - padB) + '" stroke="#A0742B" stroke-width="1.5" stroke-dasharray="4 4"><title>' + esc(br.note) + '</title></line>' +
+      '<text x="' + (+x + 4) + '" y="' + (padT + 10) + '" font-size="11" font-style="italic" fill="#A0742B">\u26A0\uFE0E ' + esc(br.label || 'Definition change') + '</text>'; });
+  const chart = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;"><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Phone revenue by month · ' + Y + '</div>' +
+    '<div style="font:400 12px Lato;color:' + MUTED + ';display:flex;gap:12px;align-items:center;"><span><span style="display:inline-block;width:10px;height:10px;background:' + SALE + ';border-radius:2px;"></span> On sale</span><span><span style="display:inline-block;width:10px;height:10px;background:' + REG + ';border-radius:2px;"></span> Regular</span>' +
+    (prevYearAll.length ? '<span><span style="display:inline-block;width:14px;height:3px;background:' + ACC + ';vertical-align:middle;"></span> ' + PY + ' total</span>' : '') + '</div></div>' +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" style="display:block;width:100%;height:auto;margin-top:6px;font-family:Lato,sans-serif;">' + grid + bars + '</svg></div>';
+
+  // ---- month table with each month's periods (the sheet's main tab) ----
+  const th = (t, al) => '<th style="text-align:' + (al || 'right') + ';font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + MUTED + ';padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;">' + t + '</th>';
+  const td = (t, st) => '<td style="padding:7px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #F0EBE2;' + (st || '') + '">' + t + '</td>';
+  const vsTot = (v, t) => v == null || t == null || Math.abs(v - t) < 1e-9 ? '' : (v > t ? 'background:#E8F3EC;' : 'background:#FAEDEB;');
+  let rowsHtml = '';
+  monthsCur.forEach(ym => {
+    const ps_ = cur.filter(p => p.ym === ym).sort((a, b) => a.start < b.start ? -1 : 1), M = agg(ps_);
+    const saleDays = ps_.filter(p => p.sale).reduce((a, p) => a + p.days, 0);
+    const pyM_ = agg(P.filter(p => p.ym === PY + ym.slice(4)));
+    const yoy = pyM_.rev ? M.rev / pyM_.rev - 1 : null;
+    const open = S.expandAll ? !S.exp[ym] : !!S.exp[ym];
+    rowsHtml += '<tr onclick="psToggleMonth(\'' + ym + '\')" style="cursor:pointer;background:#FAF8F4;">' +
+      '<td style="padding:8px 8px;font-weight:700;white-space:nowrap;border-bottom:1px solid #F0EBE2;"><span style="display:inline-block;width:14px;color:' + MUTED + ';">' + (open ? '▾' : '▸') + '</span>' + FULL[+ym.slice(5) - 1] + '</td>' +
+      td(M.days + (saleDays ? ' <span style="color:' + SALE + ';font-weight:700;">(' + saleDays + ' sale)</span>' : '')) +
+      td('<b>' + usd0(M.rev) + '</b>') +
+      td(yoy == null ? '<span style="color:' + MUTED + ';">\u2014</span>' : (crossYm([ym], [PY + ym.slice(4)])
+        ? (usedBreak = true, '<span title="' + esc(brkNote) + '" style="font-weight:700;font-style:italic;color:#A0742B;">\u26A0\uFE0E ' + (yoy >= 0 ? '+' : '\u2212') + Math.abs(yoy * 100).toFixed(0) + '%</span>')
+        : '<span style="font-weight:700;color:' + (yoy >= 0 ? GREEN : RED) + ';">' + (yoy >= 0 ? '+' : '\u2212') + Math.abs(yoy * 100).toFixed(0) + '%</span>')) +
+      td(usd0(M.revDay)) + td(usd2(M.aov || 0)) + td(pc(M.conv, 2)) + td(n0(M.ord)) + td((M.ordDay || 0).toFixed(1)) + '<td style="border-bottom:1px solid #F0EBE2;"></td></tr>';
+    if (open) ps_.forEach(p => {
+      const a = agg([p]);
+      rowsHtml += '<tr>' +
+        '<td style="padding:6px 8px 6px 30px;white-space:nowrap;border-bottom:1px solid #F0EBE2;color:var(--ink);">' + md(p.start) + (p.end !== p.start ? '–' + md(p.end) : '') + '</td>' +
+        td(p.days) + td(usd0(p.rev)) + td('') +
+        td(usd0(a.revDay), vsTot(a.revDay, M.revDay)) + td(usd2(a.aov || 0), vsTot(a.aov, M.aov)) + td(pc(a.conv, 2), vsTot(a.conv, M.conv)) + td(n0(p.ord)) + td((a.ordDay || 0).toFixed(1), vsTot(a.ordDay, M.ordDay)) +
+        '<td style="padding:6px 8px;border-bottom:1px solid #F0EBE2;text-align:left;white-space:nowrap;">' + (p.sale ? '<span style="font:700 11px Lato;color:#fff;background:' + SALE + ';border-radius:8px;padding:2px 7px;">SALE</span> ' + esc(p.campaign) : '<span style="color:' + MUTED + ';">Regular</span>') + '</td></tr>';
+    });
+  });
+  rowsHtml += '<tr style="background:#EFEBE4;font-weight:700;">' +
+    '<td style="padding:9px 8px;">' + Y + ' total' + (monthsCur.length < 12 ? ' (' + span(monthsCur) + ')' : '') + '</td>' + td(A.days + (sl.days ? ' <span style="color:' + SALE + ';">(' + sl.days + ' sale)</span>' : '')) + td(usd0(A.rev)) +
+    td(B ? (yoyCross ? '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' : '<span style="color:' + (A.rev >= B.rev ? GREEN : RED) + ';">') + (A.rev >= B.rev ? '+' : '\u2212') + Math.abs((A.rev / B.rev - 1) * 100).toFixed(0) + '%</span>' : '') +
+    td(usd0(A.revDay || 0)) + td(usd2(A.aov || 0)) + td(pc(A.conv, 2)) + td(n0(A.ord)) + td((A.ordDay || 0).toFixed(1)) + '<td></td></tr>';
+  const allOpen = !!S.expandAll;
+  const table = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+      '<div><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Month by month · ' + Y + '</div>' +
+      '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">Click a month to see its sale and regular periods. Period cells are shaded green when they beat the month and red when below, like the sheet.</div></div>' +
+      '<span onclick="psToggleAll()" style="cursor:pointer;font:700 12px/1 Lato;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:8px;padding:6px 10px;">' + (allOpen ? 'Collapse all ▴' : 'Expand all ▾') + '</span></div>' +
+    '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);">' +
+      '<thead><tr>' + th('Month', 'left') + th('Days') + th('Revenue') + th('vs ' + PY) + th('Rev / day') + th('AOV') + th('Conversion') + th('Orders') + th('Orders / day') + th('Period', 'left') + '</tr></thead>' +
+      '<tbody>' + rowsHtml + '</tbody></table></div></div>';
+
+  // ---- sale campaigns ----
+  const camKey = c => { const k = String(c).toLowerCase().replace(/\b(19|20)\d{2}\b/g, '').replace(/\bsale\b/g, '').replace(/[^a-z]/g, '');
+    return /blackfriday|cybermonday|cyberweek/.test(k) ? 'bfcm' : k; };
+  const camps = {}; cur.filter(p => p.sale).forEach(p => { (camps[p.campaign] = camps[p.campaign] || []).push(p); });
+  // Occasion instances across all years: back-to-back sale periods of the same occasion are one instance, so a sale
+  // running Dec 25 - Jan 14 is one New Year's sale, not a December one and a January one. "Previous" for a campaign is
+  // the earlier instance of the same occasion that ended 10 to 14 months before this one started (none if it didn't run).
+  const dayN = d => Math.round(Date.parse(d + 'T12:00:00Z') / 864e5);
+  const inst = [];
+  P.filter(p => p.sale).sort((a, b) => a.start < b.start ? -1 : 1).forEach(p => {
+    const k = camKey(p.campaign), last = inst.length ? inst[inst.length - 1] : null;
+    if (last && last.key === k && dayN(p.start) === dayN(last.end) + 1) { last.list.push(p); last.end = p.end; }
+    else inst.push({ key: k, start: p.start, end: p.end, list: [p] });
+  });
+  const instOf = p => inst.find(i => i.list.indexOf(p) >= 0);
+  const priorInst = i => { let best = null; inst.forEach(j => { if (j.key === i.key && dayN(j.end) < dayN(i.start) - 300 && dayN(j.end) >= dayN(i.start) - 430) best = j; }); return best; };
+  const campRows = Object.keys(camps).map(name => {
+    const list = camps[name].sort((a, b) => a.start < b.start ? -1 : 1), a = agg(list);
+    const months = new Set(list.map(p => p.ym));
+    let base = agg(cur.filter(p => !p.sale && months.has(p.ym))), baseNote = '';
+    if (!base.days) { base = rg; baseNote = ' *'; }
+    const lift = base.revDay ? a.revDay / base.revDay - 1 : null;
+    const pi = priorInst(instOf(list[0])), pa = pi ? agg(pi.list) : null;
+    return { name, start: list[0].start, end: list[list.length - 1].end, a, lift, baseNote, pa, paYear: pi ? pi.start.slice(0, 4) : '',
+             paCross: pi ? crossYm([list[0].ym], [pi.list[0].ym]) : false };
+  }).sort((x, y) => x.start < y.start ? -1 : 1);
+  let campHtml = '';
+  campRows.forEach(c => {
+    campHtml += '<tr>' +
+      '<td style="padding:7px 8px;font-weight:700;border-bottom:1px solid #F0EBE2;">' + esc(c.name) + '</td>' +
+      td(md(c.start) + (c.end !== c.start ? '–' + md(c.end) : ''), 'text-align:left;') + td(c.a.days) + td(usd0(c.a.rev)) + td(usd0(c.a.revDay)) +
+      td(c.lift == null ? '—' : '<span style="font-weight:700;color:' + (c.lift >= 0 ? GREEN : RED) + ';">' + (c.lift >= 0 ? '+' : '−') + Math.abs(c.lift * 100).toFixed(0) + '%' + c.baseNote + '</span>') +
+      td(pc(c.a.conv, 1)) + td(usd2(c.a.aov || 0)) + td(n0(c.a.ord)) +
+      td(c.pa ? (c.paCross ? (usedBreak = true, '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' + usd0(c.pa.revDay) + '</span>') : usd0(c.pa.revDay)) + ' <span style="color:' + MUTED + ';">(' + c.paYear + ', ' + c.pa.days + 'd)</span>' : '<span style="color:' + MUTED + ';">\u2014</span>') + '</tr>';
+  });
+  const campTable = !campRows.length ? '' : '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;">' +
+    '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Sale campaigns · ' + Y + ' (' + campRows.length + ')</div>' +
+    '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">Lift = revenue per day during the campaign vs the regular days of the same month' + (campRows.some(c => c.baseNote) ? ' (* no regular days that month, so vs the year’s regular days)' : '') + '. Previous = the same occasion the year before, matched by name; sale periods that run back to back count as one sale.</div>' +
+    '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);">' +
+      '<thead><tr>' + th('Campaign', 'left') + th('Dates', 'left') + th('Days') + th('Revenue') + th('Rev / day') + th('Lift') + th('Conversion') + th('AOV') + th('Orders') + th('Previous rev / day') + '</tr></thead>' +
+      '<tbody>' + campHtml + '</tbody></table></div></div>';
+
+  root.innerHTML =
+    '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
+      '<div style="min-width:0;flex:1;"><h1 style="font:500 24px/1 \'Playfair Display\';margin:0;color:' + ACC + ';">Phone Sales</h1>' +
+      '<div style="font:400 13px/1.4 Lato;color:' + MUTED + ';margin-top:6px;">New orders taken by phone agents, split into sale and regular periods from the marketing calendar. Same data as the Phone Sales Performance Analysis sheet. Higher is better.</div></div>' +
+      '<div style="display:flex;align-items:center;gap:10px;"><span style="font:700 11px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Year</span>' +
+      '<span style="display:inline-flex;border:2px solid ' + ACC + ';border-radius:8px;overflow:hidden;">' + years.map(yBtn).join('') + '</span></div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:12px;">' + kpis +
+      '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:12px;">' + liftCard + chart + '</div>' +
+      table + campTable + '</div>' +
+    '<div style="font:400 11px/1.4 Lato;color:' + MUTED + ';margin-top:10px;">' +
+      (usedBreak || brks.some(b => b.from.slice(0, 4) === Y) ? '<span style="color:#A0742B;font-style:italic;">\u26A0\uFE0E amber italic</span> = comparison spans the ' + brks.map(b => (b.label || 'definition change') + ' (' + MN[+b.from.slice(5) - 1] + ' ' + b.from.slice(0, 4) + ')').join(', ') + ', so it isn\u2019t like-for-like. ' + esc(brkNote) + ' ' : '') +
+      (hasPrev ? 'Year-over-year badges compare the same months (' + prevLabel + '). ' : '') +
+      'Revenue and orders: phone new orders (Power BI, normal orders in Completed or Shipping). Conversion = phone new orders ÷ inbound calls connected. Totals are summed before dividing, so a month or year can differ slightly from a hand-entered total on the sheet. Sale periods come from the marketing calendar (Settings → Sales calendar).</div>';
+  root.dataset.key = key;
+}
 
 
 // ============================================================================================
@@ -10136,6 +10415,7 @@ function retFocus(name) {
   const sc = sec && sec.parentElement;
   if (sc && row) { const top = row.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 60; sc.scrollTo({ top: top, behavior: 'smooth' }); }
 }
+window.psSetYear = psSetYear; window.psToggleMonth = psToggleMonth; window.psToggleAll = psToggleAll; window.renderPhoneSalesPage = renderPhoneSalesPage;
 window.retFocus = retFocus; window.retGoProducts = retGoProducts; window.retToggleTable = retToggleTable; window.retExpand = retExpand; window.retTogglePicker = retTogglePicker; window.retSetMode = retSetMode; window.retToggleMonth = retToggleMonth; window.retSetChart = retSetChart; window.renderReturns = renderReturns;
 
 // Contact Handling Split: a label stays inside its bar segment only if it fits the segment's actual width;
@@ -10156,7 +10436,7 @@ function fitSplitLabels() {
   });
 }
 (function () {
-  let t = null; const run = () => { clearTimeout(t); t = setTimeout(() => { fitSplitLabels(); try { renderReturns(); } catch (e) { console.warn('returns page', e); } }, 60); };
+  let t = null; const run = () => { clearTimeout(t); t = setTimeout(() => { fitSplitLabels(); try { renderReturns(); } catch (e) { console.warn('returns page', e); } try { renderPhoneSalesPage(); } catch (e) { console.warn('phone sales page', e); } }, 60); };
   window.addEventListener('resize', run); window.addEventListener('load', run);
   const start = () => new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true });
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
@@ -11234,7 +11514,7 @@ class Component extends DCLogic {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.indexOf(DEF_BREAK_MARK) >= 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP });
     for (let n = walker.nextNode(); n; n = walker.nextNode()) { if (n.parentElement) marked.add(n.parentElement); }
     document.querySelectorAll('.cx-defbreak').forEach(el => { if (!marked.has(el)) el.classList.remove('cx-defbreak'); });
-    marked.forEach(el => { el.classList.add('cx-defbreak'); el.title = 'This comparison spans a change in how the metric is defined (e.g., Gorgias replaced Chatty and Kustomer in Sep 2026), so it is not like-for-like.'; });
+    marked.forEach(el => { el.classList.add('cx-defbreak'); el.title = 'This comparison spans a change in how the metric is defined (e.g., the Mar 2025 Shopify launch for phone figures, or Gorgias replacing Chatty and Kustomer in Sep 2026), so it is not like-for-like.'; });
   }
   // Runs after each render commit (before paint). A needle animates whenever it is new or its value
   // changed: from the far left, quick at first and slowing smoothly to a stop (ease-out quint, 1.8s).
@@ -11311,7 +11591,7 @@ class Component extends DCLogic {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const text = await res.text();
       let rows;
-      if (feedIsJson(text)) { this._feed = feedParse(text); window.__CX_FEED = this._feed; FEED_BREAKS_RUNTIME = this._feed.breaks || []; rows = feedToRows(this._feed); } // CX Metrics JSON feed
+      if (feedIsJson(text)) { this._feed = feedParse(text); window.__CX_FEED = this._feed; FEED_BREAKS_RUNTIME = feedWithDefaultBreaks(this._feed.breaks); rows = feedToRows(this._feed); } // CX Metrics JSON feed
       else { this._feed = null; FEED_BREAKS_RUNTIME = []; rows = parseCsvText(text); }                                  // legacy published CSV
       if (!rows) throw new Error('columns not recognized');
       clearTimeout(this._bgRetryTimer);
@@ -11400,7 +11680,7 @@ class Component extends DCLogic {
     if (hash) try { history.replaceState(null, '', '#' + hash); } catch (e) {}
   };
   // Section hashes a link can land on directly (checked on mount and kept in sync while scrolling).
-  static SECTION_HASHES = { 'contact-center': 'contact-center', revenue: 'revenue', returns: 'returns', 'returns-products': 'returns-products', platform: 'platform-cost', roi: 'cost-roi', projection: 'projection' };
+  static SECTION_HASHES = { 'contact-center': 'contact-center', revenue: 'revenue', 'phone-sales': 'phone-sales', returns: 'returns', 'returns-products': 'returns-products', platform: 'platform-cost', roi: 'cost-roi', projection: 'projection' };
   goToInitialHash = () => {
     const hash = (location.hash || '').replace('#', '');
     if (!hash) return;
@@ -11413,6 +11693,7 @@ class Component extends DCLogic {
     const refByHash = { 'contact-center': this.ccSectionRef, revenue: this.revSectionRef, 'platform-cost': this.platformSectionRef, 'cost-roi': this.roiSectionRef, projection: this.projSectionRef };
     if (hash === 'returns') { this.goToReturns(); return; }
     if (hash === 'returns-products') { this.goToReturnsProducts(); return; }
+    if (hash === 'phone-sales') { this.goToPhoneSales(); return; }
     const ref = refByHash[hash];
     if (ref) this.scrollToSection(ref)();
   };
@@ -11425,6 +11706,12 @@ class Component extends DCLogic {
     if (c && el) this.smoothScrollTo(c, el.offsetTop);
     try { history.replaceState(null, '', '#returns-products'); } catch (e) {}
   };
+  goToPhoneSales = () => {
+    const c = this.containerRef.current;
+    const el = document.querySelector('[data-screen-label="Phone Sales"]');
+    if (c && el) this.smoothScrollTo(c, el.offsetTop);
+    try { history.replaceState(null, '', '#phone-sales'); } catch (e) {}
+  };
   goToReturns = () => {
     const c = this.containerRef.current;
     const el = document.querySelector('[data-screen-label="Returns"]');
@@ -11433,7 +11720,7 @@ class Component extends DCLogic {
   };
 
   handleScroll = () => {
-    const c = this.containerRef.current, rev = this.revSectionRef.current, roi = this.roiSectionRef.current, platform = this.platformSectionRef.current, proj = this.projSectionRef.current, ret = document.querySelector('[data-screen-label="Returns"]'), retP = document.querySelector('[data-screen-label="Returns - Product Details"]');
+    const c = this.containerRef.current, rev = this.revSectionRef.current, roi = this.roiSectionRef.current, platform = this.platformSectionRef.current, proj = this.projSectionRef.current, ret = document.querySelector('[data-screen-label="Returns"]'), retP = document.querySelector('[data-screen-label="Returns - Product Details"]'), psec = document.querySelector('[data-screen-label="Phone Sales"]');
     if (!c || !rev || !roi || !platform || !proj) return;
     let next = 'contact-center';
     if (c.scrollTop >= proj.offsetTop - 200) next = 'projection';
@@ -11441,6 +11728,7 @@ class Component extends DCLogic {
     else if (c.scrollTop >= platform.offsetTop - 200) next = 'platform';
     else if (retP && c.scrollTop >= retP.offsetTop - 200) next = 'returns-products';
     else if (ret && c.scrollTop >= ret.offsetTop - 200) next = 'returns';
+    else if (psec && c.scrollTop >= psec.offsetTop - 200) next = 'phone-sales';
     else if (c.scrollTop >= rev.offsetTop - 200) next = 'revenue';
     if (next !== this.state.activeSection) {
       this.setState({ activeSection: next });
@@ -11451,7 +11739,7 @@ class Component extends DCLogic {
     // the edge, not throughout the whole section like scroll-snap-type caused).
     if (this._scrollNudgeT) clearTimeout(this._scrollNudgeT);
     this._scrollNudgeT = setTimeout(() => {
-      const tops = [0, rev.offsetTop, roi.offsetTop, platform.offsetTop, proj.offsetTop].concat(ret ? [ret.offsetTop] : [], retP ? [retP.offsetTop] : []);
+      const tops = [0, rev.offsetTop, roi.offsetTop, platform.offsetTop, proj.offsetTop].concat(ret ? [ret.offsetTop] : [], retP ? [retP.offsetTop] : [], psec ? [psec.offsetTop] : []);
       const y = c.scrollTop;
       let nearest = null, nearestDist = Infinity;
       for (const t of tops) { const d = Math.abs(t - y); if (d < nearestDist) { nearestDist = d; nearest = t; } }
@@ -12008,6 +12296,8 @@ class Component extends DCLogic {
       returnsNavBg: activeSection === 'returns' ? 'rgba(255,255,255,.08)' : 'transparent',
       goToReturnsProducts: this.goToReturnsProducts,
       returnsProductsNavBg: activeSection === 'returns-products' ? 'rgba(255,255,255,.08)' : 'transparent',
+      goToPhoneSales: this.goToPhoneSales,
+      phoneSalesNavBg: activeSection === 'phone-sales' ? 'rgba(255,255,255,.08)' : 'transparent',
       goToProjection: this.scrollToSection(this.projSectionRef, 'projection'),
       ccNavBg: activeSection === 'contact-center' ? 'rgba(255,255,255,.08)' : 'transparent',
       revNavBg: activeSection === 'revenue' ? 'rgba(255,255,255,.08)' : 'transparent',
@@ -13839,8 +14129,8 @@ class Component extends DCLogic {
       hasYoY: hasYoY,
       revTotalYoYLabel: 'Revenue ' + (feedDagger(yoyLabel(grandTotal, pyGrandTotal), feedCrosses('chatOrders', (typeof trailing !== 'undefined' ? trailing : []), (typeof priorYear !== 'undefined' ? priorYear : []))) || ''), revTotalYoYColor: yoyColor(grandTotal, pyGrandTotal),
       revTotalYoYArrow: yoyArrow(grandTotal, pyGrandTotal), revTotalYoYRest: feedDagger(yoyRest(grandTotal, pyGrandTotal), feedCrosses('chatOrders', (typeof trailing !== 'undefined' ? trailing : []), (typeof priorYear !== 'undefined' ? priorYear : []))),
-      phoneYoYLabel: yoyLabel(totals.phone, pyTotals.phone), phoneYoYColor: yoyColor(totals.phone, pyTotals.phone),
-      rebillYoYLabel: yoyLabel(totals.rebill, pyTotals.rebill), rebillYoYColor: yoyColor(totals.rebill, pyTotals.rebill),
+      phoneYoYLabel: feedDagger(yoyLabel(totals.phone, pyTotals.phone), feedCrosses('phoneOrders', trailing, priorYear)), phoneYoYColor: yoyColor(totals.phone, pyTotals.phone),
+      rebillYoYLabel: feedDagger(yoyLabel(totals.rebill, pyTotals.rebill), feedCrosses('rebill', trailing, priorYear)), rebillYoYColor: yoyColor(totals.rebill, pyTotals.rebill),
       chatYoYLabel: feedDagger(yoyLabel(totals.chat, pyTotals.chat), feedCrosses('chatOrders', trailing, priorYear)), chatYoYColor: yoyColor(totals.chat, pyTotals.chat),
       aovYoYLabel: yoyLabel(aovAvg, pyAovAvg), aovYoYColor: yoyColor(aovAvg, pyAovAvg),
       aovYoYArrow: yoyArrow(aovAvg, pyAovAvg), aovYoYRest: (yoyRest(aovAvg, pyAovAvg) || '').replace('Revenue', ''),
@@ -13855,8 +14145,8 @@ class Component extends DCLogic {
       rebillMoMDividerStyle: hasBothRebillBadge ? 'border-left:1px solid var(--line);padding-left:6px;' : '',
       chatMoMDividerStyle: hasBothChatBadge ? 'border-left:1px solid var(--line);padding-left:6px;' : '',
       hasPhoneYoY, hasRebillYoY, hasChatYoY,
-      hasPhoneMoM, phoneMoMLabel: momChip(phoneLatest, phonePrevMonth, momIsPriorPeriodRev ? ' vs Prior Period' : ' MoM'), phoneMoMColor: yoyColor(phoneLatest, phonePrevMonth),
-      hasRebillMoM, rebillMoMLabel: momChip(rebillLatest, rebillPrevMonth, momIsPriorPeriodRev ? ' vs Prior Period' : ' MoM'), rebillMoMColor: yoyColor(rebillLatest, rebillPrevMonth),
+      hasPhoneMoM, phoneMoMLabel: feedDagger(momChip(phoneLatest, phonePrevMonth, momIsPriorPeriodRev ? ' vs Prior Period' : ' MoM'), feedCrosses('phoneOrders', trailing, prevWindow)), phoneMoMColor: yoyColor(phoneLatest, phonePrevMonth),
+      hasRebillMoM, rebillMoMLabel: feedDagger(momChip(rebillLatest, rebillPrevMonth, momIsPriorPeriodRev ? ' vs Prior Period' : ' MoM'), feedCrosses('rebill', trailing, prevWindow)), rebillMoMColor: yoyColor(rebillLatest, rebillPrevMonth),
       hasChatMoM, chatMoMLabel: feedDagger(momChip(chatLatest, chatPrevMonth, momIsPriorPeriodRev ? ' vs Prior Period' : ' MoM'), feedCrosses('chatOrders', trailing, prevWindow)), chatMoMColor: yoyColor(chatLatest, chatPrevMonth),
 
       hasRevTrend: revTrend.has, revTrendPoints: revTrend.points, revTrendList: revTrend.list,
