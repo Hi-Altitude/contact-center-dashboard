@@ -5978,9 +5978,10 @@ a:hover{color:var(--ink-deep);}
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Email</div>
-                <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;">
+                <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;position:relative;">
+                  <div title="{{ emailGoalTip }}" style="position:absolute;left:{{ emailGoalLeft }}%;top:0;bottom:0;width:3px;margin-left:-1px;background:#1E1A14;z-index:2;"></div>
                   <div style="width:{{ emailAgentPctLabel }}%;background:#B0842A;display:flex;align-items:center;min-width:0;overflow:hidden;">
-                    <span data-split-label="agent" data-out-color="#B0842A" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ emailAgentPctLabel }}% agent-handled</span>
+                    <span data-split-label="agent" data-out-color="#B0842A" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ emailAgentPctLabel }}% human-handled</span>
                   </div>
                   <div style="width:{{ emailAutoPctLabel }}%;background:#F0DBA6;display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;">
                     <span data-split-label="auto" data-out-color="#8A6A1F" style="display:inline;padding:0 10px;color:#8A6A1F;font:700 13px/1 'Lato';white-space:nowrap;">{{ emailAutoPctLabel }}% automated</span>
@@ -5993,7 +5994,7 @@ a:hover{color:var(--ink-deep);}
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Phone</div>
                 <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ voiceAgentPctLabel }}%;background:var(--phone-deep);display:flex;align-items:center;min-width:0;overflow:hidden;">
-                    <span data-split-label="agent" data-out-color="#6B4770" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ voiceAgentPctLabel }}% agent-handled</span>
+                    <span data-split-label="agent" data-out-color="#6B4770" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ voiceAgentPctLabel }}% human-handled</span>
                   </div>
                   <div style="width:{{ voiceAutoPctLabel }}%;background:#E4D3E8;display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;">
                     <span data-split-label="auto" data-out-color="#6B4770" style="display:inline;padding:0 10px;color:var(--phone-deep);font:700 13px/1 'Lato';white-space:nowrap;">{{ voiceAutoPctLabel }}% automated</span>
@@ -6006,7 +6007,7 @@ a:hover{color:var(--ink-deep);}
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Chat</div>
                 <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ chatAgentPctLabel }}%;background:#1D271D;display:flex;align-items:center;min-width:0;overflow:hidden;">
-                    <span data-split-label="agent" data-out-color="#1D271D" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ chatAgentPctLabel }}% agent-handled</span>
+                    <span data-split-label="agent" data-out-color="#1D271D" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ chatAgentPctLabel }}% human-handled</span>
                   </div>
                   <div style="width:{{ chatAutoPctLabel }}%;background:#A9B3A1;display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;">
                     <span data-split-label="auto" data-out-color="#1D271D" style="display:inline;padding:0 10px;color:#1D271D;font:700 13px/1 'Lato';white-space:nowrap;">{{ chatAutoPctLabel }}% automated</span>
@@ -6019,7 +6020,7 @@ a:hover{color:var(--ink-deep);}
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">SMS</div>
                 <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ smsAgentPctLabel }}%;background:#8A3C3A;display:flex;align-items:center;min-width:0;overflow:hidden;">
-                    <span data-split-label="agent" data-out-color="#8A3C3A" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ smsAgentPctLabel }}% agent-handled</span>
+                    <span data-split-label="agent" data-out-color="#8A3C3A" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ smsAgentPctLabel }}% human-handled</span>
                   </div>
                   <div style="width:{{ smsAutoPctLabel }}%;background:#E3C2C1;display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;">
                     <span data-split-label="auto" data-out-color="#8A3C3A" style="display:inline;padding:0 10px;color:#8A3C3A;font:700 13px/1 'Lato';white-space:nowrap;">{{ smsAutoPctLabel }}% automated</span>
@@ -6033,7 +6034,7 @@ a:hover{color:var(--ink-deep);}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:6px;border-top:1px solid var(--line);">
               <div style="display:flex;align-items:center;gap:8px;">
                 <span style="display:inline-flex;border-radius:4px;overflow:hidden;"><span style="width:12px;height:12px;background:#3B4A3A;"></span><span style="width:12px;height:12px;background:#C9D2C4;"></span></span>
-                <span style="font:700 11px/1.3 'Lato';letter-spacing:.03em;text-transform:uppercase;">Darker = Agent Handled&nbsp;<br>Lighter = Automated</span>
+                <span style="font:700 11px/1.3 'Lato';letter-spacing:.03em;text-transform:uppercase;">Darker = Human Handled&nbsp;<br>Lighter = Automated &middot; &#9475; Email goal: 25% automated</span>
               </div>
               <div style="font:400 12px/1.3 'Lato';color:var(--muted);text-align:right;"><strong style="font-weight: 700; color: var(--ink);">{{ launchNote }}</strong></div>
             </div>
@@ -6118,7 +6119,7 @@ a:hover{color:var(--ink-deep);}
                     <span style="display:inline-flex;align-items:center;gap:6px;"><sc-if value="{{ hasTotalImpactYoY }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ totalImpactYoYColor }};">{{ totalImpactYoYArrow }}</span> {{ totalImpactYoYRest }}</span></sc-if><sc-if value="{{ hasTotalImpactMoM }}" hint-placeholder-val="{{ false }}"><span style="{{ totalImpactMoMDividerStyle }}"><span style="color:{{ totalImpactMoMColor }};">{{ totalImpactMoMArrow }}</span> {{ totalImpactMoMRest }}</span></sc-if></span>
                   </span>
                 </sc-if>
-                <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:3px;"><span style="font:700 12px/1.1 'Lato';color:var(--ink);">{{ revAvgPerMonthLabel }}</span> directly generated (phone + chat orders, rebills) + <span style="font:700 12px/1.1 'Lato';color:var(--ink);">{{ totalImpactSavedLabel }}</span> est. subscriptions saved</div>
+                <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:3px;"><span style="font:700 12px/1.1 'Lato';color:var(--ink);">{{ revAvgPerMonthLabel }}</span> from phone orders, chat-assisted orders and rebills + <span style="font:700 12px/1.1 'Lato';color:var(--ink);">{{ totalImpactSavedLabel }}</span> est. subscriptions saved</div>
               </div>
               <div style="min-width:0;border-left:1px solid var(--line);padding-left:16px;">
                 <div style="font:700 12px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">{{ revAovTitle }}</div>
@@ -6220,7 +6221,7 @@ a:hover{color:var(--ink-deep);}
                 <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">Latest month: Phone <strong style="color:var(--phone-deep);">{{ rpcPhoneLatestLabel }}</strong> · Chat <strong style="color:var(--ink-deep);">{{ rpcChatLatestLabel }}</strong> per contact</div>
               </div>
             </div>
-            <div style="font:400 11px/1.4 'Lato';color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px solid var(--line);">Revenue per Contact = (Phone order revenue ÷ Phone contacts) and (Chat order revenue ÷ Chat contacts), then combined contacts-weighted — not a simple average of the two rates. Excludes rebills and AI-assisted subscription retention, which have no per-contact basis.</div>
+            <div style="font:400 11px/1.4 'Lato';color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px solid var(--line);">Revenue per Contact = (Phone order revenue ÷ Phone contacts) and (Chat-assisted order revenue ÷ Chat contacts), then combined contacts-weighted — not a simple average of the two rates. Excludes rebills and AI-assisted subscription retention, which have no per-contact basis.</div>
           </div>
 
         </div>
@@ -7194,7 +7195,7 @@ a:hover{color:var(--ink-deep);}
               </sc-for>
               <rect x="{{ sankeyRightX }}" y="{{ margin2NodeTop }}" width="{{ sankeyNodeW }}" height="{{ margin2NodeH }}" fill="var(--sage-deep)" rx="4"></rect>
 
-              <foreignObject x="0" y="{{ generatedLabelY }}" width="300" height="80" style="overflow:visible;pointer-events:none;transform:translateY(-40px);"><div style="text-align:right;font:700 26px 'Lato',sans-serif;color:var(--ink);line-height:1.25;">New Orders Phone/Chat<br><span style="font:500 30px 'Playfair Display',serif;color:var(--revenue-deep);">{{ generatedLabel }}</span></div></foreignObject>
+              <foreignObject x="0" y="{{ generatedLabelY }}" width="300" height="80" style="overflow:visible;pointer-events:none;transform:translateY(-40px);"><div style="text-align:right;font:700 26px 'Lato',sans-serif;color:var(--ink);line-height:1.25;">New Orders Phone / Chat-Assisted<br><span style="font:500 30px 'Playfair Display',serif;color:var(--revenue-deep);">{{ generatedLabel }}</span></div></foreignObject>
               <sc-if value="{{ hasRebillNode }}" hint-placeholder-val="{{ false }}">
                 <foreignObject x="0" y="{{ rebillLabelY }}" width="300" height="80" style="overflow:visible;pointer-events:none;transform:translateY(-40px);"><div style="text-align:right;font:700 26px 'Lato',sans-serif;color:var(--ink);line-height:1.25;">CC-Attributed Sub. Rebill<br><span style="font:500 30px 'Playfair Display',serif;color:var(--sub-green-deep);">{{ rebillLabel }}</span></div></foreignObject>
               </sc-if>
@@ -7667,6 +7668,7 @@ a:hover{color:var(--ink-deep);}
               <path d="M32 118 A78 78 0 0 1 188 118" fill="none" style="stroke:#AF4848;stroke-width:3;stroke-dasharray:{{ csatGauge.rimRedDash }};"></path>
               <path data-gauge-hatch="" d="M24 118 A86 86 0 0 1 196 118" fill="none" style="stroke:{{ csatGauge.hatchStroke }};stroke-width:10;stroke-dasharray:{{ csatGauge.hatchDash }};opacity:1;"></path>
               <line x1="12" y1="118" x2="34" y2="118" style="stroke:var(--ink);stroke-width:2.5;transform-box:view-box;transform-origin:110px 118px;transform:rotate({{ csatGauge.goalDeg }}deg);"></line>
+              <sc-if value="{{ csatGauge.hasBench }}" hint-placeholder-val="{{ false }}"><line x1="40" y1="118" x2="54" y2="118" style="stroke:#6B7F96;stroke-width:2.5;stroke-dasharray:3 2;transform-box:view-box;transform-origin:110px 118px;transform:rotate({{ csatGauge.benchDeg }}deg);"><title>{{ csatGauge.benchTip }}</title></line></sc-if>
               <polygon data-gauge-needle="" data-target="{{ csatGauge.needleDeg }}" points="36,118 110,114.6 118,118 110,121.4" style="fill:var(--ink);transform-box:view-box;transform-origin:110px 118px;transform:rotate({{ csatGauge.needleDeg }}deg);"></polygon>
               <circle cx="110" cy="118" r="6" style="fill:var(--ink);"></circle><circle cx="110" cy="118" r="2" style="fill:#fff;"></circle>
             </svg>
@@ -7675,6 +7677,7 @@ a:hover{color:var(--ink-deep);}
           <div style="display:flex;justify-content:space-between;font:400 11px/1 'Lato';color:var(--muted);margin-top:6px;"><span>{{ csatGauge.loText }}</span><span>{{ csatGauge.hiText }}</span></div>
           <div style="display:flex;justify-content:space-between;font:700 11px/1 'Lato';letter-spacing:.06em;margin-top:6px;"><span style="color:#AF4848;">&#9664; BELOW GOAL</span><span style="color:var(--sage-deep);">GOAL MET &#9654;</span></div>
           <div style="font:700 16px/1.25 'Lato';color:{{ csatGauge.color }};text-align:center;margin-top:12px;">{{ csatGauge.gapText }}</div>
+          <sc-if value="{{ csatGauge.hasBench }}" hint-placeholder-val="{{ false }}"><div title="{{ csatGauge.benchTip }}" style="font:400 12px/1.3 'Lato';color:#6B7F96;text-align:center;margin-top:4px;cursor:help;"><span style="letter-spacing:-1px;">&#8212;&#8202;&#8212;</span> {{ csatGauge.benchText }} &#9432;</div></sc-if>
         </div>
         </sc-if>
         </div>
@@ -7864,8 +7867,8 @@ a:hover{color:var(--ink-deep);}
         <div data-exec-row="top">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:60px;">
           <div>
-            <div style="font:700 15px/1.2 'Lato';letter-spacing:.04em;text-transform:uppercase;color:var(--sage-deep);">Agent Workload</div>
-            <div style="font:400 15px/1.3 'Lato';color:var(--muted);margin-top:4px;">Conversations a person handled per 100 orders</div>
+            <div style="font:700 15px/1.2 'Lato';letter-spacing:.04em;text-transform:uppercase;color:var(--sage-deep);">Human Workload</div>
+            <div style="font:400 15px/1.3 'Lato';color:var(--muted);margin-top:4px;">Contacts a person (not AI) handled per 100 orders</div>
           </div>
           <div style="width:32px;height:32px;border-radius:50%;background:{{ workloadIconBg }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 16px/1 'Lato';flex-shrink:0;">{{ workloadIcon }}</div>
         </div>
@@ -7901,7 +7904,7 @@ a:hover{color:var(--ink-deep);}
             <div><div style="font:700 11px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);">Automated</div><div style="font:600 22px/1.4 'Playfair Display';color:var(--ink);">{{ aiContactsTotal }}</div></div>
             <div><div style="font:700 11px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);">Orders (Web + Phone)</div><div style="font:600 22px/1.4 'Playfair Display';color:var(--ink);">{{ totalOrdersForRatio }}</div></div>
           </div>
-          <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">Agent workload = conversations a person handled across Phone, Email, Chat and SMS ÷ orders (CRM, excl. Amazon), × 100, summed over the period before dividing. Lower is better: fewer conversations need a person per order.</div>
+          <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">Human workload = conversations a person (not the AI) handled across Phone, Email, Chat and SMS ÷ orders (CRM, excl. Amazon), × 100, summed over the period before dividing. Lower is better: fewer conversations need a person per order.</div>
         </sc-if>
         </div>
         <div data-exec-row="footer" style="margin-top:auto;">
@@ -8161,7 +8164,7 @@ a:hover{color:var(--ink-deep);}
         <div style="flex:1;position:relative;display:flex;height:36px;border-radius:8px;overflow:hidden;">
           <div style="width:{{ emailAgentPctLabel }}%;background:#B0842A;"></div>
           <div style="width:{{ emailAutoPctLabel }}%;background:#F0DBA6;"></div>
-          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ emailAgentPctLabel }}% agent-handled</span>
+          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ emailAgentPctLabel }}% human-handled</span>
           <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ emailAutoPctLabel }}% automated</span>
         </div>
       </div>
@@ -8171,7 +8174,7 @@ a:hover{color:var(--ink-deep);}
         <div style="flex:1;position:relative;display:flex;height:36px;border-radius:8px;overflow:hidden;">
           <div style="width:{{ voiceAgentPctLabel }}%;background:var(--phone-deep);"></div>
           <div style="width:{{ voiceAutoPctLabel }}%;background:#E4D3E8;"></div>
-          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ voiceAgentPctLabel }}% agent-handled</span>
+          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ voiceAgentPctLabel }}% human-handled</span>
           <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ voiceAutoPctLabel }}% automated</span>
         </div>
       </div>
@@ -8181,7 +8184,7 @@ a:hover{color:var(--ink-deep);}
         <div style="flex:1;position:relative;display:flex;height:36px;border-radius:8px;overflow:hidden;">
           <div style="width:{{ chatAgentPctLabel }}%;background:#1D271D;"></div>
           <div style="width:{{ chatAutoPctLabel }}%;background:#A9B3A1;"></div>
-          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ chatAgentPctLabel }}% agent-handled</span>
+          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ chatAgentPctLabel }}% human-handled</span>
           <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ chatAutoPctLabel }}% automated</span>
         </div>
       </div>
@@ -8191,7 +8194,7 @@ a:hover{color:var(--ink-deep);}
         <div style="flex:1;position:relative;display:flex;height:36px;border-radius:8px;overflow:hidden;">
           <div style="width:{{ smsAgentPctLabel }}%;background:#8A3C3A;"></div>
           <div style="width:{{ smsAutoPctLabel }}%;background:#E3C2C1;"></div>
-          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ smsAgentPctLabel }}% agent-handled</span>
+          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ smsAgentPctLabel }}% human-handled</span>
           <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#fff;font:700 15px/1 'Lato';white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55);">{{ smsAutoPctLabel }}% automated</span>
         </div>
       </div>
@@ -8199,7 +8202,7 @@ a:hover{color:var(--ink-deep);}
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:14px;border-top:1px solid var(--line);">
         <div style="display:flex;align-items:center;gap:10px;">
           <span style="display:inline-flex;border-radius:4px;overflow:hidden;"><span style="width:14px;height:14px;background:#3B4A3A;"></span><span style="width:14px;height:14px;background:#C9D2C4;"></span></span>
-          <span style="font:700 14px/1.3 'Lato';letter-spacing:.03em;text-transform:uppercase;">Darker = Agent Handled&nbsp;·&nbsp;Lighter = Automated</span>
+          <span style="font:700 14px/1.3 'Lato';letter-spacing:.03em;text-transform:uppercase;">Darker = Human Handled&nbsp;·&nbsp;Lighter = Automated</span>
         </div>
         <div style="font:400 14px/1.3 'Lato';color:var(--muted);text-align:right;"><strong style="font-weight:700;color:var(--ink);">{{ launchNote }}</strong></div>
       </div>
@@ -8267,7 +8270,7 @@ a:hover{color:var(--ink-deep);}
       <div>
         <div style="font:700 15px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);">Total Revenue Impact / Month</div>
         <div style="display:flex;align-items:baseline;gap:12px;margin-top:6px;"><span style="font:600 52px/1 'Playfair Display';color:var(--ink);">{{ totalImpactPerMonthLabel }}</span><span style="font:600 26px/1 'Playfair Display';color:var(--revenue);">{{ totalImpactPerYearLabel }}/yr</span></div>
-        <div style="font:400 16px/1.4 'Lato';color:var(--muted);margin-top:8px;"><strong style="color:var(--ink);">{{ revAvgPerMonthLabel }}</strong> generated + <strong style="color:var(--ink);">{{ totalImpactSavedLabel }}</strong> saved</div>
+        <div style="font:400 16px/1.4 'Lato';color:var(--muted);margin-top:8px;"><strong style="color:var(--ink);">{{ revAvgPerMonthLabel }}</strong> from phone &amp; chat-assisted sales + <strong style="color:var(--ink);">{{ totalImpactSavedLabel }}</strong> saved</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
           <sc-if value="{{ hasTotalImpactYoY }}" hint-placeholder-val="{{ false }}"><span style="font:700 14px/1 'Lato';color:var(--muted);background:#F5F2EE;border-radius:12px;padding:5px 11px;display:inline-block;"><span style="color:{{ totalImpactYoYColor }};">{{ totalImpactYoYArrow }}</span> {{ totalImpactYoYRest }}</span></sc-if>
           <sc-if value="{{ hasTotalImpactMoM }}" hint-placeholder-val="{{ false }}"><span style="font:700 14px/1 'Lato';color:var(--muted);background:#F5F2EE;border-radius:12px;padding:5px 11px;display:inline-block;"><span style="color:{{ totalImpactMoMColor }};">{{ totalImpactMoMArrow }}</span> {{ totalImpactMoMRest }}</span></sc-if>
@@ -8314,7 +8317,7 @@ a:hover{color:var(--ink-deep);}
             </span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font:700 17px/1 'Lato';">Chat Orders</span>
+            <span style="font:700 17px/1 'Lato';">Chat-Assisted Orders</span>
             <span style="display:flex;align-items:baseline;gap:10px;">
               <sc-if value="{{ hasChatYoY }}" hint-placeholder-val="{{ false }}"><span style="font:700 14px/1 'Lato';background:#F5F2EE;border-radius:12px;padding:4px 9px;color:{{ chatYoYColor }};">{{ chatYoYLabel }}</span></sc-if>
               <sc-if value="{{ hasChatMoM }}" hint-placeholder-val="{{ false }}"><span style="font:700 14px/1 'Lato';background:#F5F2EE;border-radius:12px;padding:4px 9px;color:{{ chatMoMColor }};">{{ chatMoMLabel }}</span></sc-if>
@@ -8595,7 +8598,7 @@ a:hover{color:var(--ink-deep);}
         </sc-if>
       </div>
       <div style="background:#fff;border:1px solid #E1DACE;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:10px;">
-        <div style="font:700 16px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:#5F7D5E;display:flex;align-items:center;gap:10px;"><div style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--ink-deep);display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="#fff"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"></path></svg></div>Chat — Revenue</div><span sc-camel-on-click="{{ openChatEffExpand }}" title="Expand" style="cursor:pointer;font:700 16px/1 'Lato';color:#B9B2A4;margin-left:auto;">⤢</span>
+        <div style="font:700 16px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:#5F7D5E;display:flex;align-items:center;gap:10px;"><div style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--ink-deep);display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="#fff"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"></path></svg></div>Chat-Assisted Revenue</div><span sc-camel-on-click="{{ openChatEffExpand }}" title="Expand" style="cursor:pointer;font:700 16px/1 'Lato';color:#B9B2A4;margin-left:auto;">⤢</span>
         <div style="display:flex;gap:28px;flex-wrap:wrap;">
           <sc-if value="{{ hasChatRevenue }}" hint-placeholder-val="{{ true }}"><div><div style="font:600 32px/1 'Playfair Display';">{{ chatRevenueLabel }}</div><div style="font:700 14px/1.2 'Lato';letter-spacing:.05em;text-transform:uppercase;color:#7A756C;margin-top:5px;">Assisted Revenue</div><sc-if value="{{ hasChatRevenueTrend }}" hint-placeholder-val="{{ false }}"><div style="font:700 14px/1 'Lato';background:#F5F2EE;border-radius:10px;padding:3px 8px;margin-top:5px;display:inline-flex;gap:7px;white-space:nowrap;"><sc-if value="{{ hasChatRevenueMom }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ chatRevenueMomColor }};">{{ chatRevenueMomArrow }}</span> {{ chatRevenueMomRest }}</span></sc-if><sc-if value="{{ hasChatRevenueYoy }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ chatRevenueYoyColor }};">{{ chatRevenueYoyArrow }}</span> {{ chatRevenueYoyRest }}</span></sc-if></div></sc-if></div></sc-if>
           <sc-if value="{{ hasChatAov }}" hint-placeholder-val="{{ true }}"><div style="padding-left:24px;border-left:1px solid #E1DACE;"><div style="font:600 32px/1 'Playfair Display';">{{ chatAovLabel }}</div><div style="font:700 14px/1.2 'Lato';letter-spacing:.05em;text-transform:uppercase;color:#7A756C;margin-top:5px;">Chat AOV</div><sc-if value="{{ hasChatAovTrend }}" hint-placeholder-val="{{ false }}"><div style="font:700 14px/1 'Lato';background:#F5F2EE;border-radius:10px;padding:3px 8px;margin-top:5px;display:inline-flex;gap:7px;white-space:nowrap;"><sc-if value="{{ hasChatAovMom }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ chatAovMomColor }};">{{ chatAovMomArrow }}</span> {{ chatAovMomRest }}</span></sc-if><sc-if value="{{ hasChatAovYoy }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ chatAovYoyColor }};">{{ chatAovYoyArrow }}</span> {{ chatAovYoyRest }}</span></sc-if></div></sc-if></div></sc-if>
@@ -9597,6 +9600,16 @@ const FEED_FIELD_IDS = { emailVol: 'email_sent', chatVol: 'chat_created', smsVol
   voiceVol: 'voice_calls_answered_total', phoneOrders: 'phone_new_revenue', rebill: 'phone_rebill_revenue' };
 // Shopify launch (web orders moved from UltraCart to Shopify, Mar 2025). Feed.gs carries this break; the copy here only
 // fills in until a feed built with the updated Feed.gs arrives, so the flag never depends on deploy order.
+// Outside benchmarks shown as markers. Every entry needs a source a skeptical reader can check; leave a metric out rather
+// than show an unsourced number. Values use the dashboard's own scale (CSAT = 1-5 average x 20).
+const BENCHMARKS = {
+  csat: { value: 90.6, label: 'Industry median',
+          source: 'Gorgias Ecom Lab, Health & Beauty median CSAT 4.53 / 5 (x20 = 90.6%), Mar 2026 data, brands around $10M GMV. ecom-lab.gorgias.com' },
+};
+// Internal goals that are not outside benchmarks (labelled as goals, never as industry figures).
+const CHANNEL_GOALS = {
+  email_automation: { value: 25, label: 'Email automation goal 25%', source: 'Goal set from Gorgias implementation guidance (not a published benchmark). Gorgias\u2019s public channel data shows about 1 in 26 email tickets AI-resolved across all merchants, mostly because many have email AI off.' },
+};
 const SHOPIFY_BREAK = { ids: ['voice_calls_offered', 'voice_calls_answered', 'voice_calls_answered_total', 'voice_true_abandons', 'voice_aht_min',
   'voice_sub_cancel_calls', 'voice_sub_saves', 'voice_sub_save_rate', 'voice_order_cancel_calls', 'voice_order_save_rate',
   'phone_new_orders', 'phone_new_revenue', 'phone_aov', 'phone_conversion_rate', 'phone_rebills', 'phone_rebill_revenue',
@@ -9761,6 +9774,35 @@ function psState_() {
 }
 function psSetYear(y) { const s = psState_(); s.year = String(y); s.exp = {}; try { localStorage.setItem(PS_SEL_KEY, JSON.stringify({ year: s.year })); } catch (e) {} renderPhoneSalesPage(true); }
 function psToggleMonth(ym) { const s = psState_(); s.exp[ym] = !s.exp[ym]; renderPhoneSalesPage(true); }
+function psSetFunnelMonth(m) { const s = psState_(); s.fm = m; renderPhoneSalesPage(true); }
+// Every month of the funnel in one table, opened in the shared drill-down.
+function psFunnelDetail() {
+  const feed = window.__CX_FEED || {}, FN = feed.phone_funnel || { months: [] };
+  const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const mv = {}; (feed.months || []).forEach(r => { mv[r.month] = r.values || {}; });
+  const num = x => (x === null || x === undefined || x === '' || isNaN(Number(x))) ? null : Number(x);
+  const n0 = x => x == null ? '—' : Math.round(x).toLocaleString('en-US');
+  const p1 = x => x == null ? '—' : (x * 100).toFixed(1) + '%';
+  const u0 = x => x == null ? '—' : '$' + Math.round(x).toLocaleString('en-US');
+  const rows = (FN.months || []).filter(r => r.month >= '2025-04').sort((a, b) => (a.month < b.month ? 1 : -1)).map(r => {
+    const v = mv[r.month] || {}, orders = num(v.phone_new_orders);
+    const reach = r.purchase_calls ? (r.purchase_calls - (r.purchase_automated || 0)) / r.purchase_calls : null;
+    const attach = r.month >= (FN.addons_from || '9999') && orders && r.addon_orders != null ? r.addon_orders / orders : null;
+    const V = r.value90, per90 = V && V.orders ? V.revenue_90d / V.orders : null, perUp = V && V.orders ? V.upfront_revenue / V.orders : null;
+    return [MN[+r.month.slice(5) - 1] + ' ' + r.month.slice(0, 4), n0(r.purchase_calls), n0(r.pre_purchase_calls), p1(reach), n0(orders),
+            p1(num(v.phone_conversion_rate)), num(v.phone_aov) == null ? '—' : '$' + num(v.phone_aov).toFixed(2), p1(attach),
+            r.month >= (FN.addons_from || '9999') ? u0(r.addon_revenue) : '\u2014', u0(per90),
+            per90 && perUp ? '×' + (per90 / perUp).toFixed(2) : '—'];
+  });
+  const th = (t, l) => '<th style="text-align:' + (l ? 'left' : 'right') + ';font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;">' + t + '</th>';
+  const head = ['Month', 'Purchase calls', 'Pre-purchase', 'Reached rep', 'Orders', 'Conversion', 'AOV', 'Add-on rate', 'Add-on rev', '90-day value / order', '\u00d7 upfront'];
+  const html = '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);"><thead><tr>' +
+    head.map((h, i) => th(h, i === 0)).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map((c, i) => '<td style="text-align:' + (i ? 'right' : 'left') + ';padding:6px 8px;border-bottom:1px solid #EFEAE0;white-space:nowrap;">' + c + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>' +
+    '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:10px;">Purchase and pre-purchase calls start Sep 2026 (FlipCX reasons by month). Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale; pre-purchase = product questions, promo codes, gift cards, points. Reached rep = not resolved by the AI. Conversion = phone new orders ÷ inbound calls connected (Power BI). Add-ons = UltraCart “Add” items on phone orders, from ' + MN[+(FN.addons_from || '2026-08').slice(5) - 1] + ' ' + (FN.addons_from || '2026-08').slice(0, 4) + '. 90-day value = everything the same customer bought in the 90 days from the phone order (rebills and repeat orders included), shown once the month has had 90 days; \u00d7 upfront compares it with the same orders\u2019 own upfront value. $0 orders, replacements and test orders are excluded throughout.</div>';
+  cxDrill.open({ title: 'Phone sales funnel by month', subtitle: 'Newest first. Blank = not tracked yet for that month.', html: html });
+}
 function psToggleAll() { const s = psState_(); s.expandAll = !s.expandAll; s.exp = {}; renderPhoneSalesPage(true); }
 
 function renderPhoneSalesPage(force) {
@@ -9832,6 +9874,70 @@ function renderPhoneSalesPage(force) {
     '<div style="font:600 34px/1 \'Playfair Display\';color:var(--ink);">' + big + '</div>' +
     '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';">' + sub + '</div>' + (extra ? '<div>' + extra + '</div>' : '') + '</div>';
   const yBtn = y => '<span onclick="psSetYear(\'' + y + '\')" style="cursor:pointer;font:700 13px/1 Lato;padding:8px 14px;' + (y === Y ? 'background:' + ACC + ';color:#fff;' : 'color:var(--ink);') + '">' + y + '</span>';
+
+  // ---- phone funnel (Dec 2026): purchase-intent demand -> reached a rep -> orders -> in-call add-ons -> 90-day value ----
+  // Source: feed.phone_funnel (FlipCX intents split by the Reason Map's sales_stage, UltraCart add-ons, 90-day value of
+  // phone new orders) + feed.months for orders, conversion, AOV and total calls. Conversion stays Power BI's definition
+  // (orders / inbound calls connected): orders also come from calls that started as other reasons, so dividing orders by
+  // purchase-intent calls would overstate it (Sep 2026 came out above 100%).
+  const FN = feed.phone_funnel || { months: [] };
+  const fnMonths = (FN.months || []).filter(r => r.purchase_calls != null).map(r => r.month).sort();
+  const mv = {}; (feed.months || []).forEach(r => { mv[r.month] = r.values || {}; });
+  const fnRow = m => (FN.months || []).find(r => r.month === m) || {};
+  const mLab = m => MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4);
+  let funnelHtml = '';
+  if (fnMonths.length) {
+    // Default: the latest month that also has its orders closed in the feed (intents can land a few days earlier).
+    const closed = fnMonths.filter(m => mv[m] && mv[m].phone_new_orders != null);
+    const FM = fnMonths.indexOf(S.fm) >= 0 ? S.fm : (closed.length ? closed[closed.length - 1] : fnMonths[fnMonths.length - 1]);
+    const r = fnRow(FM), v = mv[FM] || {};
+    const num = x => (x === null || x === undefined || x === '' || isNaN(Number(x))) ? null : Number(x);
+    const calls = num(v.flip_calls_total), aiHang = num(v.flip_abandoned);
+    const orders = num(v.phone_new_orders), conv = num(v.phone_conversion_rate), aov = num(v.phone_aov);
+    const reach = r.purchase_calls ? (r.purchase_calls - (r.purchase_automated || 0)) / r.purchase_calls : null;
+    const addonOn = FM >= (FN.addons_from || '9999');
+    const attach = addonOn && orders && r.addon_orders != null ? r.addon_orders / orders : null;
+    // 90-day value: the latest month that has had a full 90 days (the selected month usually hasn't yet).
+    const v90m = (FN.months || []).filter(x => x.value90 && x.value90.orders).map(x => x.month).sort().pop();
+    const V = v90m ? fnRow(v90m).value90 : null;
+    const perUp = V ? V.upfront_revenue / V.orders : null, per90 = V ? V.revenue_90d / V.orders : null;
+    const arrow = '<div style="display:flex;align-items:center;justify-content:center;color:#B8B0A1;font:700 20px/1 Lato;">›</div>';
+    const step = (n, title, big, lines) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:6px;">' +
+      '<div style="display:flex;align-items:center;gap:8px;"><span style="width:20px;height:20px;border-radius:50%;background:' + ACC + ';color:#fff;font:700 11px/20px Lato;text-align:center;flex-shrink:0;">' + n + '</span>' +
+      '<span style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">' + title + '</span></div>' +
+      '<div style="font:600 32px/1 \'Playfair Display\';color:var(--ink);">' + big + '</div>' +
+      lines.filter(Boolean).map(l => '<div style="font:400 12px/1.35 Lato;color:' + MUTED + ';">' + l + '</div>').join('') + '</div>';
+    const steps = [
+      step(1, 'Purchase-intent calls', r.purchase_calls == null ? '—' : n0(r.purchase_calls), [
+        '<b style="color:var(--ink);">+' + n0(r.pre_purchase_calls || 0) + '</b> more asked about products or promo codes first',
+        r.intent_calls ? 'of ' + n0(r.intent_calls) + ' calls with a detected reason' + (calls ? ' (' + Math.round(r.intent_calls / calls * 100) + '% of ' + n0(calls) + ' calls)' : '') : '']),
+      step(2, 'Reached a rep', reach == null ? '—' : (reach * 100).toFixed(1) + '%', [
+        'the AI can’t take orders, so it resolved only ' + n0(r.purchase_automated || 0) + ' of them',
+        aiHang != null ? n0(aiHang) + ' callers (any reason) hung up while talking to the AI; FlipCX doesn’t report hang-ups by reason' : '']),
+      step(3, 'Phone orders', orders == null ? '\u2014' : n0(orders), orders == null ? ['this month\u2019s orders aren\u2019t closed in the feed yet'] : [
+        conv != null ? '<b style="color:var(--ink);">' + pc(conv) + '</b> conversion (orders ÷ inbound calls connected)' : '',
+        aov != null ? '<b style="color:var(--ink);">' + usd2(aov) + '</b> AOV' : '']),
+      step(4, 'In-call add-ons', attach == null ? (addonOn && r.addon_orders != null ? n0(r.addon_orders) : '\u2014') : (attach * 100).toFixed(1) + '%', addonOn && attach == null && r.addon_orders != null ? [
+        'orders with an \u201cAdd\u201d item; the rate appears once the month\u2019s orders close',
+        r.addon_revenue != null ? '<b style="color:var(--ink);">' + usd0(r.addon_revenue) + '</b> add-on revenue' : ''] : addonOn ? [
+        'of orders had an “Add” item (' + n0(r.addon_orders || 0) + ' orders)',
+        r.addon_revenue != null ? '<b style="color:var(--ink);">' + usd0(r.addon_revenue) + '</b> add-on revenue' : ''] : [
+        'tracked from ' + mLab(FN.addons_from) + ', once every phone order went through UltraCart']),
+      step(5, '90-day value per order', per90 == null ? '—' : usd0(per90), V ? [
+        'vs <b style="color:var(--ink);">' + usd0(perUp) + '</b> upfront (' + (per90 >= perUp ? '+' : '−') + Math.abs(Math.round((per90 / perUp - 1) * 100)) + '%): rebills and repeat orders from the same customer',
+        'orders from ' + mLab(v90m) + ', the latest month with a full 90 days'] : ['needs 90 days after month end']),
+    ];
+    const chips = fnMonths.map(m => '<span onclick="psSetFunnelMonth(\'' + m + '\')" style="cursor:pointer;font:700 12px/1 Lato;padding:7px 12px;' + (m === FM ? 'background:' + ACC + ';color:#fff;' : 'color:var(--ink);') + '">' + MN[+m.slice(5) - 1] + ' ' + m.slice(2, 4) + '</span>').join('');
+    const wide = root.clientWidth > 1100;
+    funnelHtml = '<div data-ps-funnel="" style="display:flex;flex-direction:column;gap:8px;">' +
+      '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+        '<div><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Phone sales funnel · ' + mLab(FM) + '</div>' +
+        '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">From callers who want to buy to what an order is worth 90 days later. Reasons come from what the caller tells the FlipCX AI first.</div></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;"><span style="display:inline-flex;border:2px solid ' + ACC + ';border-radius:8px;overflow:hidden;">' + chips + '</span>' +
+        '<span onclick="psFunnelDetail()" title="Every month, every step" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:6px;padding:5px 9px;">Detail ⤢</span></div></div>' +
+      '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(4,minmax(0,1fr) 14px) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:' + (wide ? '6px' : '10px') + ';align-items:stretch;">' +
+        (wide ? steps.join(arrow) : steps.join('')) + '</div></div>';
+  }
 
   // ---- KPI strip ----
   const kpis = '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;" data-ps-kpis="">' +
@@ -9983,10 +10089,11 @@ function renderPhoneSalesPage(force) {
   root.innerHTML =
     '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
       '<div style="min-width:0;flex:1;"><h1 style="font:500 24px/1 \'Playfair Display\';margin:0;color:' + ACC + ';">Phone Sales</h1>' +
-      '<div style="font:400 13px/1.4 Lato;color:' + MUTED + ';margin-top:6px;">New orders taken by phone agents, split into sale and regular periods from the marketing calendar. Same data as the Phone Sales Performance Analysis sheet. Higher is better.</div></div>' +
+      '<div style="font:400 13px/1.4 Lato;color:' + MUTED + ';margin-top:6px;">The funnel from callers who want to buy to what an order is worth 90 days later, then new phone orders split into sale and regular periods from the marketing calendar (same data as the Phone Sales Performance Analysis sheet). Higher is better.</div></div>' +
       '<div style="display:flex;align-items:center;gap:10px;"><span style="font:700 11px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Year</span>' +
       '<span style="display:inline-flex;border:2px solid ' + ACC + ';border-radius:8px;overflow:hidden;">' + years.map(yBtn).join('') + '</span></div></div>' +
-    '<div style="display:flex;flex-direction:column;gap:12px;">' + kpis +
+    '<div style="display:flex;flex-direction:column;gap:12px;">' + funnelHtml +
+      (funnelHtml ? '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';margin-top:10px;">Sale vs regular days \u00b7 ' + yearLabel + '</div>' : '') + kpis +
       '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:12px;">' + liftCard + chart + '</div>' +
       table + campTable + '</div>' +
     '<div style="font:400 11px/1.4 Lato;color:' + MUTED + ';margin-top:10px;">' +
@@ -10415,6 +10522,48 @@ function retFocus(name) {
   const sc = sec && sec.parentElement;
   if (sc && row) { const top = row.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 60; sc.scrollTo({ top: top, behavior: 'smooth' }); }
 }
+// ------------------------------------------------------------------------------------------------
+// Shared drill-down modal (Dec 2026). Any page, template or self-rendering, opens detail the same way:
+//   cxDrill.open({ title, subtitle, period, html })   -> overlay with a close button; Esc / backdrop click closes.
+// One modal at a time; body scroll is locked while open. The headline stays on the page; detail lives here.
+// ------------------------------------------------------------------------------------------------
+const cxDrill = (() => {
+  let el = null, prevOverflow = '';
+  const esc = (e) => { if (e.key === 'Escape') close(); };
+  const close = () => {
+    if (!el) return;
+    el.remove(); el = null;
+    document.body.style.overflow = prevOverflow;
+    document.removeEventListener('keydown', esc);
+  };
+  const t = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const open = ({ title = '', subtitle = '', period = '', html = '' } = {}) => {
+    close();
+    el = document.createElement('div');
+    el.setAttribute('data-cx-drill', '');
+    el.style.cssText = 'position:fixed;inset:0;background:rgba(30,26,20,.55);z-index:220;display:flex;align-items:center;justify-content:center;padding:40px 16px;';
+    el.innerHTML =
+      '<div role="dialog" aria-modal="true" aria-label="' + t(title) + '" style="background:var(--card,#fff);border-radius:14px;max-width:min(1100px,100%);width:100%;max-height:100%;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.25);">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px;">' +
+          '<div><div style="font:700 16px/1.2 Lato;letter-spacing:.06em;text-transform:uppercase;color:var(--sage-deep,#3B4A3A);">' + t(title) + '</div>' +
+          (subtitle ? '<div style="font:400 13px/1.35 Lato;color:var(--muted,#7A756C);margin-top:4px;">' + t(subtitle) + '</div>' : '') + '</div>' +
+          '<div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">' +
+            (period ? '<span style="font:700 12px/1 Lato;color:var(--ink,#1E1A14);background:#EFEAE0;border-radius:999px;padding:6px 10px;white-space:nowrap;">' + t(period) + '</span>' : '') +
+            '<span data-cx-drill-close title="Close" style="cursor:pointer;font:700 22px/1 Lato;color:var(--muted,#7A756C);padding:0 4px;">✕</span>' +
+          '</div>' +
+        '</div>' + html +
+      '</div>';
+    el.addEventListener('click', (e) => { if (e.target === el || e.target.hasAttribute('data-cx-drill-close')) close(); });
+    prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(el);
+  };
+  return { open, close, isOpen: () => !!el };
+})();
+window.cxDrill = cxDrill;
+
+window.psSetFunnelMonth = psSetFunnelMonth; window.psFunnelDetail = psFunnelDetail;
 window.psSetYear = psSetYear; window.psToggleMonth = psToggleMonth; window.psToggleAll = psToggleAll; window.renderPhoneSalesPage = renderPhoneSalesPage;
 window.retFocus = retFocus; window.retGoProducts = retGoProducts; window.retToggleTable = retToggleTable; window.retExpand = retExpand; window.retTogglePicker = retTogglePicker; window.retSetMode = retSetMode; window.retToggleMonth = retToggleMonth; window.retSetChart = retSetChart; window.renderReturns = renderReturns;
 
@@ -10898,7 +11047,7 @@ class Component extends DCLogic {
     // The scale is fixed rather than fitted to the data, so the same distance always means the same gap.
     const GAUGE_RIM_LEN = 245.044; // inner zone rim (r = 78)
     const GAUGE_LEN = 270.177;
-    const goalGauge = (key, shown, goal, lowerIsBetter, unit) => {
+    const goalGauge = (key, shown, goal, lowerIsBetter, unit, bench) => {
       if (shown == null || goal == null) return { has: false };
       const lo = lowerIsBetter ? goal + 15 : goal - 20, hi = lowerIsBetter ? Math.max(0, goal - 15) : Math.min(100, goal + 10);
       const at = (x) => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100));
@@ -10921,11 +11070,17 @@ class Component extends DCLogic {
         goalText: 'GOAL ' + fmtS(goal),
         loText: fmtS(lo) + (lowerIsBetter ? ' (more)' : ''), hiText: fmtS(hi) + (lowerIsBetter ? ' (fewer)' : ''),
         gapText: margin === 0 ? 'Met the goal exactly' : (margin > 0 ? 'Beat the goal by ' : 'Missed the goal by ') + n + u,
+        // Optional outside benchmark: a short dashed tick inside the arc + a sourced caption (never a second label on the
+        // arc, which would collide with the goal label when the two values are close).
+        hasBench: !!(bench && bench.value != null),
+        benchDeg: bench && bench.value != null ? (at(bench.value) * 1.8).toFixed(2) : '0',
+        benchText: bench && bench.value != null ? bench.label + ' ' + fmtS(bench.value) : '',
+        benchTip: bench && bench.value != null ? bench.source : '',
       };
     };
     const nearGauge = (g, key, near) => (!near || !g.has) ? g : Object.assign(g, { color: '#B9852F', hatchStroke: 'url(#gh-near-' + key + ')',
       gapText: g.gapText.replace('Missed the goal by', 'Just below goal, by') });
-    const csatGauge = nearGauge(goalGauge('csat', csatShown, csatGoalVal, false, 'pts'), 'csat', near1);
+    const csatGauge = nearGauge(goalGauge('csat', csatShown, csatGoalVal, false, 'pts', BENCHMARKS.csat), 'csat', near1);
     const slaGauge = nearGauge(goalGauge('sla', slaShown, slaGoalVal, false, 'pts'), 'sla', near2);
     const contactsGauge = goalGauge('contacts', contactsPer100, contactsGoalVal, true, '');
     const costGauge = (() => {
@@ -11047,7 +11202,7 @@ class Component extends DCLogic {
         if (hasCostBudget && !goal4) (near4 ? soft : hard).push(near4 ? 'spend is just over budget' : 'spend is over budget');
         const wlRising = wlChange != null && wlChange > 0;
         const missed = hard;
-        const parts = hard.concat(soft, wlRising ? ['agent workload is up vs a year ago'] : []);
+        const parts = hard.concat(soft, wlRising ? ['human workload is up vs a year ago'] : []);
         const ok = !parts.length, attention = missed.length > 0 || wlRising;
         const detail = ok ? 'Every graded measure met its goal' : parts.join('; ').replace(/^./, c => c.toUpperCase());
         return {
@@ -12447,6 +12602,7 @@ class Component extends DCLogic {
 
       emailIsFullAgent: emailAutoAvg < 0.5, emailIsSplit: emailAutoAvg >= 0.5,
       emailAgentPctLabel: pctW(100 - emailAutoAvg), emailAutoPctLabel: pctW(emailAutoAvg),
+      emailGoalLeft: String(100 - CHANNEL_GOALS.email_automation.value), emailGoalTip: CHANNEL_GOALS.email_automation.label + ' \u2014 ' + CHANNEL_GOALS.email_automation.source,
       voiceAgentPctLabel: pctW(100 - voiceAutoAvg), voiceAutoPctLabel: pctW(voiceAutoAvg),
       chatAgentPctLabel: pctW(100 - chatAutoAvg), chatAutoPctLabel: pctW(chatAutoAvg),
       smsIsFullAgent: smsAutoAvg < 0.5, smsIsSplit: smsAutoAvg >= 0.5,
