@@ -9774,7 +9774,13 @@ function psState_() {
 }
 function psSetYear(y) { const s = psState_(); s.year = String(y); s.exp = {}; try { localStorage.setItem(PS_SEL_KEY, JSON.stringify({ year: s.year })); } catch (e) {} renderPhoneSalesPage(true); }
 function psToggleMonth(ym) { const s = psState_(); s.exp[ym] = !s.exp[ym]; renderPhoneSalesPage(true); }
-function psSetFunnelMonth(m) { const s = psState_(); s.fm = m; renderPhoneSalesPage(true); }
+function psFunnelPicker() { const s = psState_(); s.fopen = !s.fopen; renderPhoneSalesPage(true); }
+function psFunnelMode(k) { const s = psState_(); s.fmode = k; s.fms = []; s.fopen = false; renderPhoneSalesPage(true); }
+function psFunnelMonth(m) {
+  const s = psState_(), cur = (s.fms && s.fms.length) ? s.fms.slice() : (window.__PS_FMS_SHOWN || []).slice();
+  const i = cur.indexOf(m); if (i >= 0) cur.splice(i, 1); else cur.push(m);
+  s.fms = cur; renderPhoneSalesPage(true);
+}
 // Every month of the funnel in one table, opened in the shared drill-down.
 function psFunnelDetail() {
   const feed = window.__CX_FEED || {}, FN = feed.phone_funnel || { months: [] };
@@ -9877,27 +9883,47 @@ function renderPhoneSalesPage(force) {
 
   // ---- phone funnel (Dec 2026): purchase-intent demand -> reached a rep -> orders -> in-call add-ons -> 90-day value ----
   // Source: feed.phone_funnel (FlipCX intents split by the Reason Map's sales_stage, UltraCart add-ons, 90-day value of
-  // phone new orders) + feed.months for orders, conversion, AOV and total calls. Conversion stays Power BI's definition
+  // phone new orders) + feed.months for orders, revenue, conversion and total calls. Conversion stays Power BI's definition
   // (orders / inbound calls connected): orders also come from calls that started as other reasons, so dividing orders by
-  // purchase-intent calls would overstate it (Sep 2026 came out above 100%).
+  // purchase-intent calls would overstate it (Sep 2026 came out above 100%). Own month filter (only months with funnel
+  // data); several months are summed before dividing, like every other section.
   const FN = feed.phone_funnel || { months: [] };
   const fnMonths = (FN.months || []).filter(r => r.purchase_calls != null).map(r => r.month).sort();
   const mv = {}; (feed.months || []).forEach(r => { mv[r.month] = r.values || {}; });
   const fnRow = m => (FN.months || []).find(r => r.month === m) || {};
   const mLab = m => MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4);
+  const numv = x => (x === null || x === undefined || x === '' || isNaN(Number(x))) ? null : Number(x);
   let funnelHtml = '';
   if (fnMonths.length) {
-    // Default: the latest month that also has its orders closed in the feed (intents can land a few days earlier).
+    // Months whose orders have closed in the feed (FlipCX reasons can land a few days before the month's orders).
     const closed = fnMonths.filter(m => mv[m] && mv[m].phone_new_orders != null);
-    const FM = fnMonths.indexOf(S.fm) >= 0 ? S.fm : (closed.length ? closed[closed.length - 1] : fnMonths[fnMonths.length - 1]);
-    const r = fnRow(FM), v = mv[FM] || {};
-    const num = x => (x === null || x === undefined || x === '' || isNaN(Number(x))) ? null : Number(x);
-    const calls = num(v.flip_calls_total), aiHang = num(v.flip_abandoned);
-    const orders = num(v.phone_new_orders), conv = num(v.phone_conversion_rate), aov = num(v.phone_aov);
-    const reach = r.purchase_calls ? (r.purchase_calls - (r.purchase_automated || 0)) / r.purchase_calls : null;
-    const addonOn = FM >= (FN.addons_from || '9999');
-    const attach = addonOn && orders && r.addon_orders != null ? r.addon_orders / orders : null;
-    // 90-day value: the latest month that has had a full 90 days (the selected month usually hasn't yet).
+    const pool = closed.length ? closed : fnMonths;
+    const picked = (S.fms || []).filter(m => fnMonths.indexOf(m) >= 0).sort();
+    const FMs = picked.length ? picked : (S.fmode === 'last3' ? pool.slice(-3) : (S.fmode === 'all' ? fnMonths.slice() : pool.slice(-1)));
+    window.__PS_FMS_SHOWN = FMs.slice();
+    const periodLab = FMs.length === 1 ? mLab(FMs[0]) : (FMs[0].slice(0, 4) === FMs[FMs.length - 1].slice(0, 4)
+      ? MN[+FMs[0].slice(5) - 1] + '–' + MN[+FMs[FMs.length - 1].slice(5) - 1] + ' ' + FMs[0].slice(0, 4)
+      : mLab(FMs[0]) + ' – ' + mLab(FMs[FMs.length - 1]));
+    const sum = f => FMs.reduce((a, m) => a + (f(m) || 0), 0);
+    const allHave = f => FMs.every(m => f(m) != null);
+    const purchase = sum(m => fnRow(m).purchase_calls), auto = sum(m => fnRow(m).purchase_automated), pre = sum(m => fnRow(m).pre_purchase_calls);
+    const intents = sum(m => fnRow(m).intent_calls);
+    const callsF = m => numv((mv[m] || {}).flip_calls_total), hangF = m => numv((mv[m] || {}).flip_abandoned);
+    const ordF = m => numv((mv[m] || {}).phone_new_orders), revF = m => numv((mv[m] || {}).phone_new_revenue), convF = m => numv((mv[m] || {}).phone_conversion_rate);
+    const calls = allHave(callsF) ? sum(callsF) : null, aiHang = allHave(hangF) ? sum(hangF) : null;
+    const ordMonths = FMs.filter(m => ordF(m) != null);
+    const orders = ordMonths.length ? ordMonths.reduce((a, m) => a + ordF(m), 0) : null;
+    const rev = ordMonths.length ? ordMonths.reduce((a, m) => a + (revF(m) || 0), 0) : null;
+    const connected = ordMonths.reduce((a, m) => a + (convF(m) ? ordF(m) / convF(m) : 0), 0);
+    const conv = connected ? orders / connected : null, aov = orders ? rev / orders : null;
+    const missingOrd = FMs.filter(m => ordF(m) == null);
+    const reach = purchase ? (purchase - auto) / purchase : null;
+    const adM = FMs.filter(m => m >= (FN.addons_from || '9999') && fnRow(m).addon_orders != null);
+    const adOrders = adM.reduce((a, m) => a + fnRow(m).addon_orders, 0), adRev = adM.reduce((a, m) => a + (fnRow(m).addon_revenue || 0), 0);
+    const adBase = adM.filter(m => ordF(m) != null).reduce((a, m) => a + ordF(m), 0);
+    const adBaseOrders = adM.filter(m => ordF(m) != null).reduce((a, m) => a + fnRow(m).addon_orders, 0);
+    const attach = adBase ? adBaseOrders / adBase : null;
+    // 90-day value: the latest month that has had a full 90 days (the selected months usually haven't yet).
     const v90m = (FN.months || []).filter(x => x.value90 && x.value90.orders).map(x => x.month).sort().pop();
     const V = v90m ? fnRow(v90m).value90 : null;
     const perUp = V ? V.upfront_revenue / V.orders : null, per90 = V ? V.revenue_90d / V.orders : null;
@@ -9908,33 +9934,49 @@ function renderPhoneSalesPage(force) {
       '<div style="font:600 32px/1 \'Playfair Display\';color:var(--ink);">' + big + '</div>' +
       lines.filter(Boolean).map(l => '<div style="font:400 12px/1.35 Lato;color:' + MUTED + ';">' + l + '</div>').join('') + '</div>';
     const steps = [
-      step(1, 'Purchase-intent calls', r.purchase_calls == null ? '—' : n0(r.purchase_calls), [
-        '<b style="color:var(--ink);">+' + n0(r.pre_purchase_calls || 0) + '</b> more asked about products or promo codes first',
-        r.intent_calls ? 'of ' + n0(r.intent_calls) + ' calls with a detected reason' + (calls ? ' (' + Math.round(r.intent_calls / calls * 100) + '% of ' + n0(calls) + ' calls)' : '') : '']),
+      step(1, 'Purchase-intent calls', n0(purchase), [
+        '<b style="color:var(--ink);">+' + n0(pre) + '</b> more asked about products or promo codes first',
+        intents ? 'of ' + n0(intents) + ' calls with a detected reason' + (calls ? ' (' + Math.round(intents / calls * 100) + '% of ' + n0(calls) + ' calls)' : '') : '']),
       step(2, 'Reached a rep', reach == null ? '—' : (reach * 100).toFixed(1) + '%', [
-        'the AI can’t take orders, so it resolved only ' + n0(r.purchase_automated || 0) + ' of them',
+        'the AI can’t take orders, so it resolved only ' + n0(auto) + ' of them',
         aiHang != null ? n0(aiHang) + ' callers (any reason) hung up while talking to the AI; FlipCX doesn’t report hang-ups by reason' : '']),
-      step(3, 'Phone orders', orders == null ? '\u2014' : n0(orders), orders == null ? ['this month\u2019s orders aren\u2019t closed in the feed yet'] : [
+      step(3, 'Phone orders', orders == null ? '—' : n0(orders), orders == null ? ['orders for ' + periodLab + ' aren’t closed in the feed yet'] : [
         conv != null ? '<b style="color:var(--ink);">' + pc(conv) + '</b> conversion (orders ÷ inbound calls connected)' : '',
-        aov != null ? '<b style="color:var(--ink);">' + usd2(aov) + '</b> AOV' : '']),
-      step(4, 'In-call add-ons', attach == null ? (addonOn && r.addon_orders != null ? n0(r.addon_orders) : '\u2014') : (attach * 100).toFixed(1) + '%', addonOn && attach == null && r.addon_orders != null ? [
-        'orders with an \u201cAdd\u201d item; the rate appears once the month\u2019s orders close',
-        r.addon_revenue != null ? '<b style="color:var(--ink);">' + usd0(r.addon_revenue) + '</b> add-on revenue' : ''] : addonOn ? [
-        'of orders had an “Add” item (' + n0(r.addon_orders || 0) + ' orders)',
-        r.addon_revenue != null ? '<b style="color:var(--ink);">' + usd0(r.addon_revenue) + '</b> add-on revenue' : ''] : [
-        'tracked from ' + mLab(FN.addons_from) + ', once every phone order went through UltraCart']),
+        aov != null ? '<b style="color:var(--ink);">' + usd2(aov) + '</b> AOV' : '',
+        missingOrd.length ? 'excludes ' + missingOrd.map(mLab).join(', ') + ' (orders not closed yet)' : '']),
+      step(4, 'In-call add-ons', attach != null ? (attach * 100).toFixed(1) + '%' : (adM.length ? n0(adOrders) : '—'), !adM.length ? [
+        'tracked from ' + mLab(FN.addons_from || '2026-08') + ', once every phone order went through UltraCart'] : attach != null ? [
+        'of orders had an “Add” item (' + n0(adBaseOrders) + ' orders)',
+        '<b style="color:var(--ink);">' + usd0(adRev) + '</b> add-on revenue'] : [
+        'orders with an “Add” item; the rate appears once the orders close',
+        '<b style="color:var(--ink);">' + usd0(adRev) + '</b> add-on revenue']),
       step(5, '90-day value per order', per90 == null ? '—' : usd0(per90), V ? [
         'vs <b style="color:var(--ink);">' + usd0(perUp) + '</b> upfront (' + (per90 >= perUp ? '+' : '−') + Math.abs(Math.round((per90 / perUp - 1) * 100)) + '%): rebills and repeat orders from the same customer',
-        'orders from ' + mLab(v90m) + ', the latest month with a full 90 days'] : ['needs 90 days after month end']),
+        'orders from ' + mLab(v90m) + ', the latest month with a full 90 days (not affected by the month filter)'] : ['needs 90 days after month end']),
     ];
-    const chips = fnMonths.map(m => '<span onclick="psSetFunnelMonth(\'' + m + '\')" style="cursor:pointer;font:700 12px/1 Lato;padding:7px 12px;' + (m === FM ? 'background:' + ACC + ';color:#fff;' : 'color:var(--ink);') + '">' + MN[+m.slice(5) - 1] + ' ' + m.slice(2, 4) + '</span>').join('');
+    // Month filter: the same "Filter months" control as the other pages, listing only months that have funnel data.
+    const presets = [['latest', 'Latest complete month (default)'], ['last3', 'Last 3 complete months'], ['all', 'All months with funnel data']];
+    const curMode = picked.length ? '' : (S.fmode || 'latest');
+    const picker = '<div style="position:relative;">' +
+      '<button onclick="psFunnelPicker()" style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid ' + ACC + ';border-radius:10px;padding:9px 14px;font:700 14px/1 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer;">Filter months <span style="font-size:11px;">▼</span></button>' +
+      (S.fopen ? '<div style="position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px;width:270px;">' +
+        presets.map(([k, t]) => '<div onclick="psFunnelMode(\'' + k + '\')" style="padding:8px 10px;border-radius:8px;cursor:pointer;font:' + (curMode === k ? 700 : 400) + ' 14px Lato;background:' + (curMode === k ? '#EEE6EF' : 'transparent') + ';">' + t + '</div>').join('') +
+        '<div style="font:700 11px Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';margin:10px 10px 4px;">Or pick months</div>' +
+        fnMonths.slice().reverse().map(m => { const on = FMs.indexOf(m) >= 0;
+          return '<div onclick="psFunnelMonth(\'' + m + '\')" style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;cursor:pointer;font:400 14px Lato;">' +
+            '<span><span style="display:inline-block;width:14px;height:14px;border:2px solid ' + ACC + ';border-radius:3px;margin-right:8px;vertical-align:-2px;background:' + (on ? ACC : 'transparent') + ';"></span>' + mLab(m) + '</span>' +
+            '<span style="font-size:11px;color:' + MUTED + ';">' + (closed.indexOf(m) >= 0 ? '' : 'orders not closed') + '</span></div>'; }).join('') +
+        '<div style="font:400 11px/1.35 Lato;color:' + MUTED + ';margin:8px 10px 0;">Funnel data starts ' + mLab(fnMonths[0]) + ' (FlipCX call reasons by month).</div>' +
+        '<div style="text-align:right;margin-top:8px;"><button onclick="psFunnelPicker()" style="background:' + ACC + ';color:#fff;border:0;border-radius:8px;padding:7px 16px;font:700 13px Lato;cursor:pointer;">Done</button></div></div>' : '') + '</div>';
     const wide = root.clientWidth > 1100;
     funnelHtml = '<div data-ps-funnel="" style="display:flex;flex-direction:column;gap:8px;">' +
-      '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
-        '<div><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Phone sales funnel · ' + mLab(FM) + '</div>' +
-        '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">From callers who want to buy to what an order is worth 90 days later. Reasons come from what the caller tells the FlipCX AI first.</div></div>' +
-        '<div style="display:flex;align-items:center;gap:10px;"><span style="display:inline-flex;border:2px solid ' + ACC + ';border-radius:8px;overflow:hidden;">' + chips + '</span>' +
-        '<span onclick="psFunnelDetail()" title="Every month, every step" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:6px;padding:5px 9px;">Detail ⤢</span></div></div>' +
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+        '<div style="min-width:0;flex:1;"><div style="font:700 15px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Phone sales funnel</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;"><span style="font:700 12px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Showing</span>' +
+        '<span style="font:700 14px/1 Lato;color:var(--ink);background:#EEE6EF;border-radius:8px;padding:6px 10px;">' + periodLab + '</span>' +
+        '<span style="font:400 12px/1.3 Lato;color:' + MUTED + ';">From callers who want to buy to what an order is worth 90 days later. Reasons come from what the caller tells the FlipCX AI first.</span></div></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;">' + picker +
+        '<span onclick="psFunnelDetail()" title="Every month, every step" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:6px;padding:6px 9px;">Detail ⤢</span></div></div>' +
       '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(4,minmax(0,1fr) 14px) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:' + (wide ? '6px' : '10px') + ';align-items:stretch;">' +
         (wide ? steps.join(arrow) : steps.join('')) + '</div></div>';
   }
@@ -10090,10 +10132,16 @@ function renderPhoneSalesPage(force) {
     '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
       '<div style="min-width:0;flex:1;"><h1 style="font:500 24px/1 \'Playfair Display\';margin:0;color:' + ACC + ';">Phone Sales</h1>' +
       '<div style="font:400 13px/1.4 Lato;color:' + MUTED + ';margin-top:6px;">The funnel from callers who want to buy to what an order is worth 90 days later, then new phone orders split into sale and regular periods from the marketing calendar (same data as the Phone Sales Performance Analysis sheet). Higher is better.</div></div>' +
-      '<div style="display:flex;align-items:center;gap:10px;"><span style="font:700 11px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Year</span>' +
-      '<span style="display:inline-flex;border:2px solid ' + ACC + ';border-radius:8px;overflow:hidden;">' + years.map(yBtn).join('') + '</span></div></div>' +
+      '</div>' +
     '<div style="display:flex;flex-direction:column;gap:12px;">' + funnelHtml +
-      (funnelHtml ? '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';margin-top:10px;">Sale vs regular days \u00b7 ' + yearLabel + '</div>' : '') + kpis +
+      // The sale analysis has its own year control, kept beside its own heading so it is never mistaken for the funnel's.
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:' + (funnelHtml ? '18px;padding-top:16px;border-top:1px solid var(--line)' : '0') + ';">' +
+        '<div><div style="font:700 15px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Sale vs regular days</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;"><span style="font:700 12px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Showing</span>' +
+        '<span style="font:700 14px/1 Lato;color:var(--ink);background:#EEE6EF;border-radius:8px;padding:6px 10px;">' + yearLabel + '</span>' +
+        '<span style="font:400 12px/1.3 Lato;color:' + MUTED + ';">New phone orders on sale days vs regular days, from the marketing calendar.</span></div></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;"><span style="font:700 11px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Year</span>' +
+        '<span style="display:inline-flex;border:2px solid ' + ACC + ';border-radius:8px;overflow:hidden;">' + years.map(yBtn).join('') + '</span></div></div>' + kpis +
       '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:12px;">' + liftCard + chart + '</div>' +
       table + campTable + '</div>' +
     '<div style="font:400 11px/1.4 Lato;color:' + MUTED + ';margin-top:10px;">' +
@@ -10563,7 +10611,7 @@ const cxDrill = (() => {
 })();
 window.cxDrill = cxDrill;
 
-window.psSetFunnelMonth = psSetFunnelMonth; window.psFunnelDetail = psFunnelDetail;
+window.psFunnelPicker = psFunnelPicker; window.psFunnelMode = psFunnelMode; window.psFunnelMonth = psFunnelMonth; window.psFunnelDetail = psFunnelDetail;
 window.psSetYear = psSetYear; window.psToggleMonth = psToggleMonth; window.psToggleAll = psToggleAll; window.renderPhoneSalesPage = renderPhoneSalesPage;
 window.retFocus = retFocus; window.retGoProducts = retGoProducts; window.retToggleTable = retToggleTable; window.retExpand = retExpand; window.retTogglePicker = retTogglePicker; window.retSetMode = retSetMode; window.retToggleMonth = retToggleMonth; window.retSetChart = retSetChart; window.renderReturns = renderReturns;
 
