@@ -5466,6 +5466,13 @@ a:hover{color:var(--ink-deep);}
         <span style="width:8px;height:8px;border-radius:50%;background:var(--human);flex-shrink:0;"></span>
         Contact Center
       </div>
+      <div style="display:flex;align-items:stretch;margin-top:-6px;">
+        <div style="width:24px;flex-shrink:0;position:relative;margin-left:17px;">
+          <div style="position:absolute;left:0;top:-4px;height:calc(50% + 4px);width:1.5px;background:rgba(255,255,255,.35);"></div>
+          <div style="position:absolute;left:0;top:50%;width:14px;height:1.5px;background:rgba(255,255,255,.35);"></div>
+        </div>
+        <div sc-camel-on-click="{{ goToQuality }}" style="flex:1;display:flex;align-items:center;padding:12px 14px 12px 4px;border-radius:8px;background:{{ qualityNavBg }};font:700 16px/1 'Lato';cursor:pointer;">Service Quality</div>
+      </div>
       <div sc-camel-on-click="{{ goToRevenue }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:{{ revNavBg }};font:700 16px/1 'Lato';cursor:pointer;">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--revenue);flex-shrink:0;"></span>Revenue
       </div>
@@ -5475,6 +5482,13 @@ a:hover{color:var(--ink-deep);}
           <div style="position:absolute;left:0;top:50%;width:14px;height:1.5px;background:rgba(255,255,255,.35);"></div>
         </div>
         <div sc-camel-on-click="{{ goToPhoneSales }}" style="flex:1;display:flex;align-items:center;padding:12px 14px 12px 4px;border-radius:8px;background:{{ phoneSalesNavBg }};font:700 16px/1 'Lato';cursor:pointer;">Phone Sales</div>
+      </div>
+      <div style="display:flex;align-items:stretch;margin-top:-6px;">
+        <div style="width:24px;flex-shrink:0;position:relative;margin-left:17px;">
+          <div style="position:absolute;left:0;top:-4px;height:calc(50% + 4px);width:1.5px;background:rgba(255,255,255,.35);"></div>
+          <div style="position:absolute;left:0;top:50%;width:14px;height:1.5px;background:rgba(255,255,255,.35);"></div>
+        </div>
+        <div sc-camel-on-click="{{ goToRetention }}" style="flex:1;display:flex;align-items:center;padding:12px 14px 12px 4px;border-radius:8px;background:{{ retentionNavBg }};font:700 16px/1 'Lato';cursor:pointer;">Retention</div>
       </div>
       <div sc-camel-on-click="{{ goToReturns }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:{{ returnsNavBg }};font:700 16px/1 'Lato';cursor:pointer;">
         <span style="width:8px;height:8px;border-radius:50%;background:#3E7A7E;flex-shrink:0;"></span>Returns
@@ -5808,7 +5822,7 @@ a:hover{color:var(--ink-deep);}
           <div style="flex:0 0 auto;background:var(--card-warm);border:1px solid var(--line);border-radius:12px;padding:10px 20px;display:flex;align-items:center;gap:16px;">
             <div style="text-align:center;flex-shrink:0;">
               <div style="font:500 38px/0.9 'Playfair Display';color:var(--sage-deep);">{{ totalAgents }}</div>
-              <div style="font:700 10px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px;">Dedicated FT Agents</div>
+              <div style="font:700 10px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px;" title="{{ agentsBoxTip }}">{{ agentsBoxLabel }}</div>
             </div>
             <div style="flex:1;border-left:1px solid var(--line);padding-left:16px;">
               <div style="display:flex;align-items:baseline;gap:10px;"><span style="font:500 20px/1 'Playfair Display';color:var(--ink);">{{ voiceAgents }}</span><span style="font:700 12px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);">Phone Agents</span></div>
@@ -6045,6 +6059,10 @@ a:hover{color:var(--ink-deep);}
       </div>
 
       <div style="text-align:center;font:400 12px/1 'Lato';color:var(--muted);margin-top:2px;">Email = team emails sent&nbsp;·&nbsp;Phone = calls answered (agents + FlipCX) · Chat = Gorgias chat conversations&nbsp;·&nbsp;SMS = unique conversations&nbsp;·&nbsp;Monthly figures from the CX Metrics feed; returns update as new returns arrive · <span style="color:#A0742B;font-style:italic;">&#9888;&#xFE0E; amber italic</span> = comparison spans a data-definition change (e.g., the Mar 2025 Shopify launch for phone figures, or Gorgias replacing Chatty and Kustomer in Sep 2026), so it isn't like-for-like · Automation includes AI, flows and auto-responses, per Gorgias.</div>
+    </section>
+
+    <section data-report-section="" data-screen-label="Service Quality" style="flex-shrink:0;min-height:100vh;padding:14px 24px 24px;display:flex;flex-direction:column;box-sizing:border-box;border-top:1px solid var(--line);">
+      <div data-quality-root=""></div>
     </section>
 
     <section data-report-section="" ref="{{ revSectionRef }}" style="height:100vh;overflow-y:auto;padding:12px 24px 10px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
@@ -6686,6 +6704,10 @@ a:hover{color:var(--ink-deep);}
 
     <section data-report-section="" data-screen-label="Phone Sales" style="flex-shrink:0;min-height:100vh;padding:14px 24px 24px;display:flex;flex-direction:column;box-sizing:border-box;border-top:1px solid var(--line);">
       <div data-phonesales-root=""></div>
+    </section>
+
+    <section data-report-section="" data-screen-label="Retention" style="flex-shrink:0;min-height:100vh;padding:14px 24px 24px;display:flex;flex-direction:column;box-sizing:border-box;border-top:1px solid var(--line);">
+      <div data-retention-root=""></div>
     </section>
 
     <section data-report-section="" data-screen-label="Returns" ref="{{ returnsSectionRef }}" style="flex-shrink:0;min-height:100vh;padding:14px 24px 24px;display:flex;flex-direction:column;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
@@ -7878,6 +7900,7 @@ a:hover{color:var(--ink-deep);}
         </div>
         <sc-if value="{{ hasWorkloadPy }}" hint-placeholder-val="{{ true }}"><div style="font:700 14px/1.3 'Lato';color:{{ workloadPyColor }};margin-top:8px;">{{ workloadPyLabel }}</div></sc-if>
         <sc-if value="{{ hasContactsSplit }}" hint-placeholder-val="{{ true }}"><div style="font:400 13px/1.3 'Lato';color:var(--muted);margin-top:6px;">{{ contactsPer100Label }} total conversations per 100 orders &middot; {{ aiPer100Label }} automated</div></sc-if>
+        <sc-if value="{{ hasWlStaff }}" hint-placeholder-val="{{ false }}"><div style="font:700 13px/1.3 'Lato';color:var(--ink);margin-top:6px;">{{ wlStaffLabel }}</div></sc-if>
         </div>
         <div data-exec-row="gauge">
         <sc-if value="{{ workloadSpark.has }}" hint-placeholder-val="{{ true }}">
@@ -9781,6 +9804,219 @@ function psFunnelMonth(m) {
   const i = cur.indexOf(m); if (i >= 0) cur.splice(i, 1); else cur.push(m);
   s.fms = cur; renderPhoneSalesPage(true);
 }
+// ============================================================================================
+// Shared helpers for the Dec 2026 feed-driven pages (Retention, Service Quality).
+// ============================================================================================
+const CXP = {
+  MN: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  lab: m => CXP.MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4),
+  span: ms => !ms.length ? '' : ms.length === 1 ? CXP.lab(ms[0]) : (ms[0].slice(0, 4) === ms[ms.length - 1].slice(0, 4)
+    ? CXP.MN[+ms[0].slice(5) - 1] + '–' + CXP.MN[+ms[ms.length - 1].slice(5) - 1] + ' ' + ms[0].slice(0, 4)
+    : CXP.lab(ms[0]) + ' – ' + CXP.lab(ms[ms.length - 1])),
+  esc: t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
+  n0: v => v == null ? '—' : Math.round(v).toLocaleString('en-US'),
+  p1: v => v == null ? '—' : (v * 100).toFixed(1) + '%',
+  MUTED: 'var(--muted)', GREEN: 'var(--sage-deep)', RED: '#AF4848',
+  // The same "Filter months" control as the Returns and Phone Sales pages. ns = handler namespace on window.
+  picker: (ns, S, months, presets, curMode, shown, acc, note) => '<div style="position:relative;">' +
+    '<button onclick="' + ns + '.toggle()" style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid ' + acc + ';border-radius:10px;padding:9px 14px;font:700 14px/1 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer;">Filter months <span style="font-size:11px;">▼</span></button>' +
+    (S.open ? '<div style="position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px;width:270px;">' +
+      presets.map(([k, t]) => '<div onclick="' + ns + '.mode(\'' + k + '\')" style="padding:8px 10px;border-radius:8px;cursor:pointer;font:' + (curMode === k ? 700 : 400) + ' 14px Lato;background:' + (curMode === k ? '#EFEAE0' : 'transparent') + ';">' + t + '</div>').join('') +
+      '<div style="font:700 11px Lato;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 10px 4px;">Or pick months</div>' +
+      '<div style="max-height:260px;overflow-y:auto;">' + months.slice().reverse().map(m => { const on = shown.indexOf(m) >= 0;
+        return '<div onclick="' + ns + '.month(\'' + m + '\')" style="padding:6px 10px;cursor:pointer;font:400 14px Lato;">' +
+          '<span style="display:inline-block;width:14px;height:14px;border:2px solid ' + acc + ';border-radius:3px;margin-right:8px;vertical-align:-2px;background:' + (on ? acc : 'transparent') + ';"></span>' + CXP.lab(m) + '</div>'; }).join('') + '</div>' +
+      (note ? '<div style="font:400 11px/1.35 Lato;color:var(--muted);margin:8px 10px 0;">' + note + '</div>' : '') +
+      '<div style="text-align:right;margin-top:8px;"><button onclick="' + ns + '.toggle()" style="background:' + acc + ';color:#fff;border:0;border-radius:8px;padding:7px 16px;font:700 13px Lato;cursor:pointer;">Done</button></div></div>' : '') + '</div>',
+  header: (title, acc, period, blurb, right) => '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;">' +
+    '<div style="min-width:0;flex:1;"><h1 style="font:500 24px/1 \'Playfair Display\';margin:0;color:' + acc + ';">' + title + '</h1>' +
+    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;"><span style="font:700 12px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);">Showing</span>' +
+    '<span style="font:700 14px/1 Lato;color:var(--ink);background:#EFEAE0;border-radius:8px;padding:6px 10px;">' + period + '</span>' +
+    '<span style="font:400 13px/1.35 Lato;color:var(--muted);">' + blurb + '</span></div></div>' +
+    '<div style="display:flex;align-items:center;gap:10px;">' + right + '</div></div>',
+  detailBtn: (fn, acc) => '<span onclick="' + fn + '" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + acc + ';border:1.5px solid ' + acc + ';border-radius:6px;padding:6px 9px;">Detail ⤢</span>',
+  card: (title, big, lines, acc, bigColor) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:6px;">' +
+    '<div style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + acc + ';">' + title + '</div>' +
+    '<div style="font:600 34px/1 \'Playfair Display\';color:' + (bigColor || 'var(--ink)') + ';">' + big + '</div>' +
+    lines.filter(Boolean).map(l => '<div style="font:400 12px/1.35 Lato;color:var(--muted);">' + l + '</div>').join('') + '</div>',
+  table: (head, rows, leftCols) => '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);"><thead><tr>' +
+    head.map((h, i) => '<th style="text-align:' + (i < (leftCols || 1) ? 'left' : 'right') + ';font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;">' + h + '</th>').join('') +
+    '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map((c, i) => '<td style="text-align:' + (i < (leftCols || 1) ? 'left' : 'right') + ';padding:6px 8px;border-bottom:1px solid #EFEAE0;white-space:nowrap;">' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>',
+  state: (key, def) => { window.__CXP = window.__CXP || {}; if (!window.__CXP[key]) window.__CXP[key] = Object.assign({ open: false, mode: def, months: [] }, def && typeof def === 'object' ? def : {}); return window.__CXP[key]; },
+  ns: (key, render) => ({
+    toggle: () => { const s = CXP.state(key); s.open = !s.open; render(true); },
+    mode: k => { const s = CXP.state(key); s.mode = k; s.months = []; s.open = false; render(true); },
+    month: m => { const s = CXP.state(key), cur = s.months.length ? s.months.slice() : (s.shown || []).slice();
+      const i = cur.indexOf(m); if (i >= 0) cur.splice(i, 1); else cur.push(m); s.months = cur; render(true); },
+  }),
+};
+
+// ============================================================================================
+// Subscriber Retention (Dec 2026). Subscriptions grouped by ORIGINAL order (a migrated UltraCart -> Recharge
+// subscription counts once; its migration is not a cancellation). Phone = the original order was placed by an agent.
+// Measures: share still subscribed 30 / 60 / 90 days after the original order. A month only counts at an age once every
+// subscription in it has reached that age. Starts Apr 2025: earlier months mix the Shopify launch and history import.
+// ============================================================================================
+const RET_FROM = '2025-04';
+function renderRetentionPage(force) {
+  const root = document.querySelector('[data-retention-root]'), feed = window.__CX_FEED;
+  if (!root || !feed) return;
+  const S = CXP.state('ret', 'last6');
+  const key = feed.generated_at + '|' + (root.clientWidth > 1100 ? 'w' : 'n') + '|' + JSON.stringify(S);
+  if (!force && root.dataset.key === key && root.innerHTML) return;
+  const ACC = 'var(--revenue-deep)', PH = 'var(--phone-deep)', WEB = '#8A8273';
+  const R = ((feed.retention || {}).months || []).filter(r => r.month >= RET_FROM && r.phone && r.web);
+  const mature = R.filter(r => r.phone.active_90 != null).map(r => r.month);
+  if (!mature.length) { root.innerHTML = '<div style="padding:40px;color:var(--muted);font:400 15px Lato;">Retention data is not in the feed yet.</div>'; root.dataset.key = key; return; }
+  const picked = S.months.filter(m => mature.indexOf(m) >= 0).sort();
+  const sel = picked.length ? picked : (S.mode === 'last3' ? mature.slice(-3) : S.mode === 'last12' ? mature.slice(-12) : S.mode === 'all' ? mature.slice() : mature.slice(-6));
+  S.shown = sel.slice();
+  const by = {}; R.forEach(r => { by[r.month] = r; });
+  const agg = (ch, k) => { let n = 0, a = 0; sel.forEach(m => { const x = by[m][ch]; if (x && x[k] != null) { n += x.subs; a += x[k]; } }); return n ? { rate: a / n, n } : null; };
+  const tiles = [30, 60, 90].map(d => {
+    const p = agg('phone', 'active_' + d), w = agg('web', 'active_' + d);
+    const diff = p && w ? (p.rate - w.rate) * 100 : null;
+    return CXP.card('Phone subscribers still active at ' + d + ' days', p ? CXP.p1(p.rate) : '—', [
+      '<b style="color:' + PH + ';">Phone ' + (p ? CXP.p1(p.rate) : '—') + '</b> · <b style="color:' + WEB + ';">Web ' + (w ? CXP.p1(w.rate) : '—') + '</b>',
+      diff == null ? '' : '<b style="color:' + (diff >= 0 ? CXP.GREEN : CXP.RED) + ';">' + (diff >= 0 ? '+' : '−') + Math.abs(diff).toFixed(1) + ' pts</b> phone vs web',
+      p ? CXP.n0(p.n) + ' phone and ' + CXP.n0(w.n) + ' web subscriptions' : ''], ACC);
+  });
+  // Trend: 90-day retention by month, phone vs web, every mature month from RET_FROM; selection shaded.
+  const W = 700, H = 230, pl = 44, pr = 16, pt = 18, pb = 30;
+  const xs = mature, xi = m => pl + (xs.length === 1 ? (W - pl - pr) / 2 : xs.indexOf(m) * (W - pl - pr) / (xs.length - 1));
+  const rate = (m, ch) => by[m][ch].active_90 / by[m][ch].subs;
+  const vals = []; xs.forEach(m => { vals.push(rate(m, 'phone'), rate(m, 'web')); });
+  const lo = Math.max(0, Math.floor(Math.min.apply(null, vals) * 10) / 10 - 0.05), hi = Math.min(1, Math.ceil(Math.max.apply(null, vals) * 10) / 10 + 0.05);
+  const yi = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
+  const line = ch => xs.map((m, i) => (i ? 'L' : 'M') + xi(m).toFixed(1) + ' ' + yi(rate(m, ch)).toFixed(1)).join(' ');
+  const grid = [0, 1, 2, 3, 4].map(i => { const v = lo + (hi - lo) * i / 4; return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yi(v) + '" y2="' + yi(v) + '" stroke="#ECE6DA"/><text x="' + (pl - 6) + '" y="' + (yi(v) + 4) + '" text-anchor="end" font-size="10" fill="#8A8273">' + Math.round(v * 100) + '%</text>'; }).join('');
+  const band = sel.length ? '<rect x="' + (xi(sel[0]) - 8) + '" y="' + pt + '" width="' + (xi(sel[sel.length - 1]) - xi(sel[0]) + 16) + '" height="' + (H - pt - pb) + '" fill="#F3EEE4"/>' : '';
+  const ticks = xs.map((m, i) => (i % 2 === 0 || i === xs.length - 1) ? '<text x="' + xi(m) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10" fill="#8A8273">' + CXP.MN[+m.slice(5) - 1] + ' ' + m.slice(2, 4) + '</text>' : '').join('');
+  const dots = ch => xs.map(m => '<circle cx="' + xi(m) + '" cy="' + yi(rate(m, ch)) + '" r="3" fill="' + (ch === 'phone' ? PH : WEB) + '"><title>' + CXP.lab(m) + ' ' + ch + ': ' + CXP.p1(rate(m, ch)) + ' of ' + CXP.n0(by[m][ch].subs) + '</title></circle>').join('');
+  const chart = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Still subscribed at 90 days, by month of first order</div>' +
+    '<div style="font:700 12px Lato;"><span style="color:' + PH + ';">● Phone</span> &nbsp; <span style="color:' + WEB + ';">● Web</span> &nbsp; <span style="color:#8A8273;font-weight:400;">shaded = months shown above</span></div></div>' +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;margin-top:6px;">' + band + grid +
+    '<path d="' + line('web') + '" fill="none" stroke="' + WEB + '" stroke-width="2.5"/><path d="' + line('phone') + '" fill="none" stroke="#6B4770" stroke-width="2.5"/>' + dots('web') + dots('phone') + ticks + '</svg>' +
+    '<div style="font:400 12px/1.4 Lato;color:var(--muted);">Phone months hold about 150–250 subscriptions, so a single month can swing a few points; compare several months together.</div></div>';
+  const presets = [['last3', 'Last 3 months with 90-day data'], ['last6', 'Last 6 months (default)'], ['last12', 'Last 12 months'], ['all', 'All months since ' + CXP.lab(RET_FROM)]];
+  const curMode = picked.length ? '' : S.mode;
+  const right = CXP.picker('cxRet', S, mature, presets, curMode, sel, ACC, 'Only months whose subscriptions have all reached 90 days are listed.') + CXP.detailBtn('cxRet.detail()', ACC);
+  root.innerHTML = CXP.header('Subscriber Retention', ACC, CXP.span(sel) + ' first orders',
+      'Share of new subscriptions still active after their first order: phone (placed by an agent) vs web.', right) +
+    '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 900 ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:12px;">' + tiles.join('') + '</div>' +
+    '<div style="margin-top:12px;">' + chart + '</div>' +
+    '<div style="font:400 11px/1.45 Lato;color:var(--muted);margin-top:10px;">Each subscription is counted once, by its original order: when an UltraCart subscription is moved to Recharge, the move is not a cancellation and the phone credit stays with the agent who made the original sale. Moves that got a new order ID are matched by customer email (a Recharge subscription started within 7 days before to 45 days after the UltraCart cancellation). A subscription counts as active at 30, 60 or 90 days unless every record of it was cancelled by then. Starts ' + CXP.lab(RET_FROM) + ': earlier months mix the Shopify launch and the order-history import. Source: Power BI subscriptions and orders, refreshed every weekday.</div>';
+  root.dataset.key = key;
+}
+const cxRet = Object.assign(CXP.ns('ret', renderRetentionPage), {
+  detail: () => {
+    const feed = window.__CX_FEED || {};
+    const R = ((feed.retention || {}).months || []).filter(r => r.month >= RET_FROM && r.phone && r.web).slice().reverse();
+    const rt = (x, k) => x && x[k] != null && x.subs ? CXP.p1(x[k] / x.subs) : '—';
+    const rows = R.map(r => [CXP.lab(r.month), CXP.n0(r.phone.subs), rt(r.phone, 'active_30'), rt(r.phone, 'active_60'), rt(r.phone, 'active_90'),
+      CXP.n0(r.web.subs), rt(r.web, 'active_30'), rt(r.web, 'active_60'), rt(r.web, 'active_90')]);
+    cxDrill.open({ title: 'Subscriber retention by month of first order', subtitle: 'Blank = the month’s subscriptions haven’t all reached that age yet.',
+      html: CXP.table(['First order', 'Phone subs', 'Phone 30d', 'Phone 60d', 'Phone 90d', 'Web subs', 'Web 30d', 'Web 60d', 'Web 90d'], rows) });
+  },
+});
+window.cxRet = cxRet; window.renderRetentionPage = renderRetentionPage;
+
+// ============================================================================================
+// Service Quality (Dec 2026). The four focus areas from the Dec 2026 CX review, then CSAT with and without the AI and
+// AI handover rate by channel (Gorgias, from Sep 2026). CSAT uses the dashboard's scale: 1-5 average x 20.
+// The AI-vs-human split is shown only where each side has 30+ surveys in the selected months.
+// ============================================================================================
+const SQ_MIN_SURVEYS = 30;
+function renderQualityPage(force) {
+  const root = document.querySelector('[data-quality-root]'), feed = window.__CX_FEED;
+  if (!root || !feed) return;
+  const S = CXP.state('sq', 'latest');
+  const key = feed.generated_at + '|' + (root.clientWidth > 1100 ? 'w' : 'n') + '|' + JSON.stringify(S);
+  if (!force && root.dataset.key === key && root.innerHTML) return;
+  const ACC = 'var(--sage-deep)', AI = 'var(--ai, #4E7FA6)', HU = 'var(--human, #B0842A)';
+  const Q = ((feed.ai_quality || {}).months || []);
+  const months = Q.map(r => r.month).sort();
+  if (!months.length) { root.innerHTML = '<div style="padding:40px;color:var(--muted);font:400 15px Lato;">Service quality data is not in the feed yet.</div>'; root.dataset.key = key; return; }
+  const picked = S.months.filter(m => months.indexOf(m) >= 0).sort();
+  const mvHas = m => ((feed.months || []).find(r => r.month === m) || { values: {} }).values.email_csat != null;
+  const closedQ = months.filter(mvHas), poolQ = closedQ.length ? closedQ : months;
+  const sel = picked.length ? picked : (S.mode === 'last3' ? poolQ.slice(-3) : S.mode === 'all' ? months.slice() : poolQ.slice(-1));
+  S.shown = sel.slice();
+  const qby = {}; Q.forEach(r => { qby[r.month] = r.channels || {}; });
+  const mv = {}; (feed.months || []).forEach(r => { mv[r.month] = r.values || {}; });
+  const num = x => (x === null || x === undefined || x === '' || isNaN(Number(x))) ? null : Number(x);
+  // weighted CSAT for a channel and side across the selected months
+  const csat = (ch, side) => { let s = 0, n = 0; sel.forEach(m => { const c = (qby[m] || {})[ch] || {}; const a = num(c['csat_' + side]), k = num(c['csat_' + side + '_n']); if (a != null && k) { s += a * k; n += k; } }); return n ? { v: s / n * 20, n } : null; };
+  const handover = ch => { let c = 0, h = 0; sel.forEach(m => { const x = (qby[m] || {})[ch] || {}; c += num(x.ai_covered) || 0; h += num(x.ai_handovers) || 0; }); return c ? { v: h / c, c, h } : null; };
+  const sumF = (k, ms) => { let t = 0, any = false; (ms || sel).forEach(m => { const v = num((mv[m] || {})[k]); if (v != null) { t += v; any = true; } }); return any ? t : null; };
+  const wavg = (k, wk) => { let s = 0, w = 0; sel.forEach(m => { const v = num((mv[m] || {})[k]), ww = num((mv[m] || {})[wk]); if (v != null && ww) { s += v * ww; w += ww; } }); return w ? s / w : null; };
+  const goal = 90, bench = (typeof BENCHMARKS !== 'undefined' && BENCHMARKS.csat) ? BENCHMARKS.csat.value : null;
+  // ---- focus areas ----
+  const chans = [['phone', 'Phone', 'voice_csat', 'voice_calls_answered_total'], ['email', 'Email', 'email_csat', 'email_sent'], ['chat', 'Chat', 'chat_csat', 'chat_created']];
+  const chCsat = chans.map(([k, l, ck, vk]) => { const v = wavg(ck, vk); return [l, v == null ? null : v * 20]; });
+  const blended = (() => { let s = 0, w = 0; chans.forEach(([k, l, ck, vk]) => { sel.forEach(m => { const v = num((mv[m] || {})[ck]), ww = num((mv[m] || {})[vk]); if (v != null && ww) { s += v * 20 * ww; w += ww; } }); }); return w ? s / w : null; })();
+  const emailAuto = wavg('email_automation_rate', 'email_sent');
+  const eh = handover('email');
+  const frt = wavg('email_human_frt_avg_min', 'email_sent');
+  // Orders per month = contacts_total / contacts_per_order (the same order base the Executive Summary uses).
+  let humanC = 0, ordersAll = 0; sel.forEach(m => { const v = mv[m] || {}, h = num(v.contacts_human), t = num(v.contacts_total), cpo = num(v.contacts_per_order);
+    if (h != null && t && cpo) { humanC += h; ordersAll += t / cpo; } });
+  const wl = ordersAll ? humanC / ordersAll * 100 : null;
+  const emailGoal = (typeof CHANNEL_GOALS !== 'undefined' && CHANNEL_GOALS.email_automation) ? CHANNEL_GOALS.email_automation.value : 25;
+  const fmtH = mins => mins == null ? '—' : (mins >= 90 ? (mins / 60).toFixed(1) + ' hrs' : Math.round(mins) + ' min');
+  const focus = [
+    CXP.card('1 · CSAT to 90%', blended == null ? '—' : blended.toFixed(1) + '%', [
+      chCsat.map(([l, v]) => l + ' <b style="color:var(--ink);">' + (v == null ? '—' : v.toFixed(1) + '%') + '</b>').join(' · '),
+      'goal ' + goal + '%' + (bench != null ? ' · industry median ' + bench + '%' : '')], ACC, blended == null ? null : (blended >= goal ? CXP.GREEN : (blended >= goal - 2 ? '#B9852F' : CXP.RED))),
+    CXP.card('2 · Email automation', emailAuto == null ? '—' : CXP.p1(emailAuto), [
+      'goal ' + emailGoal + '% (Gorgias implementation guidance)',
+      emailAuto == null ? '' : (emailAuto * 100 >= emailGoal ? 'at or above goal' : ((emailGoal - emailAuto * 100).toFixed(1) + ' pts to go'))], ACC),
+    CXP.card('3 · Email handoffs', eh ? CXP.p1(eh.v) : '—', [
+      eh ? 'of ' + CXP.n0(eh.c) + ' emails the AI worked on went to a person (' + CXP.n0(eh.h) + ')' : 'no AI email activity in these months',
+      frt != null ? 'person’s first reply after a handoff: <b style="color:var(--ink);">' + fmtH(frt) + '</b> on average (nights and weekends included)' : ''], ACC),
+    CXP.card('4 · Human workload', wl == null ? '—' : Math.round(wl), [
+      'contacts a person handled per 100 orders (excl. Amazon)', 'lower is better; trend on the Executive Summary'], ACC),
+  ];
+  // ---- CSAT: AI vs human by channel ----
+  const csatRows = [['email', 'Email'], ['chat', 'Chat'], ['sms', 'SMS']].map(([k, l]) => {
+    const h = csat(k, 'human'), a = csat(k, 'ai'), ho = handover(k);
+    const enough = h && a && h.n >= SQ_MIN_SURVEYS && a.n >= SQ_MIN_SURVEYS;
+    const bar = (x, col) => x ? '<div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;height:10px;background:#F0EBE2;border-radius:5px;overflow:hidden;"><div style="width:' + Math.max(0, Math.min(100, (x.v - 60) / 40 * 100)).toFixed(1) + '%;height:100%;background:' + col + ';"></div></div><span style="font:700 13px Lato;color:var(--ink);min-width:52px;text-align:right;">' + x.v.toFixed(1) + '%</span><span style="font:400 11px Lato;color:var(--muted);min-width:70px;">' + CXP.n0(x.n) + ' surveys</span></div>' : '<div style="font:400 12px Lato;color:var(--muted);">no surveys</div>';
+    return '<div style="display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) 120px;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #EFEAE0;">' +
+      '<div style="font:700 13px Lato;text-transform:uppercase;letter-spacing:.04em;">' + l + '</div>' +
+      '<div>' + bar(a, AI) + '</div><div>' + bar(h, HU) + '</div>' +
+      '<div style="text-align:right;font:700 14px Lato;">' + (ho ? CXP.p1(ho.v) : '—') + '<div style="font:400 11px Lato;color:var(--muted);">' + (ho ? CXP.n0(ho.h) + ' of ' + CXP.n0(ho.c) : '') + '</div></div></div>' +
+      (h && a && !enough ? '<div style="font:italic 400 11px Lato;color:#A0742B;margin:-4px 0 6px 84px;">Fewer than ' + SQ_MIN_SURVEYS + ' surveys on one side: too few to compare AI and people.</div>' : '');
+  }).join('');
+  const split = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;">' +
+    '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">CSAT with and without the AI · digital channels</div>' +
+    '<div style="font:400 12px/1.35 Lato;color:var(--muted);margin-top:3px;">AI-involved = the AI replied, including tickets a person finished. People only = no AI reply. Phone CSAT has no AI split (FlipCX doesn’t survey).</div>' +
+    '<div style="display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) 120px;gap:14px;margin-top:10px;font:700 11px Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);"><div></div><div style="color:' + AI + ';">AI-involved</div><div style="color:' + HU + ';">People only</div><div style="text-align:right;">AI handed to a person</div></div>' +
+    csatRows + '</div>';
+  const presets = [['latest', 'Latest month (default)'], ['last3', 'Last 3 months'], ['all', 'All months since ' + CXP.lab(months[0])]];
+  const right = CXP.picker('cxSq', S, months, presets, picked.length ? '' : S.mode, sel, ACC, 'Gorgias quality data starts ' + CXP.lab(months[0]) + ' (Gorgias launch).') + CXP.detailBtn('cxSq.detail()', ACC);
+  root.innerHTML = CXP.header('Service Quality', ACC, CXP.span(sel), 'The four focus areas from the Dec 2026 CX review, then how the AI compares with people.', right) +
+    '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'repeat(4,minmax(0,1fr))' : (root.clientWidth > 700 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)')) + ';gap:12px;">' + focus.join('') + '</div>' +
+    '<div style="margin-top:12px;">' + split + '</div>' +
+    '<div style="font:400 11px/1.45 Lato;color:var(--muted);margin-top:10px;">CSAT = average survey score (1–5) × 20, the same scale as the Executive Summary; several months are weighted by surveys. Handover = share of tickets the AI worked on that went to a person (Gorgias). Industry median: ' + (typeof BENCHMARKS !== 'undefined' && BENCHMARKS.csat ? CXP.esc(BENCHMARKS.csat.source) : '') + '. Sep 2026 is the Gorgias launch month: email AI was not live yet.</div>';
+  root.dataset.key = key;
+}
+const cxSq = Object.assign(CXP.ns('sq', renderQualityPage), {
+  detail: () => {
+    const feed = window.__CX_FEED || {}, Q = ((feed.ai_quality || {}).months || []).slice().reverse();
+    const num = x => (x === null || x === undefined || x === '' || isNaN(Number(x))) ? null : Number(x);
+    const c20 = (x, n) => x == null ? '—' : (x * 20).toFixed(1) + '% (' + CXP.n0(n) + ')';
+    const rows = [];
+    Q.forEach(r => ['email', 'chat', 'sms'].forEach(ch => { const c = (r.channels || {})[ch]; if (!c) return;
+      rows.push([CXP.lab(r.month), ch.toUpperCase(), c20(num(c.csat_ai), num(c.csat_ai_n)), c20(num(c.csat_human), num(c.csat_human_n)),
+        num(c.handover_rate) == null ? '—' : CXP.p1(num(c.handover_rate)), CXP.n0(num(c.ai_covered)), CXP.n0(num(c.ai_handovers))]); }));
+    cxDrill.open({ title: 'Service quality by month and channel', subtitle: 'CSAT ×20 with survey counts in brackets.',
+      html: CXP.table(['Month', 'Channel', 'CSAT AI-involved', 'CSAT people only', 'Handover rate', 'AI worked on', 'Handed over'], rows, 2) });
+  },
+});
+window.cxSq = cxSq; window.renderQualityPage = renderQualityPage;
+
 // Every month of the funnel in one table, opened in the shared drill-down.
 function psFunnelDetail() {
   const feed = window.__CX_FEED || {}, FN = feed.phone_funnel || { months: [] };
@@ -10633,7 +10869,7 @@ function fitSplitLabels() {
   });
 }
 (function () {
-  let t = null; const run = () => { clearTimeout(t); t = setTimeout(() => { fitSplitLabels(); try { renderReturns(); } catch (e) { console.warn('returns page', e); } try { renderPhoneSalesPage(); } catch (e) { console.warn('phone sales page', e); } }, 60); };
+  let t = null; const run = () => { clearTimeout(t); t = setTimeout(() => { fitSplitLabels(); try { renderReturns(); } catch (e) { console.warn('returns page', e); } try { renderPhoneSalesPage(); } catch (e) { console.warn('phone sales page', e); } try { renderRetentionPage(); } catch (e) { console.warn('retention page', e); } try { renderQualityPage(); } catch (e) { console.warn('quality page', e); } }, 60); };
   window.addEventListener('resize', run); window.addEventListener('load', run);
   const start = () => new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true });
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
@@ -11010,6 +11246,16 @@ class Component extends DCLogic {
     const wlChange = (wlNowExact != null && wlPyExact) ? (wlNowExact - wlPyExact) / wlPyExact : null;
     const wlCross = wlChange != null && feedCrosses('totalContactsHumanOnly', selMonths.map(m => ({ month: m })), pySelMonths.map(m => ({ month: m })));
     const wlPyMonthLabel = sortedSelPreview(selMonths, -1);
+    // Detailed View: who carried the workload. Latest selected month's headcount vs the same month a year earlier.
+    const wlStaff = (() => {
+      const rowsS = ((((this._feed || {}).staffing) || {}).months || []), byLab = {};
+      rowsS.forEach(r => { if (r.total_agents != null) byLab[formatMonthLabel(r.month)] = r; });
+      const lastSel = selMonths.slice().sort((a, b) => new Date('1 ' + a) - new Date('1 ' + b)).pop();
+      const cur = lastSel && byLab[lastSel]; if (!cur) return '';
+      const py = byLab[shiftYear(lastSel, -1)];
+      return 'Handled by ' + cur.total_agents + ' agents (' + cur.phone_agents + ' phone \u00b7 ' + cur.digital_agents + ' digital) in ' + lastSel +
+        (py ? '; ' + py.total_agents + ' a year earlier' : '');
+    })();
     // 13-month trend ending at the latest selected month
     const allMonthsOrdered = rows.map(r => r.month).filter(m => scByMonth[m]);
     const lastSel = [...selMonths].sort((a, b) => monthIdx(a) - monthIdx(b)).pop();
@@ -11290,6 +11536,7 @@ class Component extends DCLogic {
       workloadIcon: wlChange == null ? '\u2022' : (wlChange <= 0 ? '\u2193' : '\u2191'),
       workloadIconBg: wlChange == null ? 'var(--muted)' : (wlChange <= 0 ? 'var(--sage-deep)' : '#B9852F'),
       workloadSpark,
+      hasWlStaff: this.state.execSubMode === 'detailed' && !!wlStaff, wlStaffLabel: wlStaff,
       contactsPer100Label: contactsPer100 == null ? em : String(contactsPer100),
       hasOrdersPerContact: ordersPerContact != null,
       ordersPerContactLabel: ordersPerContact == null ? '' : 'About 1 conversation for every ' + (Number.isInteger(ordersPerContact) ? ordersPerContact : Math.floor(ordersPerContact) + '½') + ' orders', contactsValueSize: contactsPer100 == null ? '38px' : '62px',
@@ -11883,7 +12130,7 @@ class Component extends DCLogic {
     if (hash) try { history.replaceState(null, '', '#' + hash); } catch (e) {}
   };
   // Section hashes a link can land on directly (checked on mount and kept in sync while scrolling).
-  static SECTION_HASHES = { 'contact-center': 'contact-center', revenue: 'revenue', 'phone-sales': 'phone-sales', returns: 'returns', 'returns-products': 'returns-products', platform: 'platform-cost', roi: 'cost-roi', projection: 'projection' };
+  static SECTION_HASHES = { 'contact-center': 'contact-center', quality: 'service-quality', revenue: 'revenue', 'phone-sales': 'phone-sales', retention: 'retention', returns: 'returns', 'returns-products': 'returns-products', platform: 'platform-cost', roi: 'cost-roi', projection: 'projection' };
   goToInitialHash = () => {
     const hash = (location.hash || '').replace('#', '');
     if (!hash) return;
@@ -11897,6 +12144,8 @@ class Component extends DCLogic {
     if (hash === 'returns') { this.goToReturns(); return; }
     if (hash === 'returns-products') { this.goToReturnsProducts(); return; }
     if (hash === 'phone-sales') { this.goToPhoneSales(); return; }
+    if (hash === 'retention') { this.goToRetention(); return; }
+    if (hash === 'service-quality') { this.goToQuality(); return; }
     const ref = refByHash[hash];
     if (ref) this.scrollToSection(ref)();
   };
@@ -11915,6 +12164,16 @@ class Component extends DCLogic {
     if (c && el) this.smoothScrollTo(c, el.offsetTop);
     try { history.replaceState(null, '', '#phone-sales'); } catch (e) {}
   };
+  goToRetention = () => {
+    const c = this.containerRef.current, el = document.querySelector('[data-screen-label="Retention"]');
+    if (c && el) this.smoothScrollTo(c, el.offsetTop);
+    try { history.replaceState(null, '', '#retention'); } catch (e) {}
+  };
+  goToQuality = () => {
+    const c = this.containerRef.current, el = document.querySelector('[data-screen-label="Service Quality"]');
+    if (c && el) this.smoothScrollTo(c, el.offsetTop);
+    try { history.replaceState(null, '', '#service-quality'); } catch (e) {}
+  };
   goToReturns = () => {
     const c = this.containerRef.current;
     const el = document.querySelector('[data-screen-label="Returns"]');
@@ -11925,14 +12184,17 @@ class Component extends DCLogic {
   handleScroll = () => {
     const c = this.containerRef.current, rev = this.revSectionRef.current, roi = this.roiSectionRef.current, platform = this.platformSectionRef.current, proj = this.projSectionRef.current, ret = document.querySelector('[data-screen-label="Returns"]'), retP = document.querySelector('[data-screen-label="Returns - Product Details"]'), psec = document.querySelector('[data-screen-label="Phone Sales"]');
     if (!c || !rev || !roi || !platform || !proj) return;
+    const rsec = document.querySelector('[data-screen-label="Retention"]'), qsec = document.querySelector('[data-screen-label="Service Quality"]');
     let next = 'contact-center';
     if (c.scrollTop >= proj.offsetTop - 200) next = 'projection';
     else if (c.scrollTop >= roi.offsetTop - 200) next = 'roi';
     else if (c.scrollTop >= platform.offsetTop - 200) next = 'platform';
     else if (retP && c.scrollTop >= retP.offsetTop - 200) next = 'returns-products';
     else if (ret && c.scrollTop >= ret.offsetTop - 200) next = 'returns';
+    else if (rsec && c.scrollTop >= rsec.offsetTop - 200) next = 'retention';
     else if (psec && c.scrollTop >= psec.offsetTop - 200) next = 'phone-sales';
     else if (c.scrollTop >= rev.offsetTop - 200) next = 'revenue';
+    else if (qsec && c.scrollTop >= qsec.offsetTop - 200) next = 'quality';
     if (next !== this.state.activeSection) {
       this.setState({ activeSection: next });
       try { history.replaceState(null, '', '#' + Component.SECTION_HASHES[next]); } catch (e) {}
@@ -11942,7 +12204,7 @@ class Component extends DCLogic {
     // the edge, not throughout the whole section like scroll-snap-type caused).
     if (this._scrollNudgeT) clearTimeout(this._scrollNudgeT);
     this._scrollNudgeT = setTimeout(() => {
-      const tops = [0, rev.offsetTop, roi.offsetTop, platform.offsetTop, proj.offsetTop].concat(ret ? [ret.offsetTop] : [], retP ? [retP.offsetTop] : [], psec ? [psec.offsetTop] : []);
+      const tops = [0, rev.offsetTop, roi.offsetTop, platform.offsetTop, proj.offsetTop].concat(ret ? [ret.offsetTop] : [], retP ? [retP.offsetTop] : [], psec ? [psec.offsetTop] : [], rsec ? [rsec.offsetTop] : [], qsec ? [qsec.offsetTop] : []);
       const y = c.scrollTop;
       let nearest = null, nearestDist = Infinity;
       for (const t of tops) { const d = Math.abs(t - y); if (d < nearestDist) { nearestDist = d; nearest = t; } }
@@ -12361,8 +12623,12 @@ class Component extends DCLogic {
       };
     });
 
-    const voiceAgentsCount = this.props.voiceAgentsCount ?? 8;
-    const digitalAgentsCount = this.props.digitalAgentsCount ?? 2;
+    // Headcount by function from the feed's Staffing section (agents handling contacts, 5+ call days / 100+ digital
+    // conversations; filled monthly by the Power BI task). Falls back to the old fixed props only without a feed.
+    const staffRows = ((((this._feed || {}).staffing) || {}).months || []).filter(r => r.total_agents != null);
+    const staffLatest = staffRows.length ? staffRows[staffRows.length - 1] : null;
+    const voiceAgentsCount = staffLatest ? staffLatest.phone_agents : (this.props.voiceAgentsCount ?? 8);
+    const digitalAgentsCount = staffLatest ? staffLatest.digital_agents : (this.props.digitalAgentsCount ?? 2);
 
     const avg = (arr) => arr.length ? arr.reduce((a,b) => a+b, 0) / arr.length : 0;
     // Average only from the month each channel's automation went live (first non-zero month) —
@@ -12499,7 +12765,9 @@ class Component extends DCLogic {
       returnsNavBg: activeSection === 'returns' ? 'rgba(255,255,255,.08)' : 'transparent',
       goToReturnsProducts: this.goToReturnsProducts,
       returnsProductsNavBg: activeSection === 'returns-products' ? 'rgba(255,255,255,.08)' : 'transparent',
-      goToPhoneSales: this.goToPhoneSales,
+      goToPhoneSales: this.goToPhoneSales, goToRetention: this.goToRetention, goToQuality: this.goToQuality,
+      retentionNavBg: activeSection === 'retention' ? 'rgba(255,255,255,.08)' : 'transparent',
+      qualityNavBg: activeSection === 'quality' ? 'rgba(255,255,255,.08)' : 'transparent',
       phoneSalesNavBg: activeSection === 'phone-sales' ? 'rgba(255,255,255,.08)' : 'transparent',
       goToProjection: this.scrollToSection(this.projSectionRef, 'projection'),
       ccNavBg: activeSection === 'contact-center' ? 'rgba(255,255,255,.08)' : 'transparent',
@@ -12634,7 +12902,9 @@ class Component extends DCLogic {
       hasAnySmsBadge: volBadges.sms.hasAny, hasBothSmsBadge: volBadges.sms.hasBoth,
       smsMoMDividerStyle: volBadges.sms.hasBoth ? 'border-left:1px solid var(--line);padding-left:6px;' : '',
 
-      totalAgents: voiceAgentsCount + digitalAgentsCount,
+      totalAgents: staffLatest ? staffLatest.total_agents : voiceAgentsCount + digitalAgentsCount,
+      agentsBoxLabel: staffLatest ? 'Agents handling contacts \u00b7 ' + formatMonthLabel(staffLatest.month) : 'Dedicated FT Agents',
+      agentsBoxTip: staffLatest ? 'Agents with 5+ days of inbound calls or 100+ digital conversations in ' + formatMonthLabel(staffLatest.month) + (staffLatest.hybrid_agents ? '. ' + staffLatest.hybrid_agents + ' phone agent' + (staffLatest.hybrid_agents === 1 ? '' : 's') + ' also handled digital tickets (counted once, under phone).' : '.') + ' Can run about 1 below payroll headcount (non-contact roles such as QA).' : '',
       voiceAgents: voiceAgentsCount, digitalAgents: digitalAgentsCount,
 
       chartPoints,
@@ -14515,7 +14785,8 @@ class Component extends DCLogic {
     const todayAllIn = todayPlatformCost + todayLaborCost + todayDialpad + todayPciPal;
 
     const humanCostOf = (vol, autoPct) => vol * (1 - autoPct / 100) * humanRate;
-    const digitalAgentCount = this.props.digitalAgentsCount ?? 2;
+    const _stRows = ((((this._feed || {}).staffing) || {}).months || []).filter(r => r.digital_agents != null);
+    const digitalAgentCount = _stRows.length ? _stRows[_stRows.length - 1].digital_agents : (this.props.digitalAgentsCount ?? 2);
     // Digital (Email/Chat/SMS) savings: convert freed contact volume into freed scheduled hours at
     // the real $7.55/hr Grupo NOA rate, floored at one agent's minimum coverage — not a per-contact
     // rate that implies fractional-person savings. Voice keeps the existing per-contact model.
