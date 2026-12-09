@@ -10048,9 +10048,7 @@ function renderQualityPage(force) {
       spark(autoOf, '#4E7FA6', v => CXP.p1(v))),
     kpi('AI handoffs', 'Digital tickets the AI passed to a person', hoNow == null ? '—' : CXP.p1(hoNow), null,
       trendIcon(hoNow, hoPrior, true, 'Lower is better'),
-      ['Email ' + b(eh ? CXP.p1(eh.v) : '—') + ' · Chat ' + b(chh ? CXP.p1(chh.v) : '—'),
-       (frtE != null || frtC != null) ? 'First reply after handoff: email ' + b(fmtH(frtE)) + ', chat ' + b(fmtH(frtC)) : '',
-       hoPrior != null ? delta(hoNow, hoPrior, true, 'pp') : ''],
+      ['Email, chat and SMS combined; by channel below', hoPrior != null ? delta(hoNow, hoPrior, true, 'pp') : ''],
       spark(ms => ms.every(m => m >= SQ_FIRST_FULL) ? hoOf(ms) : null, '#B9852F', v => CXP.p1(v)) || '<div style="font:italic 400 12px Lato;color:var(--muted);">Trend starts once there are two full months with email AI live (from ' + CXP.lab(SQ_FIRST_FULL) + ').</div>'),
     kpi('Human workload', 'Contacts a person handled per 100 orders', wl == null ? '—' : String(Math.round(wl)), null,
       trendIcon(wl, wlPrior, true, 'Lower is better'),
@@ -10080,22 +10078,28 @@ function renderQualityPage(force) {
     '<div style="display:flex;gap:16px;flex-wrap:wrap;font:400 11px Lato;color:var(--muted);margin-top:auto;"><span><span style="display:inline-block;width:2px;height:10px;background:var(--ink);vertical-align:-1px;margin-right:5px;"></span>Goal ' + goal + '%</span>' +
     (bench != null ? '<span><span style="display:inline-block;width:0;height:10px;border-left:2px dashed #6B7F96;vertical-align:-1px;margin-right:5px;"></span>Industry median ' + bench + '%</span>' : '') +
     '<span>Scale ' + scaleLo + '–' + scaleHi + '%</span>' + (noSurvey.length ? '<span>No surveys: ' + noSurvey.join(', ') + '</span>' : '') + '</div></div>';
-  // ---- automation and handoffs by channel (same split-bar language as the Contact Center page) ----
-  const chRows = [['Phone', 'flip_automation_rate', 'flip_calls_total', null, '#6B4770'], ['Email', 'email_automation_rate', 'email_sent', 'email', '#B0842A'],
-                  ['Chat', 'chat_automation_rate', 'chat_created', 'chat', '#3B4A3A'], ['SMS', 'sms_automation_rate', 'sms_conversations', 'sms', '#8A3C3A']];
+  // ---- after the AI hands off, by channel: share handed to a person, and how long the person took to reply ----
+  const hoPriorOk = prior.length && prior.every(m => m >= SQ_FIRST_FULL);
+  const handoverMs = (ch, ms) => { let c = 0, h = 0; ms.forEach(m => { const x = (qby[m] || {})[ch] || {}; c += num(x.ai_covered) || 0; h += num(x.ai_handovers) || 0; }); return c ? { v: h / c, c, h } : null; };
+  const chg = (now, was, fmt) => (now == null || was == null) ? '' : (Math.abs(now - was) < 1e-9 ? '<span style="color:var(--muted);">flat vs ' + CXP.span(prior) + '</span>' :
+    '<span style="font-weight:700;color:' + (now < was ? CXP.GREEN : CXP.RED) + ';">' + (now < was ? '▼ ' : '▲ ') + fmt(Math.abs(now - was)) + '</span> vs ' + CXP.span(prior));
+  const hoRows = [['Email', 'email', 'email_human_frt_avg_min', 'email_sent', '#B0842A'], ['Chat', 'chat', 'chat_human_frt_avg_min', 'chat_created', '#3B4A3A'], ['SMS', 'sms', 'sms_human_frt_avg_min', 'sms_conversations', '#8A3C3A']]
+    .map(([l, ch, fk, wk, col]) => ({ l, col, ho: handoverMs(ch, sel), hoP: hoPriorOk ? handoverMs(ch, prior) : null, frt: wavgM(sel, fk, wk), frtP: hoPriorOk ? wavgM(prior, fk, wk) : null }))
+    .filter(r => r.ho && r.ho.c);
   const autoPanel = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;">' +
-    '<div>' + H14('Automation and handoffs by channel') + '<div style="font:400 12px/1.35 Lato;color:var(--muted);margin-top:3px;">Bar = share resolved without a person. Right = share of the AI’s tickets passed to a person.</div></div>' +
-    '<div style="display:grid;grid-template-columns:56px minmax(0,1fr) 110px;gap:8px 12px;align-items:center;font:700 11px Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);"><span></span><span>Automated</span><span style="text-align:right;">Handed to a person</span></div>' +
-    chRows.map(([l, k, wk, qk, col]) => {
-      const v = wavgM(sel, k, wk), ho = qk ? handover(qk) : null;
-      const goalTick = l === 'Email' ? '<div title="Email goal ' + emailGoal + '%" style="position:absolute;left:' + emailGoal + '%;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:#1E1A14;"></div>' : '';
-      return '<div style="display:grid;grid-template-columns:56px minmax(0,1fr) 110px;gap:12px;align-items:center;">' +
-        '<span style="font:700 12px Lato;letter-spacing:.04em;text-transform:uppercase;text-align:right;">' + l + '</span>' +
-        '<div style="position:relative;height:24px;background:#F0EBE2;border-radius:6px;">' + (v != null ? '<div style="width:' + Math.min(100, v * 100).toFixed(1) + '%;height:100%;background:' + col + ';border-radius:6px;display:flex;align-items:center;justify-content:flex-end;"><span style="font:700 12px Lato;color:#fff;padding:0 8px;white-space:nowrap;">' + (v >= 0.12 ? CXP.p1(v) : '') + '</span></div>' : '') +
-          (v != null && v < 0.12 ? '<span style="position:absolute;left:calc(' + (v * 100).toFixed(1) + '% + 6px);top:50%;transform:translateY(-50%);font:700 12px Lato;color:var(--ink);">' + CXP.p1(v) + '</span>' : '') + goalTick + '</div>' +
-        '<span style="text-align:right;font:700 14px Lato;color:var(--ink);">' + (ho ? CXP.p1(ho.v) : (qk ? '—' : 'n/a')) + '<span style="display:block;font:400 11px Lato;color:var(--muted);">' + (ho ? CXP.n0(ho.h) + ' of ' + CXP.n0(ho.c) : (qk ? '' : 'FlipCX transfers')) + '</span></span></div>';
-    }).join('') +
-    '<div style="font:400 11px Lato;color:var(--muted);margin-top:auto;"><span style="display:inline-block;width:3px;height:10px;background:#1E1A14;vertical-align:-1px;margin-right:5px;"></span>Email automation goal ' + emailGoal + '% (Gorgias implementation guidance)</div></div>';
+    '<div>' + H14('After the AI hands off, by channel') + '<div style="font:400 12px/1.35 Lato;color:var(--muted);margin-top:3px;">Of the tickets the AI worked on in ' + CXP.span(sel) + ', how many went to a person, and how long that person took to send a first reply. Lower is better for both.</div></div>' +
+    '<div style="display:grid;grid-template-columns:56px minmax(0,1fr) 170px;gap:8px 14px;font:700 11px Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);"><span></span><span>Handed to a person</span><span>First human reply</span></div>' +
+    '<div style="display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;flex:1;">' +
+    hoRows.map(r => '<div style="display:grid;grid-template-columns:56px minmax(0,1fr) 170px;gap:14px;align-items:center;padding-top:10px;border-top:1px solid #EFEAE0;">' +
+      '<span style="font:700 12px Lato;letter-spacing:.04em;text-transform:uppercase;text-align:right;">' + r.l + '</span>' +
+      '<div style="display:flex;flex-direction:column;gap:5px;min-width:0;">' +
+        '<div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;height:22px;background:#F0EBE2;border-radius:6px;overflow:hidden;"><div style="width:' + Math.min(100, r.ho.v * 100).toFixed(1) + '%;height:100%;background:' + r.col + ';"></div></div>' +
+        '<span style="font:700 16px Lato;color:var(--ink);min-width:54px;text-align:right;">' + CXP.p1(r.ho.v) + '</span></div>' +
+        '<div style="font:400 11px Lato;color:var(--muted);">' + CXP.n0(r.ho.h) + ' of ' + CXP.n0(r.ho.c) + ' AI tickets' + (r.hoP ? ' · ' + chg(r.ho.v, r.hoP.v, d => (d * 100).toFixed(1) + ' pts') : '') + '</div></div>' +
+      '<div><div style="font:600 22px/1 \'Playfair Display\';color:var(--ink);">' + (r.ho.h ? fmtH(r.frt) : 'no handoffs') + '</div>' +
+        '<div style="font:400 11px Lato;color:var(--muted);margin-top:4px;">' + (r.ho.h && r.frt != null ? 'average' + (r.frtP != null ? ' · ' + chg(r.frt, r.frtP, fmtH) : '') : '') + '</div></div></div>').join('') +
+    (hoRows.length ? '' : '<div style="font:400 13px Lato;color:var(--muted);">No AI activity in these months.</div>') + '</div>' +
+    '<div style="font:400 11px/1.35 Lato;color:var(--muted);">First reply is an average from handoff to a person’s first message, so tickets handed off overnight or on weekends pull it up. Comparisons start once both periods have the AI live on email (' + CXP.lab(SQ_FIRST_FULL) + ' on).</div></div>';
   // ---- header: title + period pill, "Time Period" box with the month filter (as on the Contact Center page) ----
   const presets = [['latest', 'Latest month (default)'], ['last3', 'Last 3 months'], ['all', 'All months since ' + CXP.lab(months[0])]];
   const pickerHtml = CXP.picker('cxSq', S, months, presets, picked.length ? '' : S.mode, sel, ACC, 'Quality data starts ' + CXP.lab(months[0]) + ' (Gorgias launch).')
