@@ -10700,6 +10700,10 @@ function renderPhoneSalesPage(force) {
         o.aovSeg = { pn: G.phone_new.u / G.phone_new.o, pr: G.phone_repeat.u / G.phone_repeat.o, wn: G.web_new.u / G.web_new.o, wr: G.web_repeat.u / G.web_repeat.o };
         o.webOrders = wO;
         o.webAttach = Ms.every(m => fnRow(m).web_addon_orders != null) ? S1(m => fnRow(m).web_addon_orders) / wO : null;
+        // Add-on rate at phone's customer mix: web's new and repeat rates re-weighted to phone's repeat share.
+        const wseg = m => fnRow(m).web_addon_by_segment;
+        o.webAttachMix = o.webAttach != null && Ms.every(m => wseg(m) && wseg(m).new && wseg(m).repeat)
+          ? (S1(m => wseg(m).new.orders) / G.web_new.o) * (1 - o.pRep) + (S1(m => wseg(m).repeat.orders) / G.web_repeat.o) * o.pRep : null;
       } else { o.aov = o.orders ? o.rev / o.orders : null; o.webAov = null; o.webAttach = null; }
       return o;
     };
@@ -10775,7 +10779,7 @@ function renderPhoneSalesPage(force) {
       ['B2', 'Upfront AOV', aov == null ? '—' : usd2(aov), prv.aov == null ? '—' : usd2(prv.aov), prv.aov == null ? '' : dPct(aov, prv.aov, true),
         cur.webAov == null ? null : usd2(cur.webAov), cur.webAov == null ? null : [usd2(cur.webAovMix), vsWeb(dPct(aov, cur.webAovMix, true))]],
       ['B3', 'Add-on rate', attach == null ? '—' : pc(attach), prv.attach == null ? '—' : pc(prv.attach), attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true),
-        cur.webAttach == null ? null : pc(cur.webAttach) + '²', cur.webAttach == null ? null : ['—', vsWeb(dPts(attach, cur.webAttach, true))]],
+        cur.webAttach == null ? null : pc(cur.webAttach) + '²', cur.webAttach == null ? null : [cur.webAttachMix == null ? '—' : pc(cur.webAttachMix), vsWeb(dPts(attach, cur.webAttachMix == null ? cur.webAttach : cur.webAttachMix, true))]],
       ['B4', '90-day value / order', per90 == null ? '—' : usd0(per90), per90p == null ? '—' : usd0(per90p), per90 == null || per90p == null ? '' : dPct(per90, per90p, true),
         v90s ? usd0(v90s.web) : null, v90s ? [usd0(v90s.webMix), vsWeb(dPct(per90, v90s.webMix, true))] : null, null, v90m ? mLab(v90m) + ' vs ' + (v90p ? mLab(v90p) : '—') + ' orders³' : '', v90m ? mLab(v90m) : null, v90p ? mLab(v90p) : null],
     ];
@@ -10804,7 +10808,7 @@ function renderPhoneSalesPage(force) {
       }).join('') + '</tbody></table></div>') +
       '<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px 0;font:400 11px/1.4 Lato;color:' + MUTED + ';">' +
         (cur.webAov != null ? '<div>' + Math.round(cur.pRep * 100) + '% of phone orders come from repeat customers vs ' + Math.round(cur.wRep * 100) + '% on web, and repeat customers spend more. “Web at phone’s mix” re-weights web to phone’s mix, so phone vs web compares like with like.</div>' : '') +
-        '<div>¹ Web conversion divides orders by site visits; callers have already picked up the phone. ² Web’s add-on is a one-click offer after checkout; phone relies on the agent asking. ³ ' +
+        '<div>¹ Web conversion divides orders by site visits; callers have already picked up the phone. ² Web’s add-on is a one-click offer after checkout; phone relies on the agent asking' + (cur.webAttachMix != null && Math.abs(cur.webAttachMix - cur.webAttach) < 0.01 ? '. Matching phone’s customer mix barely moves web’s rate, so the gap isn’t about who is buying' : '') + '. ³ ' +
         (v90s ? 'By customer type: new phone ' + usd0(v90s.pn) + ' vs web ' + usd0(v90s.wn) + '; repeat phone ' + usd0(v90s.pr) + ' vs web ' + usd0(v90s.wr) + ' (' + n0(v90s.nPn + v90s.nPr) + ' phone orders). ' : '') + 'Not affected by the month filter: the latest month with a full 90 days.</div></div></div>';
     const steps = null;
     // Month filter: the same "Filter months" control as the other pages, listing only months that have funnel data.
