@@ -10133,7 +10133,7 @@ function firstRebillTable(feed) {
 }
 // The panel answers one question visually: of subscribers whose FIRST BILL has come due, what share paid it, phone vs web?
 // One row per billing plan; two bars on the same 0-100% scale (phone in the phone colour, web in grey), the gap in a chip.
-// Months are pooled where at least half the cohort is due; the thin line on each bar is the 95% range, so small phone
+// Months are pooled where at least half the cohort is due; the 95% range is in the chip's hover text, so small phone
 // samples look uncertain without reading anything. The month-by-month table moves to Detail.
 // Phone vs web comparison block: one row per measure, two bars on one 0-100% scale (phone colour vs grey), the gap in a
 // chip that is coloured only when the 95% ranges don't overlap. x = { rate, n } (n = how many the rate is out of).
@@ -10145,14 +10145,17 @@ function cxPairBlock(title, sub, rows, wide, rightHtml, foot) {
       '<span style="font:700 14px Lato;color:' + col + ';">' + who + '</span>' +
       '<div style="position:relative;height:28px;background:#F1ECE3;border-radius:6px;" title="' + who + ': ' + CXP.p1(x.rate) + ' of ' + CXP.n0(x.n) + '">' +
         '<div style="position:absolute;left:0;top:0;bottom:0;width:' + (x.rate * 100).toFixed(1) + '%;background:' + col + ';border-radius:6px;"></div>' +
-        (() => { const [a, b] = ci(x); return '<div style="position:absolute;top:50%;height:2px;margin-top:-1px;left:' + (a * 100).toFixed(1) + '%;width:' + ((b - a) * 100).toFixed(1) + '%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.25);"></div>'; })() +
         [25, 50, 75].map(v => '<div style="position:absolute;top:0;bottom:0;left:' + v + '%;border-left:1px dashed rgba(0,0,0,.12);"></div>').join('') +
       '</div><span style="font:700 22px/1 \'Playfair Display\';color:var(--ink);text-align:right;">' + Math.round(x.rate * 100) + '%</span></div>';
   const rowsHtml = rows.map(r => {
     const p = r.p, w = r.w, gap = p && w ? (p.rate - w.rate) * 100 : null;
     const sure = p && w && (ci(p)[0] > ci(w)[1] || ci(p)[1] < ci(w)[0]);
-    const chip = gap == null ? '<div></div>' : '<div style="text-align:center;"><div style="display:inline-block;border-radius:999px;padding:8px 12px;font:700 17px/1 Lato;color:#fff;background:' + (!sure ? '#A39B8C' : gap >= 0 ? 'var(--sage-deep)' : '#AF4848') + ';">' + (gap >= 0 ? '+' : '−') + Math.abs(gap).toFixed(0) + ' pts phone</div>' +
-      '<div style="font:700 11px/1.3 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + (sure ? 'var(--sage-deep)' : 'var(--muted)') + ';margin-top:6px;">' + (sure ? 'clear difference' : 'not yet a clear difference') + '</div></div>';
+    // Plain-language certainty: the chip says whether the gap is bigger than normal noise for this many subscriptions
+    // (95% ranges don't overlap). The ranges themselves are in the hover text, not drawn on the bars.
+    const pm = x => Math.round((ci(x)[1] - ci(x)[0]) / 2 * 100);
+    const tip = p && w ? 'Phone ' + Math.round(p.rate * 100) + '% ± ' + pm(p) + ' pts (' + CXP.n0(p.n) + ') vs web ' + Math.round(w.rate * 100) + '% ± ' + pm(w) + ' pts (' + CXP.n0(w.n) + '), 95% confidence' : '';
+    const chip = gap == null ? '<div></div>' : '<div style="text-align:center;" title="' + tip + '"><div style="display:inline-block;border-radius:999px;padding:8px 12px;font:700 17px/1 Lato;color:#fff;background:' + (!sure ? '#A39B8C' : gap >= 0 ? 'var(--sage-deep)' : '#AF4848') + ';">' + (gap >= 0 ? '+' : '−') + Math.abs(gap).toFixed(0) + ' pts phone</div>' +
+      '<div style="font:700 11px/1.3 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + (!sure ? 'var(--muted)' : gap >= 0 ? 'var(--sage-deep)' : '#AF4848') + ';margin-top:6px;">' + (sure ? 'real difference' : 'too close to call') + '</div></div>';
     const dim = !p && !w;
     return '<div style="display:grid;grid-template-columns:' + (wide ? '170px minmax(0,1fr) 150px' : 'minmax(0,1fr)') + ';gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);' + (dim ? 'opacity:.55;' : '') + '">' +
       '<div><div style="font:700 16px/1.2 Lato;color:var(--ink);">' + r.name + '</div>' + (r.sub ? '<div style="font:400 12px/1.3 Lato;color:var(--muted);margin-top:2px;">' + r.sub + '</div>' : '') + '</div>' +
@@ -10167,7 +10170,10 @@ function cxPairBlock(title, sub, rows, wide, rightHtml, foot) {
         '<span style="display:inline-flex;align-items:center;gap:6px;color:' + WEB + ';"><span style="width:14px;height:14px;border-radius:3px;background:' + WEB + ';"></span>Web</span>' +
         '<span style="font:400 13px Lato;color:var(--muted);">· ' + sub + '</span></div></div>' + (rightHtml || '') + '</div>' +
     '<div style="margin-top:10px;">' + rowsHtml + '</div>' +
-    '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font:400 12px/1.35 Lato;color:var(--muted);"><span style="display:inline-block;width:26px;height:10px;background:#6B4770;border-radius:3px;position:relative;"><span style="position:absolute;left:4px;right:4px;top:4px;height:2px;background:#fff;"></span></span>white line = likely range (95%). A grey gap chip means the ranges overlap, so the gap is not yet a clear difference.' + (foot ? ' ' + foot : '') + '</div></div>';
+    '<div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:8px;font:400 12px/1.4 Lato;color:var(--muted);">' +
+      '<span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--sage-deep);color:#fff;font:700 11px/1.3 Lato;">Real difference</b> bigger than normal ups and downs for this many subscriptions</span>' +
+      '<span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:#A39B8C;color:#fff;font:700 11px/1.3 Lato;">Too close to call</b> could be chance; wait for more months</span>' +
+      '<span>Hover a chip for the exact ranges.</span>' + (foot ? '<span>' + foot + '</span>' : '') + '</div></div>';
 }
 function firstRebillPanel(feed, wide, maxMonth, inDeck) {
   const FR = (((feed || {}).first_rebill || {}).months || []).filter(r => !maxMonth || r.month <= maxMonth);
