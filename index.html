@@ -5395,6 +5395,9 @@ a:hover{color:var(--ink-deep);}
 
 /* Mobile: stack the two-column report grids and let the page scroll normally instead of
    forcing everything onto one screen — the one-screen-per-section layout is desktop-only. */
+[data-nav-chev] { transition: background 200ms ease, color 200ms ease; }
+[data-nav-chev]:hover, [data-nav-chev]:focus-visible { background: rgba(255,255,255,.08); color: #EDE6D8 !important; }
+@media (prefers-reduced-motion: reduce) { [data-nav-sub], [data-nav-sub] *, [data-nav-chev] * { transition: none !important; } }
 @media (max-width: 860px) {
   html, body { overflow-x: hidden !important; }
   [data-split-row] { flex-wrap: wrap !important; row-gap: 4px !important; }
@@ -5471,10 +5474,11 @@ a:hover{color:var(--ink-deep);}
         <div role="button" tabindex="0" sc-camel-on-click="{{ goToContactCenter }}" style="flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:{{ ccGroupBg }};font:700 16px/1 'Lato';cursor:pointer;">
           <span style="width:8px;height:8px;border-radius:50%;background:var(--human);flex-shrink:0;"></span>Contact Center
         </div>
-        <span role="button" tabindex="0" sc-camel-on-click="{{ toggleNavCc }}" title="{{ navCcTip }}" style="cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#B9B2A4;font:700 13px/1 'Lato';flex-shrink:0;">{{ navCcArrow }}</span>
+        <span role="button" tabindex="0" sc-camel-on-click="{{ toggleNavCc }}" title="{{ navCcTip }}" style="cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#B9B2A4;font:700 13px/1 'Lato';flex-shrink:0;" data-nav-chev="" aria-expanded="{{ navCcOpen }}"><span style="display:block;transform:rotate({{ navCcRot }});transition:transform 320ms cubic-bezier(.2,.8,.2,1);"><svg width="12" height="12" sc-camel-view-box="0 0 12 12" aria-hidden="true" style="display:block;"><path d="M4.2 2.4 L8 6 L4.2 9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span>
       </div>
-      <sc-if value="{{ navCcOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;flex-direction:column;gap:2px;margin-top:-4px;">
+      <div data-nav-sub="" style="display:grid;grid-template-rows:{{ navCcRows }};margin-top:{{ navCcMt }};opacity:{{ navCcOp }};visibility:{{ navCcVis }};transition:{{ navCcTrans }};">
+      <div style="overflow:hidden;min-height:0;padding-top:10px;margin-top:-10px;">
+      <div style="display:flex;flex-direction:column;gap:2px;transform:translateY({{ navCcShift }});transition:transform 380ms cubic-bezier(.2,.8,.2,1);">
         <div style="display:flex;align-items:stretch;">
           <div style="width:24px;flex-shrink:0;position:relative;margin-left:17px;">
             <div style="position:absolute;left:0;top:-10px;height:calc(50% + 10px);width:1.5px;background:rgba(255,255,255,.35);"></div>
@@ -5483,15 +5487,18 @@ a:hover{color:var(--ink-deep);}
           <div role="button" tabindex="0" aria-current="{{ qualityNavCur }}" sc-camel-on-click="{{ goToQuality }}" style="flex:1;display:flex;align-items:center;padding:10px 14px 10px 4px;border-radius:8px;background:{{ qualityNavBg }};font:700 15px/1 'Lato';cursor:pointer;">Service Quality</div>
         </div>
       </div>
-      </sc-if>
+      </div>
+      </div>
+
       <div style="display:flex;align-items:center;gap:2px;">
         <div role="button" tabindex="0" sc-camel-on-click="{{ goToRevenue }}" style="flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:{{ revGroupBg }};font:700 16px/1 'Lato';cursor:pointer;">
           <span style="width:8px;height:8px;border-radius:50%;background:var(--revenue);flex-shrink:0;"></span>Revenue
         </div>
-        <span role="button" tabindex="0" sc-camel-on-click="{{ toggleNavRev }}" title="{{ navRevTip }}" style="cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#B9B2A4;font:700 13px/1 'Lato';flex-shrink:0;">{{ navRevArrow }}</span>
+        <span role="button" tabindex="0" sc-camel-on-click="{{ toggleNavRev }}" title="{{ navRevTip }}" style="cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#B9B2A4;font:700 13px/1 'Lato';flex-shrink:0;" data-nav-chev="" aria-expanded="{{ navRevOpen }}"><span style="display:block;transform:rotate({{ navRevRot }});transition:transform 320ms cubic-bezier(.2,.8,.2,1);"><svg width="12" height="12" sc-camel-view-box="0 0 12 12" aria-hidden="true" style="display:block;"><path d="M4.2 2.4 L8 6 L4.2 9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span>
       </div>
-      <sc-if value="{{ navRevOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;flex-direction:column;gap:2px;margin-top:-4px;">
+      <div data-nav-sub="" style="display:grid;grid-template-rows:{{ navRevRows }};margin-top:{{ navRevMt }};opacity:{{ navRevOp }};visibility:{{ navRevVis }};transition:{{ navRevTrans }};">
+      <div style="overflow:hidden;min-height:0;padding-top:10px;margin-top:-10px;">
+      <div style="display:flex;flex-direction:column;gap:2px;transform:translateY({{ navRevShift }});transition:transform 380ms cubic-bezier(.2,.8,.2,1);">
         <div style="display:flex;align-items:stretch;">
           <div style="width:24px;flex-shrink:0;position:relative;margin-left:17px;">
             <div style="position:absolute;left:0;top:-10px;bottom:-2px;width:1.5px;background:rgba(255,255,255,.35);"></div>
@@ -5507,15 +5514,18 @@ a:hover{color:var(--ink-deep);}
           <div role="button" tabindex="0" aria-current="{{ retentionNavCur }}" sc-camel-on-click="{{ goToRetention }}" style="flex:1;display:flex;align-items:center;padding:10px 14px 10px 4px;border-radius:8px;background:{{ retentionNavBg }};font:700 15px/1 'Lato';cursor:pointer;">Retention</div>
         </div>
       </div>
-      </sc-if>
+      </div>
+      </div>
+
       <div style="display:flex;align-items:center;gap:2px;">
         <div role="button" tabindex="0" sc-camel-on-click="{{ goToReturns }}" style="flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:{{ retGroupBg }};font:700 16px/1 'Lato';cursor:pointer;">
           <span style="width:8px;height:8px;border-radius:50%;background:#3E7A7E;flex-shrink:0;"></span>Returns
         </div>
-        <span role="button" tabindex="0" sc-camel-on-click="{{ toggleNavRet }}" title="{{ navRetTip }}" style="cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#B9B2A4;font:700 13px/1 'Lato';flex-shrink:0;">{{ navRetArrow }}</span>
+        <span role="button" tabindex="0" sc-camel-on-click="{{ toggleNavRet }}" title="{{ navRetTip }}" style="cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#B9B2A4;font:700 13px/1 'Lato';flex-shrink:0;" data-nav-chev="" aria-expanded="{{ navRetOpen }}"><span style="display:block;transform:rotate({{ navRetRot }});transition:transform 320ms cubic-bezier(.2,.8,.2,1);"><svg width="12" height="12" sc-camel-view-box="0 0 12 12" aria-hidden="true" style="display:block;"><path d="M4.2 2.4 L8 6 L4.2 9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span>
       </div>
-      <sc-if value="{{ navRetOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;flex-direction:column;gap:2px;margin-top:-4px;">
+      <div data-nav-sub="" style="display:grid;grid-template-rows:{{ navRetRows }};margin-top:{{ navRetMt }};opacity:{{ navRetOp }};visibility:{{ navRetVis }};transition:{{ navRetTrans }};">
+      <div style="overflow:hidden;min-height:0;padding-top:10px;margin-top:-10px;">
+      <div style="display:flex;flex-direction:column;gap:2px;transform:translateY({{ navRetShift }});transition:transform 380ms cubic-bezier(.2,.8,.2,1);">
         <div style="display:flex;align-items:stretch;">
           <div style="width:24px;flex-shrink:0;position:relative;margin-left:17px;">
             <div style="position:absolute;left:0;top:-10px;height:calc(50% + 10px);width:1.5px;background:rgba(255,255,255,.35);"></div>
@@ -5524,7 +5534,9 @@ a:hover{color:var(--ink-deep);}
           <div role="button" tabindex="0" aria-current="{{ returnsProductsNavCur }}" sc-camel-on-click="{{ goToReturnsProducts }}" style="flex:1;display:flex;align-items:center;padding:10px 14px 10px 4px;border-radius:8px;background:{{ returnsProductsNavBg }};font:700 15px/1 'Lato';cursor:pointer;">Product Details</div>
         </div>
       </div>
-      </sc-if>
+      </div>
+      </div>
+
       <div role="button" tabindex="0" aria-current="{{ platformNavCur }}" sc-camel-on-click="{{ goToPlatformCosts }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:{{ platformNavBg }};font:700 16px/1 'Lato';cursor:pointer;">
         <span style="width:8px;height:8px;border-radius:50%;background:#8C6A3F;flex-shrink:0;"></span>Platform Cost Detail
       </div>
@@ -5541,14 +5553,17 @@ a:hover{color:var(--ink-deep);}
         <div>
           <button sc-camel-on-click="{{ toggleReportingTools }}" style="width:100%;background:transparent;color:#B9B2A4;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <span>Reporting Tools</span>
-            <span>{{ reportingToolsArrow }}</span>
+            <span style="display:block;transform:rotate({{ reportingToolsRot }});transition:transform 320ms cubic-bezier(.2,.8,.2,1);"><svg width="12" height="12" sc-camel-view-box="0 0 12 12" aria-hidden="true" style="display:block;"><path d="M4.2 2.4 L8 6 L4.2 9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
           </button>
-          <sc-if value="{{ reportingToolsOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-rows:{{ reportingToolsRows }};opacity:{{ reportingToolsOp }};visibility:{{ reportingToolsVis }};transition:{{ reportingToolsTrans }};">
+          <div style="overflow:hidden;min-height:0;">
             <div style="margin-top:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:4px;">
               <button sc-camel-on-click="{{ generateReport }}" style="width:100%;text-align:left;background:transparent;color:#EDE6D8;border:none;border-radius:5px;padding:8px 9px;font:700 12px/1.2 'Lato';cursor:pointer;">Generate Monthly Report</button>
               <button sc-camel-on-click="{{ toggleReportNumbers }}" style="width:100%;text-align:left;background:transparent;color:#EDE6D8;border:none;border-radius:5px;padding:8px 9px;font:700 12px/1.2 'Lato';cursor:pointer;">Edit AI &amp; Chargeback Numbers</button>
             </div>
-          </sc-if>
+          </div>
+          </div>
+
         </div>
       </sc-if>
       <sc-if value="{{ reportNumbersOpen }}" hint-placeholder-val="{{ false }}">
@@ -13415,6 +13430,16 @@ class Component extends DCLogic {
           const open = navOpen[g] !== undefined ? navOpen[g] : inGroup;
           out['nav' + K + 'Open'] = open;
           out['nav' + K + 'Arrow'] = open ? '\u25BE' : '\u25B8';
+          // Animated open/close: rows 0fr -> 1fr (true height animation), fade and a short slide, chevron rotates.
+          // Closed groups stay mounted but hidden (visibility flips after the close finishes) so the motion can run.
+          const EASE = '380ms cubic-bezier(.2,.8,.2,1)';
+          out['nav' + K + 'Rot'] = open ? '90deg' : '0deg';
+          out['nav' + K + 'Rows'] = open ? '1fr' : '0fr';
+          out['nav' + K + 'Mt'] = open ? '-4px' : '-6px';
+          out['nav' + K + 'Op'] = open ? '1' : '0';
+          out['nav' + K + 'Shift'] = open ? '0px' : '-8px';
+          out['nav' + K + 'Vis'] = open ? 'visible' : 'hidden';
+          out['nav' + K + 'Trans'] = 'grid-template-rows ' + EASE + ', margin-top ' + EASE + ', opacity ' + (open ? '300ms ease 60ms' : '200ms ease') + ', visibility 0s linear ' + (open ? '0s' : '380ms');
           out['nav' + K + 'Tip'] = open ? 'Hide sub-pages' : 'Show sub-pages';
           out['toggleNav' + K] = () => this.setState(st => ({ navOpen: Object.assign({}, st.navOpen || {}, { [g]: !open }) }));
           out[g + 'GroupBg'] = (activeSection === groups[g][0] || (!open && inGroup)) ? on : 'transparent';
@@ -13438,6 +13463,9 @@ class Component extends DCLogic {
       isChrisB: (this.state.loggedInEmail || '') === 'chrisb@hialtitudebrands.com',
       reportingToolsOpen: this.state.reportingToolsOpen,
       reportingToolsArrow: this.state.reportingToolsOpen ? '▴' : '▾',
+      reportingToolsRot: this.state.reportingToolsOpen ? '-90deg' : '90deg', reportingToolsRows: this.state.reportingToolsOpen ? '1fr' : '0fr',
+      reportingToolsOp: this.state.reportingToolsOpen ? '1' : '0', reportingToolsVis: this.state.reportingToolsOpen ? 'visible' : 'hidden',
+      reportingToolsTrans: 'grid-template-rows 380ms cubic-bezier(.2,.8,.2,1), opacity ' + (this.state.reportingToolsOpen ? '300ms ease 60ms' : '200ms ease') + ', visibility 0s linear ' + (this.state.reportingToolsOpen ? '0s' : '380ms'),
       toggleReportingTools: this.toggleReportingTools,
       generateReport: this.generateReport,
       showReportDeck: this.state.showReportDeck, showDashboardView: !this.state.showReportDeck && !this.state.showExecSummary,
