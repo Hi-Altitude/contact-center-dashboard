@@ -10535,12 +10535,14 @@ function psFunnelDetail() {
   const u0 = x => x == null ? '—' : '$' + Math.round(x).toLocaleString('en-US');
   const rows = (FN.months || []).filter(r => r.month >= '2025-04').sort((a, b) => (a.month < b.month ? 1 : -1)).map(r => {
     const v = mv[r.month] || {}, orders = num(v.phone_new_orders);
-    const flipRes = r.purchase_calls ? (r.purchase_automated || 0) / r.purchase_calls : null;
+    const f = r.flip && r.flip.purchase, pc_ = f ? f.calls : r.purchase_calls, pa_ = f ? (f.automated || 0) : (r.purchase_automated || 0);
+    const flipRes = pc_ ? pa_ / pc_ : null, reach = f ? f.escalated - (f.flip_abandon || 0) - (f.agent_abandon || 0) : null;
+    const preC = r.flip && r.flip.pre_purchase ? r.flip.pre_purchase.calls : r.pre_purchase_calls;
     const connected = orders != null && num(v.phone_conversion_rate) ? orders / num(v.phone_conversion_rate) : null;
     const attach = r.month >= (FN.addons_from || '9999') && orders && r.addon_orders != null ? r.addon_orders / orders : null;
     const V = r.value90, per90 = V && V.orders ? V.revenue_90d / V.orders : null, perUp = V && V.orders ? V.upfront_revenue / V.orders : null;
-    return [MN[+r.month.slice(5) - 1] + ' ' + r.month.slice(0, 4), n0(r.intent_calls), n0(r.purchase_calls), n0(r.pre_purchase_calls), p1(flipRes),
-            r.purchase_calls != null ? n0(r.purchase_calls - (r.purchase_automated || 0)) : '—', 'n/a', n0(connected), n0(orders),
+    return [MN[+r.month.slice(5) - 1] + ' ' + r.month.slice(0, 4), n0(r.intent_calls), n0(pc_), n0(preC), p1(flipRes),
+            pc_ != null ? n0(pc_ - pa_) : '—', reach == null ? 'pending' : n0(reach) + (pc_ ? ' (' + p1(reach / pc_) + ')' : ''), n0(connected), n0(orders),
             p1(num(v.phone_conversion_rate)), num(v.phone_aov) == null ? '—' : '$' + num(v.phone_aov).toFixed(2), p1(attach),
             r.month >= (FN.addons_from || '9999') ? u0(r.addon_revenue) : '\u2014', u0(per90),
             per90 && perUp ? '×' + (per90 / perUp).toFixed(2) : '—'];
@@ -10551,8 +10553,8 @@ function psFunnelDetail() {
     head.map((h, i) => th(h, i === 0)).join('') + '</tr></thead><tbody>' +
     rows.map(r => '<tr>' + r.map((c, i) => '<td style="text-align:' + (i ? 'right' : 'left') + ';padding:6px 8px;border-bottom:1px solid #EFEAE0;white-space:nowrap;">' + c + '</td>').join('') + '</tr>').join('') +
     '</tbody></table></div>' +
-    '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:10px;">Purchase and pre-purchase calls start Sep 2026 (FlipCX reasons by month). Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale; pre-purchase = product questions, promo codes, gift cards, points. Reached rep = not resolved by the AI. Conversion = phone new orders ÷ inbound calls connected (Power BI). Add-ons = UltraCart “Add” items on phone orders, from ' + MN[+(FN.addons_from || '2026-08').slice(5) - 1] + ' ' + (FN.addons_from || '2026-08').slice(0, 4) + '. 90-day value = everything the same customer bought in the 90 days from the phone order (rebills and repeat orders included), shown once the month has had 90 days; \u00d7 upfront compares it with the same orders\u2019 own upfront value. $0 orders, replacements and test orders are excluded throughout.</div>';
-  cxDrill.open({ title: 'Phone sales by month: routing and outcomes', subtitle: 'Newest first. — = not tracked for that month; n/a = not available from the source (FlipCX reports escalations, not whether an agent answered the escalated call). Routing counts are purchase-intent calls only; conversion uses every agent-connected call.', html: html });
+    '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:10px;">Purchase and pre-purchase calls start Sep 2026 (FlipCX reasons by month; Feb 2026 once the FlipCX backfill lands). Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale; pre-purchase = product questions, promo codes, gift cards, points. Passed on = not resolved by Flip. Reached a rep = passed on minus callers who hung up on Flip or while waiting for a rep (FlipCX console, Intent filter set to the purchase intents). Conversion = phone new orders ÷ inbound calls connected (Power BI). Add-ons = UltraCart “Add” items on phone orders, from ' + MN[+(FN.addons_from || '2026-08').slice(5) - 1] + ' ' + (FN.addons_from || '2026-08').slice(0, 4) + '. 90-day value = everything the same customer bought in the 90 days from the phone order (rebills and repeat orders included), shown once the month has had 90 days; \u00d7 upfront compares it with the same orders\u2019 own upfront value. $0 orders, replacements and test orders are excluded throughout.</div>';
+  cxDrill.open({ title: 'Phone sales by month: routing and outcomes', subtitle: 'Newest first. — = not tracked for that month; pending = FlipCX reading not in yet. Routing counts are purchase-intent calls only; conversion uses every agent-connected call.', html: html });
 }
 function psToggleAll() { const s = psState_(); s.expandAll = !s.expandAll; s.exp = {}; renderPhoneSalesPage(true); }
 
@@ -10633,7 +10635,18 @@ function renderPhoneSalesPage(force) {
   // purchase-intent calls would overstate it (Sep 2026 came out above 100%). Own month filter (only months with funnel
   // data); several months are summed before dividing, like every other section.
   const FN = feed.phone_funnel || { months: [] };
-  const fnMonths = (FN.months || []).filter(r => r.purchase_calls != null).map(r => r.month).sort();
+  const fnMonths = (FN.months || []).filter(r => r.purchase_calls != null || (r.flip && r.flip.purchase)).map(r => r.month).sort();
+  // Purchase-intent routing per month. Preferred: the FlipCX console read with the Intent filter (task step r), which has
+  // abandons; reached a rep = escalated - Flip abandon - agent abandon (all calls, Sep 2026: 2,362 vs Dialpad answered 2,369).
+  // Fallback: the intents table (calls and automated only; no reached-a-rep).
+  const fxRoute = r => {
+    const f = r.flip && r.flip.purchase, pp = r.flip && r.flip.pre_purchase;
+    if (f) { const fa = f.flip_abandon || 0, qa = f.agent_abandon || 0;
+      return { calls: f.calls, auto: f.automated || 0, pre: pp ? pp.calls : r.pre_purchase_calls, flipHang: fa, queueHang: qa,
+               afterHrs: f.escalated_business_hours != null ? Math.max(0, f.escalated - fa - f.escalated_business_hours) : null,
+               reached: f.escalated - fa - qa, src: 'console' }; }
+    return { calls: r.purchase_calls, auto: r.purchase_automated || 0, pre: r.pre_purchase_calls, reached: null, src: 'intents' };
+  };
   const mv = {}; (feed.months || []).forEach(r => { mv[r.month] = r.values || {}; });
   const fnRow = m => (FN.months || []).find(r => r.month === m) || {};
   const mLab = m => MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4);
@@ -10651,7 +10664,11 @@ function renderPhoneSalesPage(force) {
       : mLab(FMs[0]) + ' – ' + mLab(FMs[FMs.length - 1]));
     const sum = f => FMs.reduce((a, m) => a + (f(m) || 0), 0);
     const allHave = f => FMs.every(m => f(m) != null);
-    const purchase = sum(m => fnRow(m).purchase_calls), auto = sum(m => fnRow(m).purchase_automated), pre = sum(m => fnRow(m).pre_purchase_calls);
+    const RT = {}; FMs.forEach(m => RT[m] = fxRoute(fnRow(m)));
+    const purchase = sum(m => RT[m].calls), auto = sum(m => RT[m].auto), pre = sum(m => RT[m].pre);
+    const reachAll = FMs.every(m => RT[m].reached != null);
+    const reached = reachAll ? sum(m => RT[m].reached) : null, flipHangP = sum(m => RT[m].flipHang), queueHangP = sum(m => RT[m].queueHang);
+    const afterHrsP = sum(m => RT[m].afterHrs), reachMissing = FMs.filter(m => RT[m].reached == null);
     const intents = sum(m => fnRow(m).intent_calls);
     const callsF = m => numv((mv[m] || {}).flip_calls_total), hangF = m => numv((mv[m] || {}).flip_abandoned);
     const ordF = m => numv((mv[m] || {}).phone_new_orders), revF = m => numv((mv[m] || {}).phone_new_revenue), convF = m => numv((mv[m] || {}).phone_conversion_rate);
@@ -10687,11 +10704,12 @@ function renderPhoneSalesPage(force) {
         intents ? 'of ' + n0(intents) + ' calls with a detected reason' + (calls ? ' (' + Math.round(intents / calls * 100) + '% of ' + n0(calls) + ' inbound calls)' : '') : '']),
       step('A2', 'Resolved by Flip', purchase ? (auto / purchase * 100).toFixed(1) + '%' : '—', [
         n0(auto) + ' of ' + n0(purchase) + ' purchase-intent calls; Flip can’t take orders']),
-      step('A3', 'Passed on by Flip', n0(passed), [
-        'escalated toward an agent (or the caller hung up with Flip)',
-        aiHang != null ? n0(aiHang) + ' callers (any reason) hung up while talking to Flip; not reported by reason' : '']),
-      step('A4', 'Reached a rep', 'n/a', [
-        '<b style="color:var(--ink);">Not available:</b> FlipCX reports escalations, not whether an agent answered the escalated call. Needs a FlipCX–Dialpad call match.']),
+      step('A3', 'Reached a rep', reached == null ? '—' : n0(reached), reached == null ? [
+        n0(passed) + ' passed on by Flip (escalated, or the caller hung up on Flip)',
+        'whether they reached a rep is read from FlipCX’s abandon counts; ' + (reachMissing.length === FMs.length ? 'not read yet for ' + periodLab : 'missing for ' + reachMissing.map(mLab).join(', ')) + ' (backfill queued)'] : [
+        '<b style="color:var(--ink);">' + pc(purchase ? reached / purchase : null) + '</b> of purchase-intent calls',
+        '<b style="color:var(--ink);">' + n0(flipHangP) + '</b> hung up on Flip · <b style="color:var(--ink);">' + n0(queueHangP) + '</b> hung up waiting for a rep',
+        afterHrsP ? 'includes ' + n0(afterHrsP) + ' escalated after hours, where FlipCX doesn’t count queue hang-ups' : '']),
     ];
     const outcomes = [
       step('B1', 'Conversion, all connected calls', conv == null ? '—' : pc(conv), orders == null ? ['orders for ' + periodLab + ' aren’t closed in the feed yet'] : [
@@ -10731,7 +10749,7 @@ function renderPhoneSalesPage(force) {
         '<div style="display:flex;align-items:center;gap:10px;">' + CXP.tpBox(picker) +
         '<span onclick="psFunnelDetail()" title="Every month, every step" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:6px;padding:6px 9px;">Detailed view ⤢</span></div></div>' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:4px;">A · Routing of purchase-intent calls <span style="font-weight:400;text-transform:none;letter-spacing:0;">(FlipCX call reasons; denominator = purchase-intent calls)</span></div>' +
-      '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(3,minmax(0,1fr) 14px) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:' + (wide ? '6px' : '10px') + ';align-items:stretch;">' +
+      '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(' + (routing.length - 1) + ',minmax(0,1fr) 14px) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:' + (wide ? '6px' : '10px') + ';align-items:stretch;">' +
         (wide ? routing.join(arrow) : routing.join('')) + '</div>' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">B · Sales outcomes <span style="font-weight:400;text-transform:none;letter-spacing:0;">(denominator = every call an agent connected, any reason; Power BI)</span></div>' +
       '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(4,minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;align-items:stretch;">' + outcomes.join('') + '</div></div>';
