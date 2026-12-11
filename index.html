@@ -5397,6 +5397,9 @@ a:hover{color:var(--ink-deep);}
    forcing everything onto one screen — the one-screen-per-section layout is desktop-only. */
 @media (max-width: 860px) {
   html, body { overflow-x: hidden !important; }
+  [data-split-row] { flex-wrap: wrap !important; row-gap: 4px !important; }
+  [data-split-row] > div:nth-child(2) { flex: 1 1 calc(100% - 62px) !important; }
+  [data-split-row] > [data-split-out] { flex: 1 1 100% !important; min-width: 0 !important; padding-left: 62px; white-space: normal !important; }
   [data-app-shell] { flex-direction: column !important; height: auto !important; min-height: 100vh !important; overflow: visible !important; }
   [data-sidebar] { width: 100% !important; height: auto !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; padding: 14px 16px !important; gap: 10px 14px !important; overflow: visible !important; box-sizing: border-box !important; }
   [data-sidebar] > div:nth-child(2) { display: none !important; }
@@ -5664,8 +5667,8 @@ a:hover{color:var(--ink-deep);}
 
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
-          <h1 style="font:500 32px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Contact center at a glance</h1>
-          <div style="display:inline-block;background:#EDF0F3;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--human);margin-top:8px;">{{ rangeLabel }}</div>
+          <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Contact center at a glance</h1>
+          <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:8px;">{{ rangeLabel }}</div>
         </div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
         <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
@@ -5734,9 +5737,9 @@ a:hover{color:var(--ink-deep);}
             </sc-if>
           </div>
 
-          <div style="flex:0 0 auto;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;">
+          <div style="flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:1px;">
-              <span style="font:700 15px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">Channel Mix (Monthly Avg)</span>
+              <span style="font:700 14px/1.2 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">Channel Mix (Monthly Avg)</span>
               <span role="button" tabindex="0" sc-camel-on-click="{{ toggleCcReasonsModal }}" title="Why customers contacted us: every reason by channel" style="cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);border:1.5px solid var(--sage-deep);border-radius:6px;padding:3px 8px;white-space:nowrap;">Reasons ⤢</span>
             </div>
           <sc-if value="{{ ccReasonsExpanded }}" hint-placeholder-val="{{ false }}">
@@ -5774,70 +5777,70 @@ a:hover{color:var(--ink-deep);}
             </div>
           </sc-if>
             <div style="font:700 11px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">{{ ccPeriodLabel }}</div>
-            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+            <div style="flex:1;display:flex;flex-direction:column;gap:0;">
 
-              <div style="display:flex;align-items:center;gap:10px;padding-bottom:4px;border-bottom:1px solid var(--line);">
+              <div style="flex:1 1 auto;display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);">
                 <div style="flex-shrink:0;width:58px;text-align:right;">
-                  <div style="font:700 19px/1 'Playfair Display';color:#8A6A1F;">{{ emailPctLabel }}%</div>
+                  <div style="font:700 22px/1 'Playfair Display';color:#8A6A1F;">{{ emailPctLabel }}%</div>
                   <div style="font:700 13px/1.1 'Lato';letter-spacing:.06em;text-transform:uppercase;">Email</div>
                 </div>
-                <div style="flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#B0842A;display:flex;align-items:center;justify-content:center;">
+                <div style="flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#B0842A;display:flex;align-items:center;justify-content:center;">
                   <svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--ink-deep)" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="M3 6l9 6 9-6"></path></svg>
                 </div>
                 <div style="flex:1;">
                   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-                    <span style="font:500 24px/1 'Playfair Display';">{{ emailPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
+                    <span style="font:500 28px/1 'Playfair Display';">{{ emailPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
                     <span style="font:400 12px/1 'Lato';color:var(--muted);">{{ emailPerYearLabel }}/yr · <strong style="font-weight:700;color:var(--ink);">{{ digitalPlatformLabel }}</strong></span>
                   </div>
                   <sc-if value="{{ hasAnyEmailBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasEmailYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ emailYoYColor }};">{{ emailYoYLabel }}</span></sc-if><sc-if value="{{ hasEmailMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ emailMoMColor }};{{ emailMoMDividerStyle }}">{{ emailMoMLabel }}</span></sc-if></span></sc-if>
                 </div>
               </div>
 
-              <div style="display:flex;align-items:center;gap:10px;padding-bottom:4px;border-bottom:1px solid var(--line);">
+              <div style="flex:1 1 auto;display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);">
                 <div style="flex-shrink:0;width:58px;text-align:right;">
-                  <div style="font:700 19px/1 'Playfair Display';color:var(--phone-deep);">{{ voicePctLabel }}%</div>
+                  <div style="font:700 22px/1 'Playfair Display';color:var(--phone-deep);">{{ voicePctLabel }}%</div>
                   <div style="font:700 13px/1.1 'Lato';letter-spacing:.06em;text-transform:uppercase;">Phone</div>
                 </div>
-                <div style="flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--phone-deep);display:flex;align-items:center;justify-content:center;">
+                <div style="flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--phone-deep);display:flex;align-items:center;justify-content:center;">
                   <svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="#fff"><path d="M6.6 2.5a1.6 1.6 0 0 1 1.5 1l1 2.4a1.6 1.6 0 0 1-.4 1.8L8.2 8.9a11 11 0 0 0 5 5l1.2-1.5a1.6 1.6 0 0 1 1.8-.4l2.4 1a1.6 1.6 0 0 1 1 1.5v2.4a1.6 1.6 0 0 1-1.8 1.6C10.9 18.2 5.8 13.1 5 5.9A1.6 1.6 0 0 1 6.6 2.5z"></path></svg>
                 </div>
                 <div style="flex:1;">
                   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-                    <span style="font:500 24px/1 'Playfair Display';">{{ voicePerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
+                    <span style="font:500 28px/1 'Playfair Display';">{{ voicePerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
                     <span style="font:400 12px/1 'Lato';color:var(--muted);">{{ voicePerYearLabel }}/yr · <strong style="font-weight:700;color:var(--ink);">{{ voicePlatformLabel }}</strong></span>
                   </div>
                   <sc-if value="{{ hasAnyVoiceBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasVoiceYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ voiceYoYColor }};">{{ voiceYoYLabel }}</span></sc-if><sc-if value="{{ hasVoiceMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ voiceMoMColor }};{{ voiceMoMDividerStyle }}">{{ voiceMoMLabel }}</span></sc-if></span></sc-if>
                 </div>
               </div>
 
-              <div style="display:flex;align-items:center;gap:10px;padding-bottom:4px;border-bottom:1px solid var(--line);">
+              <div style="flex:1 1 auto;display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);">
                 <div style="flex-shrink:0;width:58px;text-align:right;">
-                  <div style="font:700 19px/1 'Playfair Display';color:var(--ink-deep);">{{ chatPctLabel }}%</div>
+                  <div style="font:700 22px/1 'Playfair Display';color:var(--ink-deep);">{{ chatPctLabel }}%</div>
                   <div style="font:700 13px/1.1 'Lato';letter-spacing:.06em;text-transform:uppercase;">Chat</div>
                 </div>
-                <div style="flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--ink-deep);display:flex;align-items:center;justify-content:center;">
+                <div style="flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--ink-deep);display:flex;align-items:center;justify-content:center;">
                   <svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="#fff"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"></path></svg>
                 </div>
                 <div style="flex:1;">
                   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-                    <span style="font:500 24px/1 'Playfair Display';">{{ chatPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
+                    <span style="font:500 28px/1 'Playfair Display';">{{ chatPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
                     <span style="font:400 12px/1 'Lato';color:var(--muted);">{{ chatPerYearLabel }}/yr · <strong style="font-weight:700;color:var(--ink);">{{ chatChannelLabel }}</strong></span>
                   </div>
                   <sc-if value="{{ hasAnyChatVolBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasChatVolYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ chatVolYoYColor }};">{{ chatVolYoYLabel }}</span></sc-if><sc-if value="{{ hasChatVolMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ chatVolMoMColor }};{{ chatVolMoMDividerStyle }}">{{ chatVolMoMLabel }}</span></sc-if></span></sc-if>
                 </div>
               </div>
 
-              <div style="display:flex;align-items:center;gap:10px;">
+              <div style="flex:1 1 auto;display:flex;align-items:center;gap:10px;">
                 <div style="flex-shrink:0;width:58px;text-align:right;">
-                  <div style="font:700 19px/1 'Playfair Display';color:#8A3C3A;">{{ smsPctLabel }}%</div>
+                  <div style="font:700 22px/1 'Playfair Display';color:#8A3C3A;">{{ smsPctLabel }}%</div>
                   <div style="font:700 13px/1.1 'Lato';letter-spacing:.06em;text-transform:uppercase;">SMS</div>
                 </div>
-                <div style="flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#AF4848;display:flex;align-items:center;justify-content:center;">
+                <div style="flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#AF4848;display:flex;align-items:center;justify-content:center;">
                   <svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"></path></svg>
                 </div>
                 <div style="flex:1;">
                   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-                    <span style="font:500 24px/1 'Playfair Display';">{{ smsPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
+                    <span style="font:500 28px/1 'Playfair Display';">{{ smsPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
                     <span style="font:400 12px/1 'Lato';color:var(--muted);">{{ smsPerYearLabel }}/yr · <strong style="font-weight:700;color:var(--ink);">{{ digitalPlatformLabel }}</strong></span>
                   </div>
                   <sc-if value="{{ hasAnySmsBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasSmsYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ smsYoYColor }};">{{ smsYoYLabel }}</span></sc-if><sc-if value="{{ hasSmsMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ smsMoMColor }};{{ smsMoMDividerStyle }}">{{ smsMoMLabel }}</span></sc-if></span></sc-if>
@@ -5863,16 +5866,16 @@ a:hover{color:var(--ink-deep);}
         <!-- RIGHT COLUMN -->
         <div style="display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow-y:auto;">
 
-          <div style="flex:0 0 auto;height:320px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px 6px;display:flex;flex-direction:column;">
+          <div style="flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px 6px;display:flex;flex-direction:column;">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;justify-content:space-between;">
               <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:nowrap;min-width:0;flex:1;overflow:hidden;">
-              <span style="font:700 15px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Automation by Channel</span>
+              <span style="font:700 14px/1.2 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Automation by Channel</span>
               <span style="font:700 12px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0;">{{ chartRangeLabel }}</span>
               </div>
               <span role="button" tabindex="0" sc-camel-on-click="{{ toggleChAutomationModal }}" data-expand-btn="1" title="Detailed view" style="cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);border:1.5px solid var(--sage-deep);border-radius:6px;padding:3px 8px;white-space:nowrap;">Detailed view ⤢</span>
             </div>
             <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:1px;">Lines start when each channel's automation went live.</div>
-            <div style="flex:1;min-height:0;margin-top:4px;">
+            <div style="aspect-ratio:800/460;width:100%;margin-top:4px;">
               <svg sc-camel-view-box="0 0 800 460" sc-camel-preserve-aspect-ratio="xMidYMid meet" style="width:100%;height:100%;font-family:'Lato',sans-serif;">
                 <g stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 6">
                   <line x1="80" y1="20" x2="784" y2="20"></line>
@@ -6014,19 +6017,19 @@ a:hover{color:var(--ink-deep);}
             </div>
           </sc-if>
 
-          <div style="flex:0.92;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px;display:flex;flex-direction:column;">
+          <div style="flex:1 1 auto;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px;display:flex;flex-direction:column;">
             <div style="font:700 14px/1.25 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);">BPO Human vs Automated: Contact Handling Split ({{ chartRangeLabel }} Avg)</div>
-            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;margin-top:4px;">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;margin-top:8px;margin-bottom:4px;">
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Email</div>
-                <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;position:relative;">
+                <div style="flex:1;min-width:0;display:flex;height:36px;border-radius:6px;overflow:hidden;position:relative;">
 
                   <div style="width:{{ emailAgentPctLabel }}%;background:#B0842A;display:flex;align-items:center;min-width:0;overflow:hidden;">
-                    <span data-split-label="agent" data-out-color="#B0842A" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ emailAgentPctLabel }}% human-handled</span>
+                    <span data-split-label="agent" data-out-color="#B0842A" style="display:inline;padding:0 10px;color:#fff;font:700 14px/1 'Lato';white-space:nowrap;">{{ emailAgentPctLabel }}% human-handled</span>
                   </div>
                   <div style="width:{{ emailAutoPctLabel }}%;background:#F0DBA6;display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;">
-                    <span data-split-label="auto" data-out-color="#8A6A1F" style="display:inline;padding:0 10px;color:#8A6A1F;font:700 13px/1 'Lato';white-space:nowrap;">{{ emailAutoPctLabel }}% automated</span>
+                    <span data-split-label="auto" data-out-color="#8A6A1F" style="display:inline;padding:0 10px;color:#8A6A1F;font:700 14px/1 'Lato';white-space:nowrap;">{{ emailAutoPctLabel }}% automated</span>
                   </div>
                 </div>
                 <div data-split-out="" style="flex-shrink:0;min-width:150px;font:700 13px/1.2 'Lato';white-space:nowrap;"></div>
@@ -6034,12 +6037,12 @@ a:hover{color:var(--ink-deep);}
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Phone</div>
-                <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;">
+                <div style="flex:1;min-width:0;display:flex;height:36px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ voiceAgentPctLabel }}%;background:var(--phone-deep);display:flex;align-items:center;min-width:0;overflow:hidden;">
-                    <span data-split-label="agent" data-out-color="#6B4770" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ voiceAgentPctLabel }}% human-handled</span>
+                    <span data-split-label="agent" data-out-color="#6B4770" style="display:inline;padding:0 10px;color:#fff;font:700 14px/1 'Lato';white-space:nowrap;">{{ voiceAgentPctLabel }}% human-handled</span>
                   </div>
                   <div style="width:{{ voiceAutoPctLabel }}%;background:#E4D3E8;display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;">
-                    <span data-split-label="auto" data-out-color="#6B4770" style="display:inline;padding:0 10px;color:var(--phone-deep);font:700 13px/1 'Lato';white-space:nowrap;">{{ voiceAutoPctLabel }}% automated</span>
+                    <span data-split-label="auto" data-out-color="#6B4770" style="display:inline;padding:0 10px;color:var(--phone-deep);font:700 14px/1 'Lato';white-space:nowrap;">{{ voiceAutoPctLabel }}% automated</span>
                   </div>
                 </div>
                 <div data-split-out="" style="flex-shrink:0;min-width:150px;font:700 13px/1.2 'Lato';white-space:nowrap;"></div>
@@ -6047,12 +6050,12 @@ a:hover{color:var(--ink-deep);}
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Chat</div>
-                <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;">
+                <div style="flex:1;min-width:0;display:flex;height:36px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ chatAgentPctLabel }}%;background:#1D271D;display:flex;align-items:center;min-width:0;overflow:hidden;">
-                    <span data-split-label="agent" data-out-color="#1D271D" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ chatAgentPctLabel }}% human-handled</span>
+                    <span data-split-label="agent" data-out-color="#1D271D" style="display:inline;padding:0 10px;color:#fff;font:700 14px/1 'Lato';white-space:nowrap;">{{ chatAgentPctLabel }}% human-handled</span>
                   </div>
                   <div style="width:{{ chatAutoPctLabel }}%;background:#A9B3A1;display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;">
-                    <span data-split-label="auto" data-out-color="#1D271D" style="display:inline;padding:0 10px;color:#1D271D;font:700 13px/1 'Lato';white-space:nowrap;">{{ chatAutoPctLabel }}% automated</span>
+                    <span data-split-label="auto" data-out-color="#1D271D" style="display:inline;padding:0 10px;color:#1D271D;font:700 14px/1 'Lato';white-space:nowrap;">{{ chatAutoPctLabel }}% automated</span>
                   </div>
                 </div>
                 <div data-split-out="" style="flex-shrink:0;min-width:150px;font:700 13px/1.2 'Lato';white-space:nowrap;"></div>
@@ -6060,12 +6063,12 @@ a:hover{color:var(--ink-deep);}
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">SMS</div>
-                <div style="flex:1;min-width:0;display:flex;height:26px;border-radius:6px;overflow:hidden;">
+                <div style="flex:1;min-width:0;display:flex;height:36px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ smsAgentPctLabel }}%;background:#8A3C3A;display:flex;align-items:center;min-width:0;overflow:hidden;">
-                    <span data-split-label="agent" data-out-color="#8A3C3A" style="display:inline;padding:0 10px;color:#fff;font:700 13px/1 'Lato';white-space:nowrap;">{{ smsAgentPctLabel }}% human-handled</span>
+                    <span data-split-label="agent" data-out-color="#8A3C3A" style="display:inline;padding:0 10px;color:#fff;font:700 14px/1 'Lato';white-space:nowrap;">{{ smsAgentPctLabel }}% human-handled</span>
                   </div>
                   <div style="width:{{ smsAutoPctLabel }}%;background:#E3C2C1;display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden;">
-                    <span data-split-label="auto" data-out-color="#8A3C3A" style="display:inline;padding:0 10px;color:#8A3C3A;font:700 13px/1 'Lato';white-space:nowrap;">{{ smsAutoPctLabel }}% automated</span>
+                    <span data-split-label="auto" data-out-color="#8A3C3A" style="display:inline;padding:0 10px;color:#8A3C3A;font:700 14px/1 'Lato';white-space:nowrap;">{{ smsAutoPctLabel }}% automated</span>
                   </div>
                 </div>
                 <div data-split-out="" style="flex-shrink:0;min-width:150px;font:700 13px/1.2 'Lato';white-space:nowrap;"></div>
@@ -6097,9 +6100,9 @@ a:hover{color:var(--ink-deep);}
 
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
-          <h1 style="font:500 24px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Revenue at a glance</h1>
+          <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Revenue at a glance</h1>
           <div style="display:flex;align-items:center;gap:8px;margin-top:5px;">
-            <div style="display:inline-block;background:var(--sage-tint);border-radius:16px;padding:3px 12px;font:700 11px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);">{{ revRangeLabel }}</div>
+            <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);">{{ revRangeLabel }}</div>
             <div style="display:flex;border-radius:8px;overflow:hidden;border:2px solid var(--sage-deep);flex-shrink:0;">
               <span role="button" tabindex="0" sc-camel-on-click="{{ goToRevOverview }}" style="cursor:pointer;font:700 13px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;padding:8px 14px;white-space:nowrap;background:{{ revOverviewTabBg }};color:{{ revOverviewTabColor }};">Overview</span>
               <span role="button" tabindex="0" sc-camel-on-click="{{ goToRevRetention }}" style="cursor:pointer;font:700 13px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;padding:8px 14px;white-space:nowrap;background:{{ revRetentionTabBg }};color:{{ revRetentionTabColor }};">Subscriptions Retained</span>
@@ -6184,7 +6187,7 @@ a:hover{color:var(--ink-deep);}
           <div style="font: 700 12px/1.2 'Lato'; color: #8C6A3F; font-size: 12px; font-style: italic">Excludes AI-assisted subscription saves · currently underreports total retention revenue impact.</div>
 
           <div style="flex:0 0 auto;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;">
-            <div style="font:700 15px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:1px;">Revenue by Source</div>
+            <div style="font:700 14px/1.2 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:1px;">Revenue by Source</div>
             <div style="font:700 11px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">{{ revPeriodLabel }}</div>
             <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;">
 
@@ -6749,8 +6752,8 @@ a:hover{color:var(--ink-deep);}
     <section data-report-section="" data-screen-label="Platform Cost Detail" ref="{{ platformSectionRef }}" style="height:100vh;overflow-y:auto;padding:10px 24px 6px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
-          <h1 style="font:500 24px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Platform Cost Detail</h1>
-          <div style="display:inline-block;max-width:420px;background:#F5EBD8;border-radius:16px;padding:3px 12px;font:700 11px/1.4 'Lato';letter-spacing:.08em;text-transform:uppercase;color:#8C6A3F;margin-top:5px;">{{ roiWindowLabel }}<sc-if value="{{ roiHasRange }}" hint-placeholder-val="{{ false }}"> · {{ roiRangeLabel }}</sc-if></div>
+          <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Platform Cost Detail</h1>
+          <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);max-width:520px;line-height:1.3;margin-top:8px;">{{ roiWindowLabel }}<sc-if value="{{ roiHasRange }}" hint-placeholder-val="{{ false }}"> · {{ roiRangeLabel }}</sc-if></div>
         </div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
         <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
@@ -6985,17 +6988,17 @@ a:hover{color:var(--ink-deep);}
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px 6px;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;">
           <div style="font:700 14px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);display:flex;flex-direction:column;gap:1px;"><div style="display:flex;justify-content:space-between;align-items:baseline;"><span>Cost per Contact Trend · {{ costChartRangeLabel }}</span><span role="button" tabindex="0" sc-camel-on-click="{{ toggleCostChartModal }}" data-expand-btn="1" title="Detailed view" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);border:1.5px solid var(--sage-deep);border-radius:6px;padding:3px 8px;">Detailed view ⤢</span></div><div style="font:400 10px/1.2 'Lato';text-transform:none;letter-spacing:0;color:var(--muted);">AI = weighted average of AI platform cost across channels, by contact volume</div></div>
           <div style="margin-top:4px;flex:1;min-height:0;">
-            <svg sc-camel-view-box="0 0 1400 240" sc-camel-preserve-aspect-ratio="xMidYMid meet" style="display:block;width:100%;height:100%;font-family:'Lato',sans-serif;overflow:visible;">
+            <svg sc-camel-view-box="0 0 1400 500" sc-camel-preserve-aspect-ratio="xMidYMid meet" style="display:block;width:100%;height:100%;font-family:'Lato',sans-serif;overflow:visible;">
               <g stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 6">
                 <line x1="130" y1="30" x2="1384" y2="30"></line>
-                <line x1="130" y1="115" x2="1384" y2="115"></line>
+                <line x1="130" y1="245" x2="1384" y2="245"></line>
               </g>
-              <line x1="130" y1="200" x2="1384" y2="200" stroke="#C9C2B6" stroke-width="2"></line>
+              <line x1="130" y1="460" x2="1384" y2="460" stroke="#C9C2B6" stroke-width="2"></line>
               <foreignObject x="0" y="18" width="120" height="24" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 16px 'Lato',sans-serif;color:var(--muted);">{{ costAxisTop }}</div></foreignObject>
-              <foreignObject x="0" y="103" width="120" height="24" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 16px 'Lato',sans-serif;color:var(--muted);">{{ costAxisMid }}</div></foreignObject>
-              <foreignObject x="0" y="188" width="120" height="24" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 16px 'Lato',sans-serif;color:var(--muted);">$0</div></foreignObject>
+              <foreignObject x="0" y="233" width="120" height="24" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 16px 'Lato',sans-serif;color:var(--muted);">{{ costAxisMid }}</div></foreignObject>
+              <foreignObject x="0" y="448" width="120" height="24" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 16px 'Lato',sans-serif;color:var(--muted);">$0</div></foreignObject>
 
-              <sc-if value="{{ showCostMethodMarker }}" hint-placeholder-val="{{ false }}"><line x1="{{ costMethodX }}" y1="30" x2="{{ costMethodX }}" y2="200" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 5" stroke-opacity="0.7"></line><text x="{{ costMethodX }}" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">Cost method change</text></sc-if>
+              <sc-if value="{{ showCostMethodMarker }}" hint-placeholder-val="{{ false }}"><line x1="{{ costMethodX }}" y1="30" x2="{{ costMethodX }}" y2="460" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 5" stroke-opacity="0.7"></line><text x="{{ costMethodX }}" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">Cost method change</text></sc-if>
                   <polyline points="{{ humanCostPoints }}" fill="none" stroke="var(--human)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>
               <polyline points="{{ blendedCostPoints }}" fill="none" stroke="var(--blended)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>
               <polyline points="{{ aiCostPoints }}" fill="none" stroke="var(--ai)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>
@@ -7012,7 +7015,7 @@ a:hover{color:var(--ink-deep);}
               </sc-for>
               <sc-for list="{{ costChartPoints }}" as="p" hint-placeholder-count="3">
                 <sc-if value="{{ p.showMonth }}" hint-placeholder-val="{{ true }}">
-                  <foreignObject x="{{ p.boxX }}" y="208" width="{{ p.boxW }}" height="26" style="overflow:visible;pointer-events:none;"><div style="display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;font-weight:700;font-size:{{ p.monthFontPx }}px;font-family:'Lato',sans-serif;letter-spacing:1px;color:var(--muted);">{{ p.month }}</div></foreignObject>
+                  <foreignObject x="{{ p.boxX }}" y="468" width="{{ p.boxW }}" height="26" style="overflow:visible;pointer-events:none;"><div style="display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;font-weight:700;font-size:{{ p.monthFontPx }}px;font-family:'Lato',sans-serif;letter-spacing:1px;color:var(--muted);">{{ p.month }}</div></foreignObject>
                 </sc-if>
               </sc-for>
             </svg>
@@ -7139,8 +7142,8 @@ a:hover{color:var(--ink-deep);}
     <section data-report-section="" data-screen-label="Cost &amp; ROI" ref="{{ roiSectionRef }}" style="height:100vh;overflow-y:auto;padding:14px 36px 8px;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
-          <h1 style="font:500 24px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Cost &amp; ROI</h1>
-          <div style="display:inline-block;max-width:420px;background:#F5E3E1;border-radius:16px;padding:3px 12px;font:700 11px/1.4 'Lato';letter-spacing:.08em;text-transform:uppercase;color:#AF4848;margin-top:5px;">{{ roiWindowLabel }}<sc-if value="{{ roiHasRange }}" hint-placeholder-val="{{ false }}"> · {{ roiRangeLabel }}</sc-if></div>
+          <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Cost &amp; ROI</h1>
+          <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);max-width:520px;line-height:1.3;margin-top:8px;">{{ roiWindowLabel }}<sc-if value="{{ roiHasRange }}" hint-placeholder-val="{{ false }}"> · {{ roiRangeLabel }}</sc-if></div>
         </div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
         <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
@@ -7219,7 +7222,7 @@ a:hover{color:var(--ink-deep);}
             <div style="font:700 14px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);">Where Revenue Goes · {{ sankeyMonthLabel }} · {{ roiRevBasisLabel }}</div>
           </div>
           <div style="font:400 11px/1.3 'Lato';color:var(--muted);margin-top:1px;">Reads left to right: Revenue → Human/AI Cost → Margin</div>
-          <div style="height:{{ sankeyContainerH }}px;margin-top:6px;">
+          <div style="aspect-ratio:{{ sankeyViewBoxW }}/{{ sankeyViewBoxH }};width:100%;max-height:{{ sankeyContainerH }}px;margin-top:6px;">
             <svg sc-camel-view-box="0 0 {{ sankeyViewBoxW }} {{ sankeyViewBoxH }}" sc-camel-preserve-aspect-ratio="xMidYMid meet" style="width:100%;height:100%;font-family:'Lato',sans-serif;overflow:visible;">
               <text x="355" y="24" font-family="Lato,sans-serif" font-weight="700" font-size="20" letter-spacing="1" fill="var(--muted)">REVENUE SOURCE</text>
               <text x="645" y="24" font-family="Lato,sans-serif" font-weight="700" font-size="20" letter-spacing="1" fill="var(--muted)">COST TYPE</text>
@@ -7279,18 +7282,18 @@ a:hover{color:var(--ink-deep);}
       </sc-if>
 
       <sc-if value="{{ hasTotalCostChart }}" hint-placeholder-val="{{ false }}">
-      <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px 6px;display:flex;flex-direction:column;">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px 6px;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;">
           <div style="font:700 14px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);display:flex;justify-content:space-between;align-items:baseline;"><span>Total Cost vs. {{ totalCostRevLabel }} · {{ totalCostChartRangeLabel }}</span><span role="button" tabindex="0" sc-camel-on-click="{{ toggleTotalCostModal }}" data-expand-btn="1" title="Detailed view" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);border:1.5px solid var(--sage-deep);border-radius:6px;padding:3px 8px;">Detailed view ⤢</span></div>
-          <div style="margin-top:4px;height:220px;">
-            <svg sc-camel-view-box="0 0 1500 460" sc-camel-preserve-aspect-ratio="xMidYMid meet" style="display:block;width:100%;height:100%;font-family:'Lato',sans-serif;overflow:visible;">
+          <div style="margin-top:4px;flex:1;min-height:220px;">
+            <svg sc-camel-view-box="0 0 1500 620" sc-camel-preserve-aspect-ratio="xMidYMid meet" style="display:block;width:100%;height:100%;font-family:'Lato',sans-serif;overflow:visible;">
               <g stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 6">
                 <line x1="60" y1="20" x2="1484" y2="20"></line>
-                <line x1="60" y1="190" x2="1484" y2="190"></line>
+                <line x1="60" y1="270" x2="1484" y2="270"></line>
               </g>
-              <line x1="60" y1="360" x2="1484" y2="360" stroke="#C9C2B6" stroke-width="2"></line>
+              <line x1="60" y1="520" x2="1484" y2="520" stroke="#C9C2B6" stroke-width="2"></line>
               <foreignObject x="-5" y="6" width="60" height="28" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 21px 'Lato',sans-serif;color:var(--muted);">{{ totalCostAxisTop }}</div></foreignObject>
-              <foreignObject x="-5" y="176" width="60" height="28" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 21px 'Lato',sans-serif;color:var(--muted);">{{ totalCostAxisMid }}</div></foreignObject>
-              <foreignObject x="-5" y="346" width="60" height="28" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 21px 'Lato',sans-serif;color:var(--muted);">$0</div></foreignObject>
+              <foreignObject x="-5" y="256" width="60" height="28" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 21px 'Lato',sans-serif;color:var(--muted);">{{ totalCostAxisMid }}</div></foreignObject>
+              <foreignObject x="-5" y="506" width="60" height="28" style="overflow:visible;pointer-events:none;"><div style="text-align:right;font:700 21px 'Lato',sans-serif;color:var(--muted);">$0</div></foreignObject>
 
               <sc-for list="{{ totalCostChartBars }}" as="b" hint-placeholder-count="6">
                 <sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="3"><rect x="{{ b.costX }}" y="{{ s.y }}" width="{{ b.barW }}" height="{{ s.h }}" fill="{{ s.fill }}" fill-opacity="{{ s.op }}"></rect></sc-for>
@@ -7302,7 +7305,7 @@ a:hover{color:var(--ink-deep);}
               </sc-for>
               <sc-for list="{{ totalCostChartBars }}" as="b" hint-placeholder-count="6">
                 <sc-if value="{{ b.showMonth }}" hint-placeholder-val="{{ true }}">
-                  <foreignObject x="{{ b.labelX }}" y="366" width="{{ b.labelBoxW }}" height="28" style="overflow:visible;pointer-events:none;"><div style="text-align:center;white-space:nowrap;font-weight:700;font-size:{{ b.monthFontPx }}px;font-family:'Lato',sans-serif;letter-spacing:1px;color:var(--muted);">{{ b.month }}</div></foreignObject>
+                  <foreignObject x="{{ b.labelX }}" y="526" width="{{ b.labelBoxW }}" height="28" style="overflow:visible;pointer-events:none;"><div style="text-align:center;white-space:nowrap;font-weight:700;font-size:{{ b.monthFontPx }}px;font-family:'Lato',sans-serif;letter-spacing:1px;color:var(--muted);">{{ b.month }}</div></foreignObject>
                 </sc-if>
               </sc-for>
             </svg>
@@ -7627,17 +7630,14 @@ a:hover{color:var(--ink-deep);}
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
       <div style="min-width:0;flex:1 1 380px;">
         <span role="button" tabindex="0" sc-camel-on-click="{{ backToDashboardFromExec }}" style="cursor:pointer;display:inline-block;font:700 12px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">← Full Dashboard</span>
-        <div style="font:600 30px/1.15 'Playfair Display';color:var(--sage-deep);">How is the Contact Center doing?</div>
-        <div style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px;border-radius:16px;background:var(--sage-tint);">
-          <span style="font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--sage-deep);">Data shown:</span>
-          <span style="font:700 15px/1 'Lato';color:var(--sage-deep);">{{ execPeriodLabel }}</span>
-        </div>
+        <div style="font:500 30px/1.15 'Playfair Display';color:var(--sage-deep);letter-spacing:-.01em;">How is the Contact Center doing?</div>
+        <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:8px;">{{ execPeriodLabel }}</div>
         <sc-if value="{{ execHasLagNote }}" hint-placeholder-val="{{ false }}"><div style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:8px;max-width:520px;">{{ execLagNote }}</div></sc-if>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex-shrink:1;min-width:0;max-width:100%;">
-      <div style="background:var(--card);border:2px solid var(--sage-deep);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;max-width:100%;box-sizing:border-box;">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:8px;max-width:100%;box-sizing:border-box;">
         <div style="display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;">
-        <span style="font:700 12px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;align-self:center;">Showing This:</span>
+        <span style="font:700 12px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;align-self:center;">Time Period</span>
         <div style="display:flex;align-items:center;gap:8px;">
         <div style="display:flex;border-radius:8px;overflow:hidden;border:2px solid var(--sage-deep);">
           <span role="button" tabindex="0" aria-pressed="{{ execPeriodMonthPressed }}" sc-camel-on-click="{{ setExecPeriodMonth }}" style="cursor:pointer;font:700 14px/1 'Lato';padding:9px 14px;white-space:nowrap;border-right:2px solid var(--sage-deep);background:{{ execPeriodMonthBg }};color:{{ execPeriodMonthColor }};">Month</span>
@@ -7664,7 +7664,7 @@ a:hover{color:var(--ink-deep);}
           </sc-if>
         </div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;min-height:24px;visibility:{{ execCustomRowVisibility }};">
+        <div style="display:{{ execCustomRowDisplay }};align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;min-height:24px;">
           <span style="font:700 12px/1 'Lato';padding:5px 11px;border-radius:16px;background:var(--ink-deep);color:#fff;white-space:nowrap;">{{ execCustomSummaryLabel }}</span>
           <button type="button" sc-camel-on-click="{{ resetExecPeriod }}" style="cursor:pointer;font:700 12px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#AF4848;background:transparent;padding:5px 11px;border-radius:16px;border:1.5px solid #AF4848;white-space:nowrap;">Reset to latest month</button>
         </div>
@@ -7711,7 +7711,7 @@ a:hover{color:var(--ink-deep);}
         </div>
         <sc-if value="{{ csatSpansGorgiasSwitch }}" hint-placeholder-val="{{ false }}"><div style="font:400 12px/1.3 'Lato';color:#8C6A3F;font-style:italic;margin-top:6px;">Includes the Sep 2026 switch to Gorgias surveys, so the trend isn't apples-to-apples.</div></sc-if>
         </div>
-        <div data-exec-row="gauge">
+        <div data-exec-row="gauge" style="display:flex;flex-direction:column;">
         <sc-if value="{{ csatGauge.has }}" hint-placeholder-val="{{ true }}"><div data-compact="" style="margin-top:14px;"><div role="img" aria-label="{{ csatGauge.ariaLabel }}" style="position:relative;height:12px;background:#EFE9DE;border-radius:6px;"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ csatGauge.valPct }}%;background:{{ csatGauge.color }};border-radius:6px;"></div><div title="Goal" style="position:absolute;top:-5px;bottom:-5px;left:{{ csatGauge.goalPct }}%;width:2px;background:var(--ink);"></div><sc-if value="{{ csatGauge.hasBench }}" hint-placeholder-val="{{ false }}"><div title="{{ csatGauge.benchTip }}" style="position:absolute;top:-5px;bottom:-5px;left:{{ csatGauge.benchPct }}%;border-left:2px dashed #6B7F96;"></div></sc-if></div><div style="display:flex;justify-content:space-between;gap:8px;font:400 12px/1.3 'Lato';color:var(--muted);margin-top:6px;"><span>{{ csatGauge.loText }}</span><span style="font-weight:700;color:var(--ink);">│ {{ csatGauge.goalText }}</span><span>{{ csatGauge.hiText }}</span></div><div style="font:700 15px/1.3 'Lato';color:{{ csatGauge.color }};margin-top:8px;">{{ csatGauge.gapText }}</div><sc-if value="{{ csatGauge.hasBench }}" hint-placeholder-val="{{ false }}"><div style="font:400 12px/1.3 'Lato';color:#6B7F96;margin-top:2px;">┆ {{ csatGauge.benchText }}</div></sc-if><div style="font:400 13px/1.35 'Lato';color:var(--ink);margin-top:6px;">{{ csatDriverLabel }}</div></div></sc-if>
         <sc-if value="{{ csatGauge.has }}" hint-placeholder-val="{{ true }}">
         <div data-gauge-full="" style="width:100%;max-width:230px;margin:14px auto 0;">
@@ -7739,6 +7739,23 @@ a:hover{color:var(--ink-deep);}
           <sc-if value="{{ csatGauge.hasBench }}" hint-placeholder-val="{{ false }}"><div title="{{ csatGauge.benchTip }}" style="font:400 12px/1.3 'Lato';color:#6B7F96;text-align:center;margin-top:4px;cursor:help;"><span style="letter-spacing:-1px;">&#8212;&#8202;&#8212;</span> {{ csatGauge.benchText }} &#9432;</div></sc-if>
         </div>
         </sc-if>
+        <sc-if value="{{ csatSpark.has }}" hint-placeholder-val="{{ false }}">
+        <div style="width:100%;max-width:250px;margin:auto auto 0;padding-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);">&#9650; Higher is better</span></div>
+          <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
+            <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
+            <sc-if value="{{ csatSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><line x1="{{ csatSpark.brkX }}" y1="10" x2="{{ csatSpark.brkX }}" y2="96" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
+            <polyline points="{{ csatSpark.points }}" fill="none" stroke="var(--ink-deep)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <circle cx="{{ csatSpark.x0 }}" cy="{{ csatSpark.y0 }}" r="4" fill="#8C8578"></circle>
+            <circle cx="{{ csatSpark.x1 }}" cy="{{ csatSpark.y1 }}" r="5" fill="var(--ink-deep)"></circle>
+          </svg>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;">
+            <span style="font:400 12px/1.2 'Lato';color:var(--muted);">{{ csatSpark.m0 }} <b style="font:700 15px/1 'Lato';color:#8C8578;margin-left:4px;">{{ csatSpark.v0 }}</b></span>
+            <span style="font:400 12px/1.2 'Lato';color:var(--muted);">{{ csatSpark.m1 }} <b style="font:700 15px/1 'Lato';color:var(--ink-deep);margin-left:4px;">{{ csatSpark.v1 }}</b></span>
+          </div>
+          <sc-if value="{{ csatSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><div style="font:400 11px/1.3 'Lato';color:var(--muted);margin-top:4px;">┆ {{ csatSpark.brkLabel }}</div></sc-if>
+        </div>
+        </sc-if>
         </div>
         <div data-exec-row="detail">
         <sc-if value="{{ execIsDetailed1 }}" hint-placeholder-val="{{ false }}">
@@ -7751,7 +7768,7 @@ a:hover{color:var(--ink-deep);}
           <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">Weighted by contact volume. Before Sep 2026, Kustomer reported one blended digital score (shown under Email). From Sep 2026, Email and Chat scores come from Gorgias; SMS has no scored surveys yet. Gorgias surveys differently, so Sep 2026 on isn't directly comparable to earlier months.</div>
         </sc-if>
         </div>
-        <div data-exec-row="footer" style="margin-top:auto;">
+        <div data-exec-row="footer">
         <div data-compact="" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;"><button type="button" sc-camel-on-click="{{ execDef_csat }}" style="background:transparent;border:0;padding:4px 0;font:700 13px/1 'Lato';color:var(--muted);cursor:pointer;">ⓘ How it's measured</button><button type="button" sc-camel-on-click="{{ execGo_csat }}" style="background:transparent;border:1.5px solid var(--sage-deep);border-radius:8px;padding:7px 12px;font:700 13px/1 'Lato';color:var(--sage-deep);cursor:pointer;">Open Service Quality →</button></div>
         <sc-if value="{{ execIsDetailed1 }}" hint-placeholder-val="{{ false }}">
         <div style="height:16px;"></div>
@@ -7795,7 +7812,7 @@ a:hover{color:var(--ink-deep);}
         </div>
         <div style="font:700 13px/1.35 'Lato';color:{{ slaExceptionColor }};margin-top:6px;">{{ slaExceptionLabel }}</div>
         </div>
-        <div data-exec-row="gauge">
+        <div data-exec-row="gauge" style="display:flex;flex-direction:column;">
         <sc-if value="{{ slaGauge.has }}" hint-placeholder-val="{{ true }}"><div data-compact="" style="margin-top:14px;"><div role="img" aria-label="{{ slaGauge.ariaLabel }}" style="position:relative;height:12px;background:#EFE9DE;border-radius:6px;"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ slaGauge.valPct }}%;background:{{ slaGauge.color }};border-radius:6px;"></div><div title="Goal" style="position:absolute;top:-5px;bottom:-5px;left:{{ slaGauge.goalPct }}%;width:2px;background:var(--ink);"></div><sc-if value="{{ slaGauge.hasBench }}" hint-placeholder-val="{{ false }}"><div title="{{ slaGauge.benchTip }}" style="position:absolute;top:-5px;bottom:-5px;left:{{ slaGauge.benchPct }}%;border-left:2px dashed #6B7F96;"></div></sc-if></div><div style="display:flex;justify-content:space-between;gap:8px;font:400 12px/1.3 'Lato';color:var(--muted);margin-top:6px;"><span>{{ slaGauge.loText }}</span><span style="font-weight:700;color:var(--ink);">│ {{ slaGauge.goalText }}</span><span>{{ slaGauge.hiText }}</span></div><div style="font:700 15px/1.3 'Lato';color:{{ slaGauge.color }};margin-top:8px;">{{ slaGauge.gapText }}</div><sc-if value="{{ slaGauge.hasBench }}" hint-placeholder-val="{{ false }}"><div style="font:400 12px/1.3 'Lato';color:#6B7F96;margin-top:2px;">┆ {{ slaGauge.benchText }}</div></sc-if></div></sc-if>
         <sc-if value="{{ slaGauge.has }}" hint-placeholder-val="{{ true }}">
         <div data-gauge-full="" style="width:100%;max-width:230px;margin:14px auto 0;">
@@ -7821,6 +7838,23 @@ a:hover{color:var(--ink-deep);}
           <div style="font:700 16px/1.25 'Lato';color:{{ slaGauge.color }};text-align:center;margin-top:12px;">{{ slaGauge.gapText }}</div>
         </div>
         </sc-if>
+        <sc-if value="{{ slaSpark.has }}" hint-placeholder-val="{{ false }}">
+        <div style="width:100%;max-width:250px;margin:auto auto 0;padding-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);">&#9650; Higher is better</span></div>
+          <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
+            <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
+            <sc-if value="{{ slaSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><line x1="{{ slaSpark.brkX }}" y1="10" x2="{{ slaSpark.brkX }}" y2="96" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
+            <polyline points="{{ slaSpark.points }}" fill="none" stroke="var(--ink-deep)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <circle cx="{{ slaSpark.x0 }}" cy="{{ slaSpark.y0 }}" r="4" fill="#8C8578"></circle>
+            <circle cx="{{ slaSpark.x1 }}" cy="{{ slaSpark.y1 }}" r="5" fill="var(--ink-deep)"></circle>
+          </svg>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;">
+            <span style="font:400 12px/1.2 'Lato';color:var(--muted);">{{ slaSpark.m0 }} <b style="font:700 15px/1 'Lato';color:#8C8578;margin-left:4px;">{{ slaSpark.v0 }}</b></span>
+            <span style="font:400 12px/1.2 'Lato';color:var(--muted);">{{ slaSpark.m1 }} <b style="font:700 15px/1 'Lato';color:var(--ink-deep);margin-left:4px;">{{ slaSpark.v1 }}</b></span>
+          </div>
+          <sc-if value="{{ slaSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><div style="font:400 11px/1.3 'Lato';color:var(--muted);margin-top:4px;">┆ {{ slaSpark.brkLabel }}</div></sc-if>
+        </div>
+        </sc-if>
         </div>
         <div data-exec-row="detail">
         <sc-if value="{{ execIsDetailed2 }}" hint-placeholder-val="{{ false }}">
@@ -7833,7 +7867,7 @@ a:hover{color:var(--ink-deep);}
           <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">Weighted by contact volume per channel. Each channel's "on time" threshold differs by response-time target.</div>
         </sc-if>
         </div>
-        <div data-exec-row="footer" style="margin-top:auto;">
+        <div data-exec-row="footer">
         <div data-compact="" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;"><button type="button" sc-camel-on-click="{{ execDef_sla }}" style="background:transparent;border:0;padding:4px 0;font:700 13px/1 'Lato';color:var(--muted);cursor:pointer;">ⓘ How it's measured</button><button type="button" sc-camel-on-click="{{ execGo_sla }}" style="background:transparent;border:1.5px solid var(--sage-deep);border-radius:8px;padding:7px 12px;font:700 13px/1 'Lato';color:var(--sage-deep);cursor:pointer;">Open Contact Center →</button></div>
         <sc-if value="{{ execIsDetailed2 }}" hint-placeholder-val="{{ false }}">
         <div style="height:16px;"></div>
@@ -7878,7 +7912,7 @@ a:hover{color:var(--ink-deep);}
         <sc-if value="{{ hasCostPerOrder }}" hint-placeholder-val="{{ true }}"><div style="font:700 14px/1.3 'Lato';color:var(--ink);margin-top:8px;">{{ costPerOrderLabel }} <span style="font-weight:400;color:var(--muted);">per order (web + phone)</span></div></sc-if>
         <sc-if value="{{ costPartialBudget }}" hint-placeholder-val="{{ false }}"><div style="font:400 12px/1.3 'Lato';color:#8C6A3F;font-style:italic;margin-top:6px;">{{ costPartialNote }}</div></sc-if>
         </div>
-        <div data-exec-row="gauge">
+        <div data-exec-row="gauge" style="display:flex;flex-direction:column;">
         <sc-if value="{{ costGauge.has }}" hint-placeholder-val="{{ true }}"><div data-compact="" style="margin-top:14px;"><div role="img" aria-label="{{ costGauge.ariaLabel }}" style="position:relative;height:12px;background:#EFE9DE;border-radius:6px;"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ costGauge.valPct }}%;background:{{ costGauge.color }};border-radius:6px;"></div><div title="Goal" style="position:absolute;top:-5px;bottom:-5px;left:{{ costGauge.goalPct }}%;width:2px;background:var(--ink);"></div><sc-if value="{{ costGauge.hasBench }}" hint-placeholder-val="{{ false }}"><div title="{{ costGauge.benchTip }}" style="position:absolute;top:-5px;bottom:-5px;left:{{ costGauge.benchPct }}%;border-left:2px dashed #6B7F96;"></div></sc-if></div><div style="display:flex;justify-content:space-between;gap:8px;font:400 12px/1.3 'Lato';color:var(--muted);margin-top:6px;"><span>{{ costGauge.loText }}</span><span style="font-weight:700;color:var(--ink);">│ {{ costGauge.goalText }}</span><span>{{ costGauge.hiText }}</span></div><div style="font:700 15px/1.3 'Lato';color:{{ costGauge.color }};margin-top:8px;">{{ costGauge.gapText }}</div><sc-if value="{{ costGauge.hasBench }}" hint-placeholder-val="{{ false }}"><div style="font:400 12px/1.3 'Lato';color:#6B7F96;margin-top:2px;">┆ {{ costGauge.benchText }}</div></sc-if></div></sc-if>
         <sc-if value="{{ costGauge.has }}" hint-placeholder-val="{{ true }}">
         <div data-gauge-full="" style="width:100%;max-width:230px;margin:14px auto 0;">
@@ -7910,6 +7944,23 @@ a:hover{color:var(--ink-deep);}
           <div style="font:400 13px/1.4 'Lato';color:var(--muted);margin-top:8px;">From January this card is graded against the contact center budget. Until then, spend is shown for reference.</div>
         </div>
         </sc-if>
+        <sc-if value="{{ spendSpark.has }}" hint-placeholder-val="{{ false }}">
+        <div style="width:100%;max-width:250px;margin:auto auto 0;padding-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);"></span></div>
+          <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
+            <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
+            <sc-if value="{{ spendSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><line x1="{{ spendSpark.brkX }}" y1="10" x2="{{ spendSpark.brkX }}" y2="96" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
+            <polyline points="{{ spendSpark.points }}" fill="none" stroke="var(--ink-deep)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <circle cx="{{ spendSpark.x0 }}" cy="{{ spendSpark.y0 }}" r="4" fill="#8C8578"></circle>
+            <circle cx="{{ spendSpark.x1 }}" cy="{{ spendSpark.y1 }}" r="5" fill="var(--ink-deep)"></circle>
+          </svg>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;">
+            <span style="font:400 12px/1.2 'Lato';color:var(--muted);">{{ spendSpark.m0 }} <b style="font:700 15px/1 'Lato';color:#8C8578;margin-left:4px;">{{ spendSpark.v0 }}</b></span>
+            <span style="font:400 12px/1.2 'Lato';color:var(--muted);">{{ spendSpark.m1 }} <b style="font:700 15px/1 'Lato';color:var(--ink-deep);margin-left:4px;">{{ spendSpark.v1 }}</b></span>
+          </div>
+          <sc-if value="{{ spendSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><div style="font:400 11px/1.3 'Lato';color:var(--muted);margin-top:4px;">┆ {{ spendSpark.brkLabel }}</div></sc-if>
+        </div>
+        </sc-if>
         </div>
         <div data-exec-row="detail">
         <sc-if value="{{ execIsDetailed4 }}" hint-placeholder-val="{{ false }}">
@@ -7922,7 +7973,7 @@ a:hover{color:var(--ink-deep);}
           <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">BPO labor = Grupo NOA invoices, bonuses included. Platforms = Gorgias + FlipCX (plus Chatty and Kustomer before Sep 2026). Telephony = Dialpad + PCI Pal. Budget = the same lines from the 2027 CX budget; other CX department lines (fraud, returns software, brand protection) are excluded. Per order = spend &divide; orders (CRM, excl. Amazon).</div>
         </sc-if>
         </div>
-        <div data-exec-row="footer" style="margin-top:auto;">
+        <div data-exec-row="footer">
         <div data-compact="" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;"><button type="button" sc-camel-on-click="{{ execDef_cost }}" style="background:transparent;border:0;padding:4px 0;font:700 13px/1 'Lato';color:var(--muted);cursor:pointer;">ⓘ How it's measured</button><button type="button" sc-camel-on-click="{{ execGo_cost }}" style="background:transparent;border:1.5px solid var(--sage-deep);border-radius:8px;padding:7px 12px;font:700 13px/1 'Lato';color:var(--sage-deep);cursor:pointer;">Open Cost &amp; ROI →</button></div>
         <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font:400 13px/1.35 'Lato';color:var(--muted);">{{ costFooterLabel }}</div>
         </div>
@@ -7941,16 +7992,18 @@ a:hover{color:var(--ink-deep);}
           <span style="font:600 {{ workloadValueSize }}/1 'Playfair Display';color:var(--ink);">{{ workloadLabel }}</span>
           <span style="font:700 15px/1.3 'Lato';color:var(--ink);max-width:230px;">conversations handled by a person for every 100 orders</span>
         </div>
+</div>
+        <div data-exec-row="gauge" style="display:flex;flex-direction:column;">
         <sc-if value="{{ hasWorkloadPy }}" hint-placeholder-val="{{ true }}"><div style="font:700 14px/1.3 'Lato';color:{{ workloadPyColor }};margin-top:8px;">{{ workloadPyLabel }}</div></sc-if>
         <sc-if value="{{ hasContactsSplit }}" hint-placeholder-val="{{ true }}"><div style="font:400 13px/1.3 'Lato';color:var(--muted);margin-top:6px;">{{ contactsPer100Label }} total workload per 100 orders &middot; {{ aiSplitLabel }}</div></sc-if>
         <sc-if value="{{ hasWlStaff }}" hint-placeholder-val="{{ false }}"><div style="font:700 13px/1.3 'Lato';color:var(--ink);margin-top:6px;">{{ wlStaffLabel }}</div></sc-if>
-        </div>
-        <div data-exec-row="gauge">
+
         <sc-if value="{{ workloadSpark.has }}" hint-placeholder-val="{{ true }}">
-        <div style="width:100%;max-width:250px;margin:14px auto 0;">
+        <div style="width:100%;max-width:250px;margin:auto auto 0;padding-top:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);">&#9660; Lower is better</span></div>
           <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
             <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
+            <sc-if value="{{ workloadSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><line x1="{{ workloadSpark.brkX }}" y1="10" x2="{{ workloadSpark.brkX }}" y2="96" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
             <polyline points="{{ workloadSpark.points }}" fill="none" stroke="var(--human-deep)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
             <circle cx="{{ workloadSpark.x0 }}" cy="{{ workloadSpark.y0 }}" r="4" fill="var(--human)"></circle>
             <circle cx="{{ workloadSpark.x1 }}" cy="{{ workloadSpark.y1 }}" r="5" fill="var(--human-deep)"></circle>
@@ -7959,6 +8012,7 @@ a:hover{color:var(--ink-deep);}
             <span style="font:400 12px/1.2 'Lato';color:var(--muted);">{{ workloadSpark.m0 }} <b style="font:700 15px/1 'Lato';color:var(--human);margin-left:4px;">{{ workloadSpark.v0 }}</b></span>
             <span style="font:400 12px/1.2 'Lato';color:var(--muted);">{{ workloadSpark.m1 }} <b style="font:700 15px/1 'Lato';color:var(--human-deep);margin-left:4px;">{{ workloadSpark.v1 }}</b></span>
           </div>
+          <sc-if value="{{ workloadSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><div style="font:400 11px/1.3 'Lato';color:var(--muted);margin-top:4px;">┆ {{ workloadSpark.brkLabel }}</div></sc-if>
         </div>
         </sc-if>
         </div>
@@ -7973,7 +8027,7 @@ a:hover{color:var(--ink-deep);}
           <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">Human workload = conversations a person (not the AI) handled across Phone, Email, Chat and SMS ÷ orders (CRM, excl. Amazon), × 100, summed over the period before dividing. Lower is better: fewer conversations need a person per order.</div>
         </sc-if>
         </div>
-        <div data-exec-row="footer" style="margin-top:auto;">
+        <div data-exec-row="footer">
         <div data-compact="" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;"><button type="button" sc-camel-on-click="{{ execDef_workload }}" style="background:transparent;border:0;padding:4px 0;font:700 13px/1 'Lato';color:var(--muted);cursor:pointer;">ⓘ How it's measured</button><button type="button" sc-camel-on-click="{{ execGo_workload }}" style="background:transparent;border:1.5px solid var(--sage-deep);border-radius:8px;padding:7px 12px;font:700 13px/1 'Lato';color:var(--sage-deep);cursor:pointer;">Open Contact Center →</button></div>
         <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font:400 13px/1.35 'Lato';color:var(--muted);">No target set yet: tracked as a trend. Lower is better &mdash; fewer conversations need a person as automation and self-service improve.</div>
         </div>
@@ -8237,7 +8291,7 @@ a:hover{color:var(--ink-deep);}
     </div>
 <div style="flex:0 0 auto;background:#fff;border:1px solid #E1DACE;border-radius:16px;padding:16px 40px 22px;display:flex;flex-direction:column;justify-content:center;gap:16px;">
       <div style="display:flex;align-items:baseline;gap:10px;">
-        <span style="font:700 15px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);">Snapshot</span>
+        <span style="font:700 14px/1.2 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);">Snapshot</span>
         <span style="font:700 14px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);">{{ ccPeriodLabel }}</span>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
@@ -8291,7 +8345,7 @@ a:hover{color:var(--ink-deep);}
 
     <div style="flex:1;min-height:0;background:#fff;border:1px solid #E1DACE;border-radius:16px;padding:16px 28px 8px;display:flex;flex-direction:column;">
       <div style="display:flex;align-items:baseline;gap:10px;">
-        <span style="font:700 15px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);">Trend</span>
+        <span style="font:700 14px/1.2 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);">Trend</span>
         <span style="font:700 14px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);">{{ deckChartRangeLabel }}</span>
       </div>
       <div style="font:400 14px/1.3 'Lato';color:var(--muted);margin-top:2px;">Lines start when each channel's automation went live.</div>
@@ -8737,7 +8791,7 @@ a:hover{color:var(--ink-deep);}
       <div style="font:400 15px/1.4 'Lato';color:#7A756C;margin-top:6px;">Every Sale campaign since 2024, vs. that year's No-Sale baseline</div>
     </div>
     <sc-if value="{{ hasPhoneSales }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;gap:12px;align-items:center;font:700 14px/1 'Lato';color:#7A756C;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#F4CCCC;"></span>No Sale (year baseline)</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#4472C4;"></span>Sale Campaign</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:36px;height:11px;border-radius:2px;background:#EDE6D8;position:relative;display:inline-block;"><span style="position:absolute;top:-2px;bottom:-2px;left:60%;width:2px;background:#8C6A3F;"></span></span>Notch = that year's No-Sale average<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#34A853;"></span>AOV</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#8B6FB0;"></span>Conversion</span><span>▲/▼ = vs. same campaign, prior year · Icons denote occasion</span></span></div>
+      <div style="display:flex;gap:12px;align-items:center;font:700 14px/1 'Lato';color:#7A756C;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#CFC8BA;"></span>No Sale (year baseline)</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#5F7D5E;"></span>Sale Campaign</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:36px;height:11px;border-radius:2px;background:#EDE6D8;position:relative;display:inline-block;"><span style="position:absolute;top:-2px;bottom:-2px;left:60%;width:2px;background:#8C6A3F;"></span></span>Notch = that year's No-Sale average<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#8C8578;"></span>AOV</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#8B6FB0;"></span>Conversion</span><span>▲/▼ = vs. same campaign, prior year · Icons denote occasion</span></span></div>
       <sc-if value="{{ hasCampaignBreakdown }}" hint-placeholder-val="{{ false }}">
         <div style="background:#fff;border:1px solid #E1DACE;border-radius:16px;padding:22px 32px;display:flex;flex-direction:column;flex:1;overflow:hidden;">
           <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:14px;">
@@ -8765,7 +8819,7 @@ a:hover{color:var(--ink-deep);}
                     <div style="position: absolute; top: 50%; left: calc({{ c.pct }}% + 8px); transform: translateY(-50%); font: 700 13px/1 'Lato'; color: {{ c.textColor }}; white-space: nowrap; display: flex; align-items: center; gap: 4px; font-size: 14px">{{ c.valLabel }}<sc-if value="{{ c.hasYoy }}" hint-placeholder-val="{{ false }}"><span style="color: {{ c.yoyColor }}; font-size: 14px; font-weight: 700">{{ c.yoyArrow }}</span></sc-if></div>
                   </div>
                   <sc-if value="{{ c.hasMiniStats }}" hint-placeholder-val="{{ false }}">
-                    <div style="width:110px;flex-shrink:0;display:flex;align-items:center;gap:5px;{{ c.notchLabelMargin }}"><div style="width:62px;height:13px;background:#F5F2EE;border-radius:2px;position:relative;"><div style="height:100%;width:{{ c.aovBarPct }}%;background:{{ c.aovBarColor }};border-radius:2px;"></div><sc-if value="{{ c.hasAovBaseline }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:-2px;bottom:-2px;left:{{ c.aovBaselinePct }}%;width:2px;background:#8C6A3F;"></div></sc-if><sc-if value="{{ c.showNotchLabel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;bottom:100%;left:{{ c.aovBaselinePct }}%;transform:translateX(-50%);margin-bottom:8px;"><div style="white-space:nowrap;font:700 14px/1.2 'Lato';color:#8C6A3F;background:#FBF7EF;border:1px solid #E1D0A8;border-radius:4px;padding:2px 5px;">No-Sale avg</div><div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #E1D0A8;"></div><div style="position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #FBF7EF;"></div></div></sc-if></div><span style="font: 600 12px/1 'Lato'; color: #1F7A38; white-space: nowrap; font-size: 14px">{{ c.aovValLabel }}</span></div>
+                    <div style="width:110px;flex-shrink:0;display:flex;align-items:center;gap:5px;{{ c.notchLabelMargin }}"><div style="width:62px;height:13px;background:#F5F2EE;border-radius:2px;position:relative;"><div style="height:100%;width:{{ c.aovBarPct }}%;background:{{ c.aovBarColor }};border-radius:2px;"></div><sc-if value="{{ c.hasAovBaseline }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:-2px;bottom:-2px;left:{{ c.aovBaselinePct }}%;width:2px;background:#8C6A3F;"></div></sc-if><sc-if value="{{ c.showNotchLabel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;bottom:100%;left:{{ c.aovBaselinePct }}%;transform:translateX(-50%);margin-bottom:8px;"><div style="white-space:nowrap;font:700 14px/1.2 'Lato';color:#8C6A3F;background:#FBF7EF;border:1px solid #E1D0A8;border-radius:4px;padding:2px 5px;">No-Sale avg</div><div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #E1D0A8;"></div><div style="position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #FBF7EF;"></div></div></sc-if></div><span style="font: 600 12px/1 'Lato'; color: #5F7D5E; white-space: nowrap; font-size: 14px">{{ c.aovValLabel }}</span></div>
                     <div style="width:110px;flex-shrink:0;display:flex;align-items:center;gap:5px;{{ c.notchLabelMargin }}"><div style="width:62px;height:13px;background:#F5F2EE;border-radius:2px;position:relative;"><div style="height:100%;width:{{ c.convBarPct }}%;background:{{ c.convBarColor }};border-radius:2px;"></div><sc-if value="{{ c.hasConvBaseline }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:-2px;bottom:-2px;left:{{ c.convBaselinePct }}%;width:2px;background:#8C6A3F;"></div></sc-if><sc-if value="{{ c.showNotchLabel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;bottom:100%;left:{{ c.convBaselinePct }}%;transform:translateX(-50%);margin-bottom:8px;"><div style="white-space:nowrap;font:700 14px/1.2 'Lato';color:#8C6A3F;background:#FBF7EF;border:1px solid #E1D0A8;border-radius:4px;padding:2px 5px;">No-Sale avg</div><div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #E1D0A8;"></div><div style="position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #FBF7EF;"></div></div></sc-if></div><span style="font: 600 12px/1 'Lato'; color: #5C4680; white-space: nowrap; font-size: 14px">{{ c.convValLabel }}</span></div>
                   </sc-if>
                   <sc-if value="{{ c.isBaseline }}" hint-placeholder-val="{{ false }}"><div style="width:236px;flex-shrink:0;"></div></sc-if>
@@ -8787,7 +8841,7 @@ a:hover{color:var(--ink-deep);}
   <section data-label="Phone Sales — Revenue &amp; Orders" data-speaker-notes="Auto-filled from the Phone Sales Analysis sheet — Sale vs No-Sale periods, this month and same month last year." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:64px 80px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:24px;">
     <h1 style="font:600 46px/1 'Playfair Display';color:#5F7D5E;margin:0;">Phone Sales Analysis — Revenue &amp; Orders</h1>
     <sc-if value="{{ hasPhoneSales }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;gap:12px;align-items:center;font:700 14px/1 'Lato';color:#7A756C;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#F4CCCC;"></span>No Sale</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#4472C4;"></span>Sale</span></div>
+      <div style="display:flex;gap:12px;align-items:center;font:700 14px/1 'Lato';color:#7A756C;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#CFC8BA;"></span>No Sale</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#5F7D5E;"></span>Sale</span></div>
       <div style="font:700 14px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:#5F7D5E;">Avg Revenue per Day</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1.1;">
         <sc-for list="{{ revenuePanels }}" as="panel" hint-placeholder-count="3">
@@ -8814,7 +8868,7 @@ a:hover{color:var(--ink-deep);}
           </div>
         </sc-for>
       </div>
-      <div style="font:700 14px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:#5F7D5E;display:flex;gap:14px;align-items:baseline;">Avg Orders per Day &amp; AOV<span style="display:inline-flex;align-items:center;gap:5px;font:700 14px/1 'Lato';color:#7A756C;text-transform:none;letter-spacing:0;"><span style="width:10px;height:10px;border-radius:2px;background:#D6A64A;"></span>Orders</span><span style="display:inline-flex;align-items:center;gap:5px;font:700 14px/1 'Lato';color:#7A756C;text-transform:none;letter-spacing:0;"><span style="width:10px;height:10px;border-radius:2px;background:#34A853;"></span>AOV</span></div>
+      <div style="font:700 14px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:#5F7D5E;display:flex;gap:14px;align-items:baseline;">Avg Orders per Day &amp; AOV<span style="display:inline-flex;align-items:center;gap:5px;font:700 14px/1 'Lato';color:#7A756C;text-transform:none;letter-spacing:0;"><span style="width:10px;height:10px;border-radius:2px;background:var(--phone-deep);"></span>Orders</span><span style="display:inline-flex;align-items:center;gap:5px;font:700 14px/1 'Lato';color:#7A756C;text-transform:none;letter-spacing:0;"><span style="width:10px;height:10px;border-radius:2px;background:#8C8578;"></span>AOV</span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1.1;">
         <sc-for list="{{ comboPanels }}" as="panel" hint-placeholder-count="3">
           <div style="background:#fff;border:1px solid #E1DACE;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:16px;">
@@ -8831,8 +8885,8 @@ a:hover{color:var(--ink-deep);}
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div style="width:28px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;gap:4px;font:700 14px/1 'Lato';color:#7A756C;"><sc-if value="{{ r.hasIcon }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:14px;border-radius:3px;background:{{ r.iconColor }};color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">{{ r.icon }}</span></sc-if>{{ r.subLabel }}</div>
                   <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
-                    <div style="height:15px;background:#F5F2EE;border-radius:3px;position:relative;"><div style="height:100%;width:{{ r.ordersPct }}%;background:#D6A64A;border-radius:3px;"></div><div style="position:absolute;top:50%;left:calc({{ r.ordersPct }}% + 8px);transform:translateY(-50%);font:700 14px/1 'Lato';color:#8C6A3F;white-space:nowrap;">{{ r.ordersLabel }}</div></div>
-                    <div style="height:15px;background:#F5F2EE;border-radius:3px;position:relative;"><div style="height:100%;width:{{ r.aovPct }}%;background:#34A853;border-radius:3px;"></div><div style="position:absolute;top:50%;left:calc({{ r.aovPct }}% + 8px);transform:translateY(-50%);font:700 14px/1 'Lato';color:#1F7A38;white-space:nowrap;">{{ r.aovLabel }}</div></div>
+                    <div style="height:15px;background:#F5F2EE;border-radius:3px;position:relative;"><div style="height:100%;width:{{ r.ordersPct }}%;background:var(--phone-deep);border-radius:3px;"></div><div style="position:absolute;top:50%;left:calc({{ r.ordersPct }}% + 8px);transform:translateY(-50%);font:700 14px/1 'Lato';color:#8C6A3F;white-space:nowrap;">{{ r.ordersLabel }}</div></div>
+                    <div style="height:15px;background:#F5F2EE;border-radius:3px;position:relative;"><div style="height:100%;width:{{ r.aovPct }}%;background:#8C8578;border-radius:3px;"></div><div style="position:absolute;top:50%;left:calc({{ r.aovPct }}% + 8px);transform:translateY(-50%);font:700 14px/1 'Lato';color:#5F7D5E;white-space:nowrap;">{{ r.aovLabel }}</div></div>
                   </div>
                 </div>
               </sc-for>
@@ -8852,7 +8906,7 @@ a:hover{color:var(--ink-deep);}
   <section data-label="Phone Sales — Conversion" data-speaker-notes="Auto-filled from the Phone Sales Analysis sheet — Sale vs No-Sale conversion rate, this month and same month last year." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:64px 80px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:24px;">
     <h1 style="font:600 46px/1 'Playfair Display';color:#5F7D5E;margin:0;">Phone Sales Analysis — Conversion</h1>
     <sc-if value="{{ hasPhoneSales }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;gap:12px;align-items:center;font:700 14px/1 'Lato';color:#7A756C;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#F4CCCC;"></span>No Sale</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#4472C4;"></span>Sale</span></div>
+      <div style="display:flex;gap:12px;align-items:center;font:700 14px/1 'Lato';color:#7A756C;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#CFC8BA;"></span>No Sale</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#5F7D5E;"></span>Sale</span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;flex:1;">
         <sc-for list="{{ conversionPanels }}" as="panel" hint-placeholder-count="3">
           <div style="background:#fff;border:1px solid #E1DACE;border-radius:16px;padding:28px 26px;display:flex;flex-direction:column;gap:20px;">
@@ -9973,6 +10027,8 @@ const CXP = {
     return '<div style="display:flex;flex-direction:column;gap:5px;margin:4px 0 2px;">' + row(now, o.color || 'var(--sage-deep)', o.color || 'var(--sage-deep)') + row(was, '#C9C1B2', 'var(--muted)') +
       ((chip || keys) ? '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:400 11px Lato;color:var(--muted);">' + chip + keys + '</div>' : '') + '</div>';
   },
+  // Every page's time control sits in the same white box with a "Time Period" label.
+  tpBox: html => '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0;"><span style="font:700 12px/1 Lato;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;">Time Period</span>' + html + '</div>',
   consec: ms => { const k = m => +m.slice(0, 4) * 12 + +m.slice(5); const s = ms.slice().sort(); return s.every((m, i) => !i || k(m) === k(s[i - 1]) + 1); },
   esc: t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
   n0: v => v == null ? '—' : Math.round(v).toLocaleString('en-US'),
@@ -9980,7 +10036,7 @@ const CXP = {
   MUTED: 'var(--muted)', GREEN: 'var(--sage-deep)', RED: '#AF4848',
   // The same "Filter months" control as the Returns and Phone Sales pages. ns = handler namespace on window.
   picker: (ns, S, months, presets, curMode, shown, acc, note) => '<div style="position:relative;">' +
-    '<button type="button" aria-expanded="' + !!S.open + '" onclick="' + ns + '.toggle()" style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid ' + acc + ';border-radius:10px;padding:9px 14px;font:700 14px/1 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer;">Filter months <span style="font-size:11px;">▼</span></button>' +
+    '<button type="button" aria-expanded="' + !!S.open + '" onclick="' + ns + '.toggle()" style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid ' + acc + ';border-radius:8px;padding:9px 16px;background:var(--card-warm);font:700 16px/1 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer;">Filter months <span style="font-size:11px;">▼</span></button>' +
     (S.open ? '<div style="position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px;width:270px;">' +
       (!curMode ? '<div style="font:400 12px/1.35 Lato;color:var(--muted);margin:0 10px 6px;">Custom pick active: ' + CXP.esc(CXP.span(shown.slice().sort())) + '. Choosing a preset replaces it.</div>' : '') +
       presets.map(([k, t]) => '<button type="button" aria-pressed="' + (curMode === k) + '" onclick="' + ns + '.mode(\'' + k + '\')" style="display:block;width:100%;text-align:left;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink);font:' + (curMode === k ? 700 : 400) + ' 14px Lato;background:' + (curMode === k ? '#EFEAE0' : 'transparent') + ';">' + t + '</button>').join('') +
@@ -9991,12 +10047,12 @@ const CXP = {
       (note ? '<div style="font:400 11px/1.35 Lato;color:var(--muted);margin:8px 10px 0;">' + note + '</div>' : '') +
       '<div style="text-align:right;margin-top:8px;"><button onclick="' + ns + '.toggle()" style="background:' + acc + ';color:#fff;border:0;border-radius:8px;padding:7px 16px;font:700 13px Lato;cursor:pointer;">Done</button></div></div>' : '') + '</div>',
   header: (title, acc, period, blurb, right) => '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;">' +
-    '<div style="min-width:0;flex:1;"><h1 style="font:500 24px/1 \'Playfair Display\';margin:0;color:' + acc + ';">' + title + '</h1>' +
-    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;"><span style="font:700 12px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);">Showing</span>' +
-    '<span style="font:700 14px/1 Lato;color:var(--ink);background:#EFEAE0;border-radius:8px;padding:6px 10px;">' + period + '</span>' +
+    '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + acc + ';">' + title + '</h1>' +
+    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">' +
+    '<span style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);">' + period + '</span>' +
     '<span style="font:400 13px/1.35 Lato;color:var(--muted);">' + blurb + '</span></div></div>' +
-    '<div style="display:flex;align-items:center;gap:10px;">' + right + '</div></div>',
-  detailBtn: (fn, acc) => '<button type="button" onclick="' + fn + '" style="background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + acc + ';border:1.5px solid ' + acc + ';border-radius:6px;padding:6px 9px;">Detail ⤢</button>',
+    '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;"><span style="font:700 12px/1 Lato;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;">Time Period</span>' + right + '</div></div>',
+  detailBtn: (fn, acc) => '<button type="button" onclick="' + fn + '" style="background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + acc + ';border:1.5px solid ' + acc + ';border-radius:6px;padding:6px 9px;">Detailed view ⤢</button>',
   card: (title, big, lines, acc, bigColor) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:6px;">' +
     '<div style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + acc + ';">' + title + '</div>' +
     '<div style="font:600 34px/1 \'Playfair Display\';color:' + (bigColor || 'var(--ink)') + ';">' + big + '</div>' +
@@ -10039,7 +10095,7 @@ function firstRebillTable(feed) {
     ['Phone ' + (cov(r, 'phone') == null ? '—' : CXP.p1(cov(r, 'phone'))) + ' · Web ' + (cov(r, 'web') == null ? '—' : CXP.p1(cov(r, 'web')))]));
   const th = t => '<th style="text-align:left;font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);">' + t + '</th>';
   return '<div style="margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;">' +
-    '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:#6B4770;">First paid rebill, matched to each subscription’s cadence</div>' +
+    '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:#6B4770;">First paid rebill, matched to each subscription’s cadence</div>' +
     '<div style="font:400 12px/1.4 Lato;color:var(--muted);margin:4px 0 8px;">Of subscriptions whose first charge window has closed (cadence + 30 days), the share with a paid, completed rebill order between cadence − 10 and cadence + 30 days. Different from “still active”: a skipped or failed charge keeps a subscription active but unpaid.</div>' +
     '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font:400 13px/1.45 Lato;color:var(--ink);"><thead><tr>' + th('First order month') + th('New subscriptions (all cadences)') + cads.map(c => th(c[1] + ': paid of due')).join('') + th('UltraCart → Recharge match coverage') + '</tr></thead><tbody>' +
     rows.map(r => '<tr>' + r.map(c => '<td style="vertical-align:top;padding:6px 8px;border-bottom:1px solid #EFEAE0;">' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
@@ -10074,7 +10130,7 @@ function cxPairBlock(title, sub, rows, wide, rightHtml, foot) {
   }).join('');
   return '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">' +
-      '<div><div style="font:600 24px/1.15 \'Playfair Display\';color:var(--ink);">' + title + '</div>' +
+      '<div><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);">' + title + '</div>' +
       '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;font:700 14px Lato;">' +
         '<span style="display:inline-flex;align-items:center;gap:6px;color:' + PH + ';"><span style="width:14px;height:14px;border-radius:3px;background:' + PH + ';"></span>Phone</span>' +
         '<span style="color:var(--muted);font-weight:400;">vs</span>' +
@@ -10099,7 +10155,7 @@ function firstRebillPanel(feed, wide, maxMonth, inDeck) {
     .map(r => CXP.lab(r.month) + (r.month === '2026-09' ? ' (migrations paused after the person responsible left)' : ''));
   const msAll = Array.from(new Set(plans.flatMap(([k]) => [].concat((pool(k, 'phone') || {}).ms || [], (pool(k, 'web') || {}).ms || [])))).sort();
   return '<div style="margin-top:12px;">' + cxPairBlock('Did the first bill get paid?', '% of first bills paid' + (msAll.length ? ' · ' + CXP.span(msAll) + ' first orders' : ''), rows, wide,
-    inDeck ? '' : '<button type="button" onclick="firstRebillDetail()" style="background:transparent;border:1.5px solid #6B4770;border-radius:6px;padding:6px 9px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:#6B4770;cursor:pointer;">Detail ⤢</button>', lowCov.length ? '<b style="color:#8C6A3F;">Lower phone match coverage: ' + lowCov.join(', ') + '; unmatched subscriptions are left out of the rates.</b>' : '') + '</div>';
+    inDeck ? '' : '<button type="button" onclick="firstRebillDetail()" style="background:transparent;border:1.5px solid #6B4770;border-radius:6px;padding:6px 9px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:#6B4770;cursor:pointer;">Detailed view ⤢</button>', lowCov.length ? '<b style="color:#8C6A3F;">Lower phone match coverage: ' + lowCov.join(', ') + '; unmatched subscriptions are left out of the rates.</b>' : '') + '</div>';
 }
 // Report slides that mirror the dashboard: the Executive Summary's four measures and the Retention page's two
 // phone-vs-web blocks, for the report month (window.__CX_REPORT_MONTH, set while the report is open).
@@ -10183,7 +10239,7 @@ function renderRetentionPage(force) {
   const ticks = xs.map((m, i) => (i % 2 === 0 || i === xs.length - 1) ? '<text x="' + xi(m) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10" fill="#8A8273">' + CXP.MN[+m.slice(5) - 1] + ' ' + m.slice(2, 4) + '</text>' : '').join('');
   const dots = ch => xs.map(m => '<circle cx="' + xi(m) + '" cy="' + yi(rate(m, ch)) + '" r="3" fill="' + (ch === 'phone' ? PH : WEB) + '"><title>' + CXP.lab(m) + ' ' + ch + ': ' + CXP.p1(rate(m, ch)) + ' of ' + CXP.n0(by[m][ch].subs) + '</title></circle>').join('');
   const chart = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Still subscribed at 90 days, by month of first order</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Still subscribed at 90 days, by month of first order</div>' +
     '<div style="font:700 12px Lato;"><span style="color:' + PH + ';">● Phone</span> &nbsp; <span style="color:' + WEB + ';">● Web</span> &nbsp; <span style="color:#8A8273;font-weight:400;">shaded = months shown above</span></div></div>' +
     '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;margin-top:6px;">' + band + grid +
     '<path d="' + line('web') + '" fill="none" stroke="' + WEB + '" stroke-width="2.5"/><path d="' + line('phone') + '" fill="none" stroke="#6B4770" stroke-width="2.5"/>' + dots('web') + dots('phone') + ticks + '</svg>' +
@@ -10225,7 +10281,7 @@ function renderQualityPage(force) {
   const S = CXP.state('sq', 'latest');
   const key = feed.generated_at + '|' + (root.clientWidth > 1100 ? 'w' : 'n') + '|' + JSON.stringify(S);
   if (!force && root.dataset.key === key && root.innerHTML) return;
-  const ACC = 'var(--sage-deep)', AI = 'var(--ai, #4E7FA6)', HU = 'var(--human, #B0842A)';
+  const ACC = 'var(--sage-deep)', AI = 'var(--ai)', HU = 'var(--human)';
   const Q = ((feed.ai_quality || {}).months || []);
   const months = Q.map(r => r.month).sort();
   if (!months.length) { root.innerHTML = '<div style="padding:40px;color:var(--muted);font:400 15px Lato;">Service quality data is not in the feed yet.</div>'; root.dataset.key = key; return; }
@@ -10317,20 +10373,20 @@ function renderQualityPage(force) {
          goal: { v: goal, label: 'Goal ' + goal, short: 'goal ' + goal }, bench: bench != null ? { v: bench, label: 'Industry median ' + bench, short: 'industry ' + bench } : null }),
        chCsat.map(([l, v]) => l + ' ' + b(v == null ? '—' : v.toFixed(1))).join(' · ')],
       spark(csatOf, '#5F7D5E', v => v.toFixed(1))),
-    kpi('Blended workload automation', 'Automated ÷ (FlipCX inbound calls + Gorgias billable workload). Includes Shopping Assistant; not support containment.', autoNow == null ? 'Not available' : CXP.p1(autoNow), null,
+    kpi('Blended workload automation', 'Share of FlipCX calls + Gorgias workload automated', autoNow == null ? 'Not available' : CXP.p1(autoNow), null,
       trendIcon(autoNow, autoOf(prior), false, 'Higher is better'),
-      [vsBars(autoNow, autoOf(prior), { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: '#4E7FA6', crossed: crosses(['automation_rate_omni']) }),
-       (() => { const vd = splitOf(sel); return vd ? 'Voice ' + b(CXP.p1(vd.voice)) + ' (' + CXP.n0(vd.va) + ' of ' + CXP.n0(vd.vw) + ') · Digital ' + b(CXP.p1(vd.digital)) + ' (' + CXP.n0(vd.da) + ' of ' + CXP.n0(vd.dw) + ')' : ''; })(),
-       chAuto.map(([l, v]) => l + ' ' + b(v == null ? '—' : CXP.p1(v))).join(' · ')],
-      spark(autoOf, '#4E7FA6', v => CXP.p1(v))),
+      [vsBars(autoNow, autoOf(prior), { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: 'var(--ai)', crossed: crosses(['automation_rate_omni']) }),
+       (() => { const vd = splitOf(sel); return chAuto.map(([l, v]) => l + ' ' + (l === 'Phone' && vd ? '<b title="Voice ' + CXP.p1(vd.voice) + ' (' + CXP.n0(vd.va) + ' of ' + CXP.n0(vd.vw) + ')" style="color:var(--ink);">' + CXP.p1(v) + '</b>' : b(v == null ? '—' : CXP.p1(v)))).join(' · '); })(),
+       (() => { const vd = splitOf(sel); return (vd ? 'All digital <b title="Digital ' + CXP.p1(vd.digital) + ' (' + CXP.n0(vd.da) + ' of ' + CXP.n0(vd.dw) + ')" style="color:var(--ink);">' + CXP.p1(vd.digital) + '</b> · ' : '') + '<span title="Counts Shopping Assistant interactions; this is not support containment.">incl. Shopping Assistant</span>'; })()],
+      spark(autoOf, 'var(--ai)', v => CXP.p1(v))),
     kpi('AI handoffs', 'Digital tickets the AI passed to a person', hoNow == null ? '—' : CXP.p1(hoNow), null,
       trendIcon(hoNow, hoPrior, true, 'Lower is better'),
-      [vsBars(hoNow, hoPrior, { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: '#B9852F', lowerBetter: true }), 'Email, chat and SMS combined; by channel below'],
-      spark(ms => ms.every(m => m >= SQ_FIRST_FULL) ? hoOf(ms) : null, '#B9852F', v => CXP.p1(v)) || '<div style="font:italic 400 12px Lato;color:var(--muted);">Trend starts once there are two full months with email AI live (from ' + CXP.lab(SQ_FIRST_FULL) + ').</div>'),
+      [vsBars(hoNow, hoPrior, { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: 'var(--ai)', lowerBetter: true }), 'Email, chat and SMS combined; by channel below'],
+      spark(ms => ms.every(m => m >= SQ_FIRST_FULL) ? hoOf(ms) : null, 'var(--ai)', v => CXP.p1(v)) || '<div style="font:italic 400 12px Lato;color:var(--muted);">Trend starts once there are two full months with email AI live (from ' + CXP.lab(SQ_FIRST_FULL) + ').</div>'),
     kpi('Human workload', 'Contacts a person handled per 100 orders', wl == null ? '—' : String(Math.round(wl)), null,
       trendIcon(wl, wlPrior, true, 'Lower is better'),
-      [vsBars(wl, wlPrior, { min: 0, fmt: v => v.toFixed(1), dfmt: v => v.toFixed(1), flatAt: 0.05, color: '#6B4770', lowerBetter: true, crossed: crosses(['contacts_human', 'contacts_total', 'contacts_per_order']) }), 'Excludes Amazon · lower is better'],
-      spark(wlOf, '#6B4770', v => Math.round(v) + ' per 100')),
+      [vsBars(wl, wlPrior, { min: 0, fmt: v => v.toFixed(1), dfmt: v => v.toFixed(1), flatAt: 0.05, color: 'var(--human)', lowerBetter: true, crossed: crosses(['contacts_human', 'contacts_total', 'contacts_per_order']) }), 'Excludes Amazon · lower is better'],
+      spark(wlOf, 'var(--human)', v => Math.round(v) + ' per 100')),
   ];
   // ---- CSAT: AI-involved vs people only (only channels with surveys) ----
   const scaleLo = 70, scaleHi = 100, pos = v => Math.max(0, Math.min(100, (v - scaleLo) / (scaleHi - scaleLo) * 100));
@@ -10338,7 +10394,7 @@ function renderQualityPage(force) {
   const noSurvey = [['email', 'Email'], ['chat', 'Chat'], ['sms', 'SMS']].filter(([k]) => !csatChans.some(x => x.k === k)).map(([k, l]) => l);
   const bar = (x, col, label) => '<div style="display:grid;grid-template-columns:96px minmax(0,1fr) 120px;gap:10px;align-items:center;">' +
     '<span style="font:700 12px Lato;color:' + col + ';">' + label + '</span>' +
-    '<div style="position:relative;height:18px;background:#F0EBE2;border-radius:5px;overflow:visible;">' +
+    '<div style="position:relative;height:22px;background:#F0EBE2;border-radius:5px;overflow:visible;">' +
       (x ? '<div style="width:' + pos(x.v).toFixed(1) + '%;height:100%;background:' + col + ';border-radius:5px;"></div>' : '') +
       '<div title="Goal ' + goal + '" style="position:absolute;left:' + pos(goal) + '%;top:-3px;bottom:-3px;width:2px;background:var(--ink);"></div>' +
       (bench != null ? '<div title="Industry median ' + bench + '" style="position:absolute;left:' + pos(bench) + '%;top:-3px;bottom:-3px;width:0;border-left:2px dashed #6B7F96;"></div>' : '') + '</div>' +
@@ -10347,10 +10403,10 @@ function renderQualityPage(force) {
     '<div>' + H14('CSAT: AI-involved vs people only') + '<div style="font:400 12px/1.35 Lato;color:var(--muted);margin-top:3px;">AI-involved = the AI replied, including tickets a person finished. Phone has no AI split (FlipCX doesn’t survey).</div></div>' +
     csatChans.map(x => {
       const enough = x.a && x.h && x.a.n >= SQ_MIN_SURVEYS && x.h.n >= SQ_MIN_SURVEYS, gap = enough ? x.a.v - x.h.v : null;
-      return '<div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #EFEAE0;">' +
+      return '<div style="flex:1 1 0;max-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px 0;border-top:1px solid #EFEAE0;">' +
         '<div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font:700 13px Lato;letter-spacing:.06em;text-transform:uppercase;">' + x.l + '</span>' +
         '<span style="font:700 12px Lato;color:' + (gap == null ? '#A0742B' : CXP.MUTED) + ';">' + (gap == null ? (x.a && x.h ? 'too few surveys to compare' : '') : (Math.abs(gap) < 0.05 ? 'AI = people' : 'AI ' + (gap > 0 ? '+' : '−') + Math.abs(gap).toFixed(1) + ' pts vs people')) + '</span></div>' +
-        bar(x.a, '#3F7F7A', 'AI-involved') + bar(x.h, '#7B8FA6', 'People only') + '</div>';
+        bar(x.a, 'var(--ai)', 'AI-involved') + bar(x.h, 'var(--human)', 'People only') + '</div>';
     }).join('') +
     '<div style="display:flex;gap:16px;flex-wrap:wrap;font:400 11px Lato;color:var(--muted);margin-top:auto;"><span><span style="display:inline-block;width:2px;height:10px;background:var(--ink);vertical-align:-1px;margin-right:5px;"></span>Goal ' + goal + '</span>' +
     (bench != null ? '<span><span style="display:inline-block;width:0;height:10px;border-left:2px dashed #6B7F96;vertical-align:-1px;margin-right:5px;"></span>Industry median ' + bench + '</span>' : '') +
@@ -10384,10 +10440,10 @@ function renderQualityPage(force) {
   // ---- header: title + period pill, "Time Period" box with the month filter (as on the Contact Center page) ----
   const presets = [['latest', 'Latest month (default)'], ['last3', 'Last 3 months'], ['all', 'All months since ' + CXP.lab(months[0])]];
   const pickerHtml = CXP.picker('cxSq', S, months, presets, picked.length ? '' : S.mode, sel, ACC, 'Quality data starts ' + CXP.lab(months[0]) + ' (Gorgias launch).')
-    .replace('border:2px solid ' + ACC + ';border-radius:10px;padding:9px 14px;font:700 14px/1 Lato', 'border:2px solid ' + ACC + ';border-radius:8px;padding:9px 16px;background:var(--card-warm);font:700 16px/1 Lato');
+    .replace('border:2px solid ' + ACC + ';border-radius:8px;padding:9px 16px;background:var(--card-warm);font:700 16px/1 Lato', 'border:2px solid ' + ACC + ';border-radius:8px;padding:9px 16px;background:var(--card-warm);font:700 16px/1 Lato');
   const header = '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">' +
-    '<div><h1 style="font:500 32px/1 \'Playfair Display\';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Service quality at a glance</h1>' +
-    '<div style="display:inline-block;background:#EDF0F3;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--human);margin-top:8px;">' + CXP.span(sel) + (prior.length ? ' · vs ' + CXP.span(prior) : '') + '</div></div>' +
+    '<div><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Service quality at a glance</h1>' +
+    '<div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:8px;">' + CXP.span(sel) + (prior.length ? ' · vs ' + CXP.span(prior) : '') + '</div></div>' +
     '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;">' +
       '<span style="font:700 12px/1 Lato;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;">Time Period</span>' + pickerHtml + CXP.detailBtn('cxSq.detail()', ACC) + '</div></div>';
   root.style.cssText = 'display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;';
@@ -10459,7 +10515,7 @@ function renderPhoneSalesPage(force) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const ACC = 'var(--phone-deep)', SALE = '#5F7D5E', REG = '#CFC8BA', MUTED = 'var(--muted)', RED = '#AF4848', GREEN = 'var(--sage-deep)';
+  const ACC = 'var(--sage-deep)', PHD = 'var(--phone-deep)', SALE = '#5F7D5E', REG = '#CFC8BA', MUTED = 'var(--muted)', RED = '#AF4848', GREEN = 'var(--sage-deep)';
   const n0 = v => Math.round(v).toLocaleString('en-US');
   const usd0 = v => '$' + n0(v);
   const usd2 = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -10601,7 +10657,7 @@ function renderPhoneSalesPage(force) {
     const presets = [['latest', 'Latest complete month (default)'], ['last3', 'Last 3 complete months'], ['all', 'All months with funnel data']];
     const curMode = picked.length ? '' : (S.fmode || 'latest');
     const picker = '<div style="position:relative;">' +
-      '<button onclick="psFunnelPicker()" style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid ' + ACC + ';border-radius:10px;padding:9px 14px;font:700 14px/1 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer;">Filter months <span style="font-size:11px;">▼</span></button>' +
+      '<button onclick="psFunnelPicker()" style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid ' + ACC + ';border-radius:8px;padding:9px 16px;background:var(--card-warm);font:700 16px/1 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer;">Filter months <span style="font-size:11px;">▼</span></button>' +
       (S.fopen ? '<div style="position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px;width:270px;">' +
         presets.map(([k, t]) => '<div onclick="psFunnelMode(\'' + k + '\')" style="padding:8px 10px;border-radius:8px;cursor:pointer;font:' + (curMode === k ? 700 : 400) + ' 14px Lato;background:' + (curMode === k ? '#EEE6EF' : 'transparent') + ';">' + t + '</div>').join('') +
         '<div style="font:700 11px Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';margin:10px 10px 4px;">Or pick months</div>' +
@@ -10614,12 +10670,12 @@ function renderPhoneSalesPage(force) {
     const wide = root.clientWidth > 1100;
     funnelHtml = '<div data-ps-funnel="" style="display:flex;flex-direction:column;gap:8px;">' +
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
-        '<div style="min-width:0;flex:1;"><div style="font:700 15px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Phone sales: routing and outcomes</div>' +
-        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;"><span style="font:700 12px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Showing</span>' +
-        '<span style="font:700 14px/1 Lato;color:var(--ink);background:#EEE6EF;border-radius:8px;padding:6px 10px;">' + periodLab + '</span>' +
+        '<div style="min-width:0;flex:1;"><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Phone sales: routing and outcomes</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">' +
+        '<span style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);">' + periodLab + '</span>' +
         '<span style="font:400 12px/1.3 Lato;color:' + MUTED + ';">Routing of purchase-intent calls, then sales outcomes across all agent-connected calls. Two different denominators; this is not one funnel.</span></div></div>' +
-        '<div style="display:flex;align-items:center;gap:10px;">' + picker +
-        '<span onclick="psFunnelDetail()" title="Every month, every step" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:6px;padding:6px 9px;">Detail ⤢</span></div></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;">' + CXP.tpBox(picker) +
+        '<span onclick="psFunnelDetail()" title="Every month, every step" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:6px;padding:6px 9px;">Detailed view ⤢</span></div></div>' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:4px;">A · Routing of purchase-intent calls <span style="font-weight:400;text-transform:none;letter-spacing:0;">(FlipCX call reasons; denominator = purchase-intent calls)</span></div>' +
       '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(3,minmax(0,1fr) 14px) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:' + (wide ? '6px' : '10px') + ';align-items:stretch;">' +
         (wide ? routing.join(arrow) : routing.join('')) + '</div>' +
@@ -10630,9 +10686,9 @@ function renderPhoneSalesPage(force) {
   // ---- KPI strip ----
   // Each card: this year (phone colour) vs the same months last year (grey), one chip for better / worse / not comparable.
   const vsPs = (now, was, fmt, dfmt) => CXP.vs({ now: now == null ? null : { label: Y, v: now }, was: !B || was == null ? null : { label: PY, v: was },
-    fmt, dfmt: d => (was ? (d / was * 100).toFixed(1) + '%' : dfmt(d)), color: ACC, crossed: yoyCross, labelW: 40, flatAt: Math.abs(was || 0) * 0.005 });
+    fmt, dfmt: d => (was ? (d / was * 100).toFixed(1) + '%' : dfmt(d)), color: PHD, crossed: yoyCross, labelW: 40, flatAt: Math.abs(was || 0) * 0.005 });
   if (yoyCross) usedBreak = true;
-  const kpis = '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-bottom:6px;"><span style="color:' + ACC + ';">■ ' + yearLabel + '</span> &nbsp;vs&nbsp; <span style="color:#A39B8C;">■ ' + (prevLabel || 'prior year') + '</span></div>' +
+  const kpis = '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-bottom:6px;"><span style="color:' + PHD + ';">■ ' + yearLabel + '</span> &nbsp;vs&nbsp; <span style="color:#A39B8C;">■ ' + (prevLabel || 'prior year') + '</span></div>' +
     '<div style="display:grid;grid-template-columns:repeat(' + (root.clientWidth > 1100 ? 5 : root.clientWidth > 700 ? 2 : 1) + ',minmax(0,1fr));gap:12px;" data-ps-kpis="">' +
     card('Phone revenue', usdK(A.rev), 'new orders taken by phone agents', vsPs(A.rev, B && B.rev, usdK)) +
     card('Orders', n0(A.ord), n0(A.ordDay || 0) + ' per day', vsPs(A.ord, B && B.ord, n0)) +
@@ -10654,13 +10710,13 @@ function renderPhoneSalesPage(force) {
       '<div style="font:700 11px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';">' + label + '</div>' +
       '<div style="font:600 30px/1.1 \'Playfair Display\';color:' + col + ';margin-top:4px;">' + (l == null ? '—' : (l >= 0 ? '+' : '−') + Math.abs(l * 100).toFixed(1) + '%') + '</div>' +
       (sl[k] == null || rg[k] == null ? '' : (() => { const mx = Math.max(sl[k], rg[k]) * 1.1 || 1;
-        const r = (lab, v, c) => '<div style="display:grid;grid-template-columns:52px 1fr;gap:6px;align-items:center;"><span style="font:700 11px Lato;color:' + c + ';">' + lab + '</span><div style="position:relative;height:14px;background:#F1ECE3;border-radius:3px;"><div style="height:100%;width:' + (v / mx * 100).toFixed(1) + '%;background:' + c + ';border-radius:3px;"></div><span style="position:absolute;right:4px;top:0;font:700 11px/14px Lato;color:var(--ink);">' + fmt(v) + '</span></div></div>';
+        const r = (lab, v, c) => '<div style="display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px;align-items:center;"><span style="font:700 11px Lato;color:' + c + ';">' + lab + '</span><div style="height:12px;background:#F1ECE3;border-radius:3px;"><div style="height:100%;width:' + (v / mx * 100).toFixed(1) + '%;background:' + c + ';border-radius:3px;"></div></div><span style="font:700 11px/1 Lato;color:var(--ink);text-align:right;">' + fmt(v) + '</span></div>';
         return '<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;">' + r('Sale', sl[k], SALE) + r('Regular', rg[k], '#A39B8C') + '</div>'; })()) +
       (lp == null ? '' : '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">' + PY + ' full year: ' + (lp >= 0 ? '+' : '−') + Math.abs(lp * 100).toFixed(1) + '%</div>') + '</div>';
   };
   const liftCard = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;">' +
     '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">' +
-      '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">When we’re on sale</div>' +
+      '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">When we’re on sale</div>' +
       '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';"><b style="color:' + SALE + ';">' + sl.days + ' sale days</b> across ' + nCamp + ' campaign' + (nCamp === 1 ? '' : 's') + ' · ' + rg.days + ' regular days · ' + yearLabel + '</div></div>' +
     '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px;">' +
       liftTile('Revenue per day', 'revDay', usd0) + liftTile('Orders per day', 'ordDay', v => v.toFixed(1)) +
@@ -10685,16 +10741,16 @@ function renderPhoneSalesPage(force) {
       bars += '<rect x="' + x.toFixed(1) + '" y="' + yr.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (H - padB - yr).toFixed(1) + '" fill="' + REG + '"><title>' + FULL[m] + ' ' + Y + ': regular ' + usd0(d.reg) + '</title></rect>';
       if (d.sale) bars += '<rect x="' + x.toFixed(1) + '" y="' + ys.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (yr - ys).toFixed(1) + '" fill="' + SALE + '"><title>' + FULL[m] + ' ' + Y + ': on sale ' + usd0(d.sale) + '</title></rect>';
     }
-    if (pyM[m]) bars += '<line x1="' + (x - 3).toFixed(1) + '" x2="' + (x + w + 3).toFixed(1) + '" y1="' + yv(pyM[m]).toFixed(1) + '" y2="' + yv(pyM[m]).toFixed(1) + '" stroke="' + ACC + '" stroke-width="2.5"><title>' + FULL[m] + ' ' + PY + ': ' + usd0(pyM[m]) + '</title></line>';
+    if (pyM[m]) bars += '<line x1="' + (x - 3).toFixed(1) + '" x2="' + (x + w + 3).toFixed(1) + '" y1="' + yv(pyM[m]).toFixed(1) + '" y2="' + yv(pyM[m]).toFixed(1) + '" stroke="' + PHD + '" stroke-width="2.5"><title>' + FULL[m] + ' ' + PY + ': ' + usd0(pyM[m]) + '</title></line>';
     bars += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="11" fill="#8A8273">' + MN[m] + '</text>';
   }
   brks.forEach(br => { if (br.from.slice(0, 4) !== Y) return; const m = +br.from.slice(5) - 1, x = (padL + m * bw).toFixed(1);
     bars += '<line x1="' + x + '" x2="' + x + '" y1="' + padT + '" y2="' + (H - padB) + '" stroke="#A0742B" stroke-width="1.5" stroke-dasharray="4 4"><title>' + esc(br.note) + '</title></line>' +
       '<text x="' + (+x + 4) + '" y="' + (padT + 10) + '" font-size="11" font-style="italic" fill="#A0742B">\u26A0\uFE0E ' + esc(br.label || 'Definition change') + '</text>'; });
   const chart = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;"><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Phone revenue by month · ' + Y + '</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;"><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Phone revenue by month · ' + Y + '</div>' +
     '<div style="font:400 12px Lato;color:' + MUTED + ';display:flex;gap:12px;align-items:center;"><span><span style="display:inline-block;width:10px;height:10px;background:' + SALE + ';border-radius:2px;"></span> On sale</span><span><span style="display:inline-block;width:10px;height:10px;background:' + REG + ';border-radius:2px;"></span> Regular</span>' +
-    (prevYearAll.length ? '<span><span style="display:inline-block;width:14px;height:3px;background:' + ACC + ';vertical-align:middle;"></span> ' + PY + ' total</span>' : '') + '</div></div>' +
+    (prevYearAll.length ? '<span><span style="display:inline-block;width:14px;height:3px;background:' + PHD + ';vertical-align:middle;"></span> ' + PY + ' total</span>' : '') + '</div></div>' +
     '<svg viewBox="0 0 ' + W + ' ' + H + '" style="display:block;width:100%;height:auto;margin-top:6px;font-family:Lato,sans-serif;">' + grid + bars + '</svg></div>';
 
   // ---- month table with each month's periods (the sheet's main tab) ----
@@ -10732,7 +10788,7 @@ function renderPhoneSalesPage(force) {
   const allOpen = !!S.expandAll;
   const table = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
-      '<div><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Month by month · ' + Y + '</div>' +
+      '<div><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Month by month · ' + Y + '</div>' +
       '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">Click a month to see its sale and regular periods. Period cells are shaded green when they beat the month and red when below, like the sheet.</div></div>' +
       '<span onclick="psToggleAll()" style="cursor:pointer;font:700 12px/1 Lato;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:8px;padding:6px 10px;">' + (allOpen ? 'Collapse all ▴' : 'Expand all ▾') + '</span></div>' +
     '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);">' +
@@ -10775,7 +10831,7 @@ function renderPhoneSalesPage(force) {
       td(c.pa ? (c.paCross ? (usedBreak = true, '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' + usd0(c.pa.revDay) + '</span>') : usd0(c.pa.revDay)) + ' <span style="color:' + MUTED + ';">(' + c.paYear + ', ' + c.pa.days + 'd)</span>' : '<span style="color:' + MUTED + ';">\u2014</span>') + '</tr>';
   });
   const campTable = !campRows.length ? '' : '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;">' +
-    '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Sale campaigns · ' + Y + ' (' + campRows.length + ')</div>' +
+    '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Sale campaigns · ' + Y + ' (' + campRows.length + ')</div>' +
     '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">Lift = revenue per day during the campaign vs the regular days of the same month' + (campRows.some(c => c.baseNote) ? ' (* no regular days that month, so vs the year’s regular days)' : '') + '. Previous = the same occasion the year before, matched by name; sale periods that run back to back count as one sale.</div>' +
     '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);">' +
       '<thead><tr>' + th('Campaign', 'left') + th('Dates', 'left') + th('Days') + th('Revenue') + th('Rev / day') + th('Lift') + th('Conversion') + th('AOV') + th('Orders') + th('Previous rev / day') + '</tr></thead>' +
@@ -10783,15 +10839,15 @@ function renderPhoneSalesPage(force) {
 
   root.innerHTML =
     '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
-      '<div style="min-width:0;flex:1;"><h1 style="font:500 24px/1 \'Playfair Display\';margin:0;color:' + ACC + ';">Phone Sales</h1>' +
+      '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + ACC + ';">Phone Sales</h1>' +
       '<div style="font:400 13px/1.4 Lato;color:' + MUTED + ';margin-top:6px;">The funnel from callers who want to buy to what an order is worth 90 days later, then new phone orders split into sale and regular periods from the marketing calendar (same data as the Phone Sales Performance Analysis sheet). Higher is better.</div></div>' +
       '</div>' +
     '<div style="display:flex;flex-direction:column;gap:12px;">' + funnelHtml +
       // The sale analysis has its own year control, kept beside its own heading so it is never mistaken for the funnel's.
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:' + (funnelHtml ? '18px;padding-top:16px;border-top:1px solid var(--line)' : '0') + ';">' +
-        '<div><div style="font:700 15px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Sale vs regular days</div>' +
-        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;"><span style="font:700 12px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Showing</span>' +
-        '<span style="font:700 14px/1 Lato;color:var(--ink);background:#EEE6EF;border-radius:8px;padding:6px 10px;">' + yearLabel + '</span>' +
+        '<div><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Sale vs regular days</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">' +
+        '<span style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);">' + yearLabel + '</span>' +
         '<span style="font:400 12px/1.3 Lato;color:' + MUTED + ';">New phone orders on sale days vs regular days, from the marketing calendar.</span></div></div>' +
         '<div style="display:flex;align-items:center;gap:10px;"><span style="font:700 11px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Year</span>' +
         '<span style="display:inline-flex;border:2px solid ' + ACC + ';border-radius:8px;overflow:hidden;">' + years.map(yBtn).join('') + '</span></div></div>' + kpis +
@@ -10827,7 +10883,7 @@ function renderReturns(force) {
   const lbl = ym => MN[Number(ym.slice(5, 7)) - 1] + ' ' + ym.slice(0, 4), short = ym => MN[Number(ym.slice(5, 7)) - 1];
   const pct = (v, d) => v == null || isNaN(v) ? '\u2014' : (v * 100).toFixed(d == null ? 2 : d) + '%';
   const usd = v => v == null || isNaN(v) ? '\u2014' : (v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : '$' + (v / 1000).toFixed(1) + 'K');
-  const RED = '#AF4848', GREEN = 'var(--sage-deep)', TEAL = '#3E7A7E', MUTED = 'var(--muted)';
+  const RED = '#AF4848', GREEN = 'var(--sage-deep)', TEAL = 'var(--sage-deep)', MUTED = 'var(--muted)';
   const isMature = m => m.values.returns_maturity === 'mature';
   const inLbl = { 'nearly complete': '~95% in', maturing: '~88% in', early: '<80% in' };
   const mature = months.filter(isMature);
@@ -10895,7 +10951,7 @@ function renderReturns(force) {
     return pill(txt, flat ? MUTED : (now > base ? RED : GREEN), flat ? '#F0EDE7' : (now > base ? '#F6E4E1' : '#E8EFE6'));
   };
   const card = (title, big, sub, extra) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;min-width:0;">' +
-    '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + TEAL + ';">' + title + '</div>' +
+    '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + TEAL + ';">' + title + '</div>' +
     '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;"><span style="font:600 40px/1 \'Playfair Display\';color:var(--ink);">' + big + '</span>' +
     '<span style="font:400 13px/1.3 Lato;color:' + MUTED + ';">' + sub + '</span></div>' + (extra || '') + '</div>';
   const subNow = RS.shares['Didn\u2019t need this shipment'], subPrev = RP ? RP.shares['Didn\u2019t need this shipment'] : null;
@@ -10903,7 +10959,7 @@ function renderReturns(force) {
   // ---- picker ----
   const presets = [['last3', 'Last 3 complete months (default)'], ['latest', 'Latest complete month'], ['ytd', 'Year to date']];
   const mkPicker = w => '<div style="position:relative;">' +
-    '<button onclick="retTogglePicker(\'' + w + '\')" style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--sage-deep);border-radius:10px;padding:10px 16px;font:700 16px/1 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer;">Filter months <span style="font-size:11px;">\u25BC</span></button>' +
+    '<button onclick="retTogglePicker(\'' + w + '\')" style="display:flex;align-items:center;gap:10px;border:2px solid var(--sage-deep);border-radius:8px;padding:9px 16px;background:var(--card-warm);font:700 16px/1 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer;">Filter months <span style="font-size:11px;">\u25BC</span></button>' +
     ((w === 'p' ? S.openP : S.open) ? '<div style="position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px;width:270px;">' +
       presets.map(([k, t]) => '<div onclick="retSetMode(\'' + k + '\')" style="padding:8px 10px;border-radius:8px;cursor:pointer;font:' + (S.mode === k ? 700 : 400) + ' 14px Lato;background:' + (S.mode === k ? '#E8EFE6' : 'transparent') + ';">' + t + '</div>').join('') +
       '<div style="font:700 11px Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';margin:10px 10px 4px;">Or pick months</div>' +
@@ -10912,11 +10968,11 @@ function renderReturns(force) {
           '<span><span style="display:inline-block;width:14px;height:14px;border:2px solid ' + TEAL + ';border-radius:3px;margin-right:8px;vertical-align:-2px;background:' + (on ? TEAL : 'transparent') + ';"></span>' + lbl(m.month) + '</span>' +
           '<span style="font-size:11px;color:' + MUTED + ';">' + (isMature(m) ? '' : (inLbl[m.values.returns_maturity] || '')) + '</span></div>'; }).join('') + '</div>' +
       '<div style="text-align:right;margin-top:8px;"><button onclick="retTogglePicker(\'' + w + '\')" style="background:var(--sage-deep);color:#fff;border:0;border-radius:8px;padding:7px 16px;font:700 13px Lato;cursor:pointer;">Done</button></div></div>' : '') + '</div>';
-  const picker = mkPicker('m');
+  const picker = CXP.tpBox(mkPicker('m'));
   const openMonths = sel.filter(m => !isMature(m));
   const periodLine = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">' +
-    '<span style="font:700 12px/1 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUTED + ';">Showing</span>' +
-    '<span style="font:700 14px/1 Lato;color:var(--ink);background:#E8EFE6;border-radius:8px;padding:6px 10px;">' + period(sel) + ' orders</span>' +
+    ''+
+    '<span style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);">' + period(sel) + ' orders</span>' +
     (prior.length ? '<span style="font:400 13px/1 Lato;color:' + MUTED + ';">compared with ' + period(prior) + '</span>'
                   : '<span style="font:400 13px/1 Lato;color:' + MUTED + ';">No earlier period to compare yet (returns data starts ' + lbl(start) + ')</span>') +
     (openMonths.length ? '<span style="font:700 12px/1 Lato;color:#8A6A1F;background:#F5EBD8;border-radius:8px;padding:6px 10px;">Includes months still filling in (' + openMonths.map(m => short(m.month) + ' ' + (inLbl[m.values.returns_maturity] || '')).join(', ') + '): figures will rise</span>' : '') + '</div>';
@@ -10932,7 +10988,7 @@ function renderReturns(force) {
   ticks.filter(t => t < maxV).forEach(t => { svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#E1DACE" stroke-dasharray="' + (t ? '3 4' : '0') + '"></line><text x="' + (padL - 6) + '" y="' + (Y(t) + 4) + '" text-anchor="end" style="font:400 11px Lato;fill:#7A756C;">' + (isUsd ? '$' + t / 1000 + 'K' : t * 100 + '%') + '</text>'; });
   if (isUsd) {
     months.forEach((m, i) => { const open = !isMature(m), v = val(m);
-      svg += '<rect x="' + (X(i) - bw * 0.32) + '" y="' + Y(v) + '" width="' + bw * 0.64 + '" height="' + (Y(0) - Y(v)) + '" rx="3" fill="' + (open ? '#BCD5D6' : TEAL) + '"></rect>' +
+      svg += '<rect x="' + (X(i) - bw * 0.32) + '" y="' + Y(v) + '" width="' + bw * 0.64 + '" height="' + (Y(0) - Y(v)) + '" rx="3" fill="' + (open ? '#C9D9C6' : TEAL) + '"></rect>' +
         '<text x="' + X(i) + '" y="' + (Y(v) - 6) + '" text-anchor="middle" style="font:600 11px Lato;fill:' + (open ? '#7A756C' : 'var(--ink)') + ';">' + usd(v).replace('.0K', 'K') + '</text>'; });
   } else {
     const pts = months.map((m, i) => [X(i), Y(val(m))]), fo = months.findIndex(m => !isMature(m));
@@ -10953,7 +11009,7 @@ function renderReturns(force) {
   const reasonRows = reasons.map(r => { const b = RS.shares[r] || 0, a = RP ? (RP.shares[r] || 0) : null, d = a == null ? null : (b - a) * 100;
     return '<div style="display:grid;grid-template-columns:150px 1fr 70px;gap:8px;align-items:center;">' +
       '<div style="font:400 13px/1.2 Lato;color:var(--ink);">' + esc(r) + '</div><div style="display:flex;flex-direction:column;gap:2px;">' +
-      (a == null ? '' : '<div style="height:7px;width:' + (a / maxS * 100).toFixed(1) + '%;background:#CFE0E1;border-radius:3px;"></div>') +
+      (a == null ? '' : '<div style="height:7px;width:' + (a / maxS * 100).toFixed(1) + '%;background:#D6E3D3;border-radius:3px;"></div>') +
       '<div style="height:9px;width:' + (b / maxS * 100).toFixed(1) + '%;background:' + TEAL + ';border-radius:3px;"></div></div>' +
       '<div style="font:600 13px/1 Lato;color:var(--ink);text-align:right;">' + (b * 100).toFixed(0) + '%' + (d == null ? '' : ' <span style="font-size:11px;color:' + MUTED + ';">(' + (d >= 0 ? '+' : '\u2212') + Math.abs(d).toFixed(1) + ')</span>') + '</div></div>'; }).join('');
 
@@ -10964,7 +11020,7 @@ function renderReturns(force) {
     if (ls.length < 6) return '';
     const done = m => m.values.returns_physical_status === 'complete';
     const flagged = m => !!m.values.returns_physical_note;
-    const W2 = 1000, H2 = 210, pl = 40, prr = 14, pt = 18, pb = 34;
+    const W2 = 1000, H2 = 188, pl = 40, prr = 14, pt = 18, pb = 34;
     const vals = ls.map(m => m.values.returns_physical_per_100), mx = Math.max(...vals) * 1.15;
     const X2 = i => pl + i * ((W2 - pl - prr) / (ls.length - 1)), Y2 = v => pt + (1 - v / mx) * (H2 - pt - pb);
     const pts = ls.map((m, i) => [X2(i), Y2(m.values.returns_physical_per_100)]);
@@ -11001,7 +11057,7 @@ function renderReturns(force) {
       yoy = pill((ch > 0 ? '\u25B2 ' : '\u25BC ') + Math.abs(Math.round(ch * 100)) + '% vs ' + lbl(ly.month), ch > 0 ? RED : GREEN, ch > 0 ? '#F6E4E1' : '#E8EFE6'); }
     return '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px;">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">' +
-        '<div><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + TEAL + ';">Long-run trend \u00b7 physical returns per 100 orders</div>' +
+        '<div><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + TEAL + ';">Long-run trend \u00b7 physical returns per 100 orders</div>' +
         '<div style="font:400 12px/1.4 Lato;color:' + MUTED + ';margin-top:3px;">Orders whose products came back to the warehouse, by order month (internal returns sheet). Keep-the-product refunds are not included here.</div></div>' +
         (lc ? '<div style="text-align:right;"><div style="font:400 12px Lato;color:' + MUTED + ';">' + lbl(lc.month) + ' (latest complete)</div><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;"><span style="font:600 26px/1.1 \'Playfair Display\';color:var(--ink);">' + lc.values.returns_physical_per_100.toFixed(2) + '</span>' + yoy + '</div></div>' : '') +
       '</div>' + g +
@@ -11123,7 +11179,7 @@ function renderReturns(force) {
         chg = '<span style="display:inline-block;font:700 12px/1 Lato;border-radius:10px;padding:4px 8px;color:' + (flat ? MUTED : (up ? RED : GREEN)) + ';background:' + (flat ? '#F0EDE7' : (up ? '#F6E4E1' : '#E8EFE6')) + ';">' + (flat ? '\u25B6 flat' : (up ? '\u25B2 ' : '\u25BC ') + ptsTxt(a.bRate, b.bRate)) + '</span>'; } }
     const pill2 = (txt, st) => '<span style="display:inline-block;min-width:58px;text-align:right;padding:3px 8px;border-radius:8px;' + st + '">' + txt + '</span>';
     const bar = '<div style="position:relative;height:22px;display:flex;align-items:center;justify-content:flex-end;">' +
-      '<div style="position:absolute;left:0;top:3px;bottom:3px;width:' + ((a.usd || 0) / maxUsd * 100).toFixed(1) + '%;background:#CFE0E1;border-radius:3px;"></div>' +
+      '<div style="position:absolute;left:0;top:3px;bottom:3px;width:' + ((a.usd || 0) / maxUsd * 100).toFixed(1) + '%;background:#D6E3D3;border-radius:3px;"></div>' +
       '<span style="position:relative;font-weight:700;color:var(--ink);">' + usd(a.usd) + '</span></div>';
     const pk = picks.find(p => p.name === name), edge = pk ? ((pk.risk || pk.tag.indexOf('highest') >= 0) ? RED : TEAL) : 'transparent';
     return '<tr data-p="' + esc(name) + '" onclick="retExpand(this.dataset.p)" style="cursor:pointer;background:' + (open ? '#F3F0EA' : zebra) + ';' + (low ? 'opacity:.5;' : '') + '">' +
@@ -11139,7 +11195,7 @@ function renderReturns(force) {
   const th = t => '<th style="padding:6px 8px;font:700 11px Lato;letter-spacing:.04em;text-transform:uppercase;color:' + MUTED + ';border-bottom:1px solid var(--line);text-align:' + (t[1] || 'left') + ';">' + t[0] + '</th>';
   const thead = '<thead><tr>' + [['Product'], ['Bottle return rate', 'right'], [prior.length ? 'vs ' + period(prior) : 'Change'], ['% of revenue', 'right'], ['$ returned', 'right'], ['Bottles returned', 'right'], ['Returns', 'right']].map(th).join('') + '</tr></thead>';
   const btn = (txt, solid) => '<button onclick="event.stopPropagation();retToggleTable()" style="cursor:pointer;border-radius:10px;padding:9px 18px;font:700 14px/1 Lato;letter-spacing:.02em;' +
-    (solid ? 'background:' + TEAL + ';color:#fff;border:2px solid ' + TEAL + ';box-shadow:0 4px 14px rgba(62,122,126,.25);' : 'background:var(--card);color:' + TEAL + ';border:2px solid ' + TEAL + ';') + '">' + txt + '</button>';
+    (solid ? 'background:' + TEAL + ';color:#fff;border:2px solid ' + TEAL + ';box-shadow:0 4px 14px rgba(95,125,94,.25);' : 'background:var(--card);color:' + TEAL + ';border:2px solid ' + TEAL + ';') + '">' + txt + '</button>';
   const legendRow = '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;font:400 11px Lato;color:' + MUTED + ';margin-top:8px;">' +
         '<span>Shaded vs the all-product average for ' + period(sel) + ' (bottle return rate ' + pct(avgB) + ', % of revenue ' + pct(avgU) + '):</span>' +
         '<span style="background:#F0D5D1;color:#8E2F2F;font-weight:700;padding:2px 6px;border-radius:6px;">50%+ above</span>' +
@@ -11149,7 +11205,7 @@ function renderReturns(force) {
         '<span style="background:#E1EADF;color:#3F5E3E;padding:2px 6px;border-radius:6px;">25%+ below</span>' +
         '<span>\u00b7 Bar = $ returned vs the largest product \u00b7 Grayed rows: fewer than ' + MIN_VOL + ' returns \u00b7 Change in percentage points of the bottle return rate</span></div>';
   const headerBar = '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
-      '<div><div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + TEAL + ';">All products (' + rows.length + ')</div>' +
+      '<div><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + TEAL + ';">All products (' + rows.length + ')</div>' +
       '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">Every product, sorted by revenue returned \u00b7 the cards above show ' + picks.length + ' of ' + rows.length + (S.table ? ' \u00b7 click a product for its monthly trend' : '') + '</div></div>' +
       (S.table ? btn('Hide table \u25B4', false) : '') + '</div>';
   let allTable = '';
@@ -11168,8 +11224,8 @@ function renderReturns(force) {
 
   root.innerHTML =
     '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
-      '<div style="min-width:0;flex:1;"><h1 style="font:500 24px/1 \'Playfair Display\';margin:0;color:' + TEAL + ';">Returns</h1>' +
-      '<div style="font:400 13px/1.4 Lato;color:' + MUTED + ';margin-top:6px;">By the month the order was placed, from ' + lbl(start) + ' orders (the first month fully captured by the AfterShip returns portal). Returns keep arriving for about 90 days after a month ends, so recent months are still filling in. Lower is better.</div>' + periodLine + '</div>' + picker + '</div>' +
+      '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + TEAL + ';">Returns</h1>' +
+      '<div style="font:400 13px/1.4 Lato;color:' + MUTED + ';margin-top:6px;">By order month, from ' + lbl(start) + ' (first month fully in the AfterShip portal). Recent months fill in for about 90 days. Lower is better.</div>' + periodLine + '</div>' + picker + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">' +
       card('Return rate \u00b7 % of orders returned', pct(A.rate), A.returns.toLocaleString() + ' returns', '<div>' + badge(A.rate, P && P.rate, 'rate') + '</div>') +
       card('Revenue returned \u00b7 $ value of returned items', usd(A.usd), pct(A.usdPct) + ' of revenue',
@@ -11179,12 +11235,12 @@ function renderReturns(force) {
     '</div>' +
     '<div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:12px;">' +
       '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + TEAL + ';">By order month</span>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + TEAL + ';">By order month</span>' +
         '<span style="border:1px solid ' + TEAL + ';border-radius:8px;padding:2px;">' + tog('pct', '% of orders') + tog('usd', '$ returned') + '</span></div>' + svg +
         '<div style="font:400 11px Lato;color:' + MUTED + ';margin-top:4px;">Shaded months are your selection. Hollow points and light bars are still filling in.</div></div>' +
       '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;display:flex;flex-direction:column;gap:9px;">' +
-        '<div style="font:700 13px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + TEAL + ';">Why customers return</div>' +
-        '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';">Share of returns with a reason \u00b7 <b style="color:' + TEAL + ';">' + period(sel) + '</b>' + (prior.length ? ' vs <span style="color:#7FAAAD;font-weight:700;">' + period(prior) + '</span> (pts change)' : '') + '</div>' +
+        '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + TEAL + ';">Why customers return</div>' +
+        '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';">Share of returns with a reason \u00b7 <b style="color:' + TEAL + ';">' + period(sel) + '</b>' + (prior.length ? ' vs <span style="color:#9DB89B;font-weight:700;">' + period(prior) + '</span> (pts change)' : '') + '</div>' +
         reasonRows + '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:auto;">A reason was recorded for ' + pct(RS.coverage, 0) + ' of these returns.</div></div>' +
     '</div>' +
     longRun +
@@ -11195,9 +11251,9 @@ function renderReturns(force) {
   if (proot) {
     proot.innerHTML =
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
-        '<div style="min-width:0;flex:1;"><h1 style="font:500 24px/1 \'Playfair Display\';margin:0;color:' + TEAL + ';">Returns \u2013 Product Details</h1>' +
+        '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + TEAL + ';">Returns \u2013 Product Details</h1>' +
         '<div style="font:400 13px/1.4 Lato;color:' + MUTED + ';margin-top:6px;">Which products drive returns: bottle return rate (% of bottles sold) and revenue returned, by order month. The period is shared with the Returns page.</div>' +
-        periodLine + '</div>' + mkPicker('p') + '</div>' +
+        periodLine + '</div>' + CXP.tpBox(mkPicker('p')) + '</div>' +
       (prodCards ? '<div style="display:grid;grid-template-columns:repeat(' + picks.length + ',minmax(0,1fr));gap:12px;">' + prodCards + '</div>' + prodLegend : '') + allTable +
       '<div style="font:400 11px/1.4 Lato;color:' + MUTED + ';margin-top:10px;">Bottle return rate = bottles returned \u00f7 bottles sold on orders placed in the period; revenue returned = value of returned items; Power BI returns model (returns created through AfterShip), from ' + lbl(start) + ' orders. Periods are summed before dividing. Comparisons are with the same number of months immediately before the selection.</div>';
     proot.dataset.key = key;
@@ -11741,6 +11797,25 @@ class Component extends DCLogic {
                x0: X(f.i).toFixed(1), y0: Y(f.v).toFixed(1), x1: X(l.i).toFixed(1), y1: Y(l.v).toFixed(1),
                v0: String(Math.round(f.v)), v1: String(Math.round(l.v)), m0: short(sparkMonths[f.i]), m1: short(sparkMonths[l.i]) };
     })();
+    // The same 13-month sparkline for the other cards, with a dotted marker where the measure changed.
+    const mkSpark = (valOf, fmt, brk, brkLabel) => {
+      const vals = sparkMonths.map(m => { try { return valOf(m); } catch (e) { return null; } });
+      const pts = vals.map((v, i) => ({ v, i })).filter(o => o.v != null && isFinite(o.v));
+      if (pts.length < 2) return { has: false };
+      const lo = Math.min(...pts.map(o => o.v)), hi = Math.max(...pts.map(o => o.v)), span = Math.max(hi - lo, 1e-9) || 1;
+      const X = i => 18 + i * (264 / Math.max(sparkMonths.length - 1, 1)), Y = v => 22 + (hi - v) / span * 66;
+      const f = pts[0], l = pts[pts.length - 1];
+      const short = m => { const p = String(m).split(' '); return p[0].slice(0, 3) + " '" + String(p[1]).slice(-2); };
+      const bi = brk ? sparkMonths.indexOf(brk) : -1;
+      return { has: true, points: pts.map(o => X(o.i).toFixed(1) + ',' + Y(o.v).toFixed(1)).join(' '),
+               x0: X(f.i).toFixed(1), y0: Y(f.v).toFixed(1), x1: X(l.i).toFixed(1), y1: Y(l.v).toFixed(1),
+               v0: fmt(f.v), v1: fmt(l.v), m0: short(sparkMonths[f.i]), m1: short(sparkMonths[l.i]),
+               hasBrk: bi > 0, brkX: bi > 0 ? (X(bi) - 132 / Math.max(sparkMonths.length - 1, 1)).toFixed(1) : '0', brkLabel: brkLabel || '' };
+    };
+    const csatSpark = mkSpark(m => wavg(csatSlaItems([m]).csatItems), v => String(Math.round(v)), 'Sep 2026', 'Survey source changed Sep 2026 (Gorgias)');
+    const slaSpark = mkSpark(m => wavg(csatSlaItems([m]).slaItems), v => Math.round(v) + '%', 'Oct 2026', 'Weighting changed Oct 2026 (verified volumes)');
+    const workloadSparkB = mkSpark(m => humanPer100Of([m]), v => String(Math.round(v)), 'Oct 2026', 'Definition changed Oct 2026 (verified volumes)');
+    const spendSpark = mkSpark(m => rowsByMonth[m] ? allInMonthlyCost(rowsByMonth[m]) || null : null, v => '$' + Math.round(v / 1000) + 'K', 'Sep 2026', 'Platforms changed Sep 2026 (Gorgias)');
     // Plain-English version: "about 1 conversation for every 3 orders", to the nearest half order.
     const ordersPerContact = contactsPer100Exact ? Math.round(100 / contactsPer100Exact * 2) / 2 : null;
     const gorgiasIdx = monthIdx('Sep 2026');
@@ -11915,7 +11990,7 @@ class Component extends DCLogic {
       execPeriodCustomBg: isCustomSel ? 'var(--sage-deep)' : 'transparent', execPeriodCustomColor: isCustomSel ? '#fff' : 'var(--ink)',
       execIsCustomSel: isCustomSel,
       execCustomSummaryLabel: isCustomSel ? 'Custom months (also applied on Contact Center): ' + monthRangeLabel(selMonths) : '',
-      execCustomRowVisibility: isCustomSel ? 'visible' : 'hidden',
+      execCustomRowVisibility: isCustomSel ? 'visible' : 'hidden', execCustomRowDisplay: isCustomSel ? 'flex' : 'none',
       // Cards use a CSS subgrid (top / gauge / detail / footer rows) so each section lines up across all three.
       execIsDetailed1: this.state.execSubMode === 'detailed', execIsDetailed2: this.state.execSubMode === 'detailed',
       execIsDetailed3: this.state.execSubMode === 'detailed', execIsDetailed4: this.state.execSubMode === 'detailed',
@@ -12027,7 +12102,7 @@ class Component extends DCLogic {
         return { hasWorkloadPy: !!lbl, workloadPyLabel: lbl, workloadPyColor: ch == null ? 'var(--muted)' : (ch <= 0 ? 'var(--sage-deep)' : '#AF4848'),
           workloadIcon: ch == null ? '\u2022' : (ch <= 0 ? '\u2193' : '\u2191'), workloadIconBg: ch == null ? 'var(--muted)' : (ch <= 0 ? 'var(--sage-deep)' : '#B9852F') }; })(),
       execHasDefBreak: !!wlCross,
-      workloadSpark,
+      workloadSpark: workloadSparkB.has ? workloadSparkB : workloadSpark, csatSpark, slaSpark, spendSpark,
       hasWlStaff: this.state.execSubMode === 'detailed' && !!wlStaff, wlStaffLabel: wlStaff,
       contactsPer100Label: contactsPer100 == null ? em : String(contactsPer100),
       hasOrdersPerContact: ordersPerContact != null,
@@ -12862,8 +12937,8 @@ class Component extends DCLogic {
     // charts: pink=No Sale, blue=Sale, value label just past the bar end, $ /% axis ticks below.
     const buildMiniPanels = (metricKey, fmt, contextFn) => periodDefs.map(p => {
       const rows = [
-        { subLabel: 'No', has: !!p.no, val: p.no ? p.no[metricKey] : 0, valLabel: p.no ? fmt(p.no[metricKey]) : '—', color: '#F4CCCC', textColor: '#B45F5F', contextLabel: p.no && contextFn ? contextFn(p.no) : '' },
-        { subLabel: 'Yes', has: !!p.sale, val: p.sale ? p.sale[metricKey] : 0, valLabel: p.sale ? fmt(p.sale[metricKey]) : '—', color: '#4472C4', textColor: '#2A4C8C', contextLabel: p.sale && contextFn ? contextFn(p.sale) : '', hasIcon: !!p.icon, icon: p.icon ? p.icon.icon : '', iconColor: p.icon ? p.icon.color : '' },
+        { subLabel: 'No', has: !!p.no, val: p.no ? p.no[metricKey] : 0, valLabel: p.no ? fmt(p.no[metricKey]) : '—', color: '#CFC8BA', textColor: '#7A756C', contextLabel: p.no && contextFn ? contextFn(p.no) : '' },
+        { subLabel: 'Yes', has: !!p.sale, val: p.sale ? p.sale[metricKey] : 0, valLabel: p.sale ? fmt(p.sale[metricKey]) : '—', color: '#5F7D5E', textColor: '#3F5E3E', contextLabel: p.sale && contextFn ? contextFn(p.sale) : '', hasIcon: !!p.icon, icon: p.icon ? p.icon.icon : '', iconColor: p.icon ? p.icon.color : '' },
       ];
       const axisMax = niceAxis(Math.max(...rows.map(r => r.val), 0.001) * 1.15);
       rows.forEach(r => { r.pct = r.has ? Math.max(2, (r.val / axisMax) * 100) : 0; });
@@ -12932,9 +13007,9 @@ class Component extends DCLogic {
       return {
         role: p.role, label: p.label, rows, gridLines, hasIcon: !!p.icon, icon: p.icon ? p.icon.icon : '', iconColor: p.icon ? p.icon.color : '',
         ordersDeltaLabel: fmtDelta(ordersDelta),
-        ordersDeltaColor: ordersDelta != null && ordersDelta >= 0 ? '#8C6A3F' : '#AF4848',
+        ordersDeltaColor: ordersDelta != null && ordersDelta >= 0 ? '#5F7D5E' : '#AF4848',
         aovDeltaLabel: fmtDelta(aovDelta),
-        aovDeltaColor: aovDelta != null && aovDelta >= 0 ? '#1F7A38' : '#AF4848',
+        aovDeltaColor: aovDelta != null && aovDelta >= 0 ? '#5F7D5E' : '#AF4848',
       };
     });
     // On Sale Breakdown — replicates the user's own "Average Revenue Per Day by Campaign" chart:
@@ -12980,7 +13055,7 @@ class Component extends DCLogic {
           baselineConv: nsYear && nsYear.visits ? (nsYear.orders / nsYear.visits) * 100 : null,
           catIcon: cat.icon, catColor: cat.color,
           baselineVal, isCurrentMonth: c.earliestStart.getMonth() === monthIdx && c.earliestStart.getFullYear() === year,
-          yoyArrow: yoy != null ? ((yoy >= 0 ? '▲' : '▼') + (yoy > 100 ? (1 + yoy / 100).toFixed(1) + 'x' : Math.abs(yoy).toFixed(0) + '%') + ' YoY') : '', yoyColor: yoy != null && yoy >= 0 ? '#1F7A38' : '#AF4848',
+          yoyArrow: yoy != null ? ((yoy >= 0 ? '▲' : '▼') + (yoy > 100 ? (1 + yoy / 100).toFixed(1) + 'x' : Math.abs(yoy).toFixed(0) + '%') + ' YoY') : '', yoyColor: yoy != null && yoy >= 0 ? '#5F7D5E' : '#AF4848',
         });
       });
     });
@@ -13011,12 +13086,12 @@ class Component extends DCLogic {
       pct: Math.max(2, (r.val / campaignAxisMax) * 100),
       baselinePct: r.isBaseline ? null : Math.max(0, Math.min(100, (r.baselineVal / campaignAxisMax) * 100)),
       valLabel: '$' + Math.round(r.val).toLocaleString('en-US'),
-      color: r.isBaseline ? 'repeating-linear-gradient(135deg,#F4CCCC,#F4CCCC 6px,#F8DEDE 6px,#F8DEDE 12px)' : '#4472C4',
-      textColor: r.isBaseline ? '#B45F5F' : '#2A4C8C',
+      color: r.isBaseline ? 'repeating-linear-gradient(135deg,#CFC8BA,#CFC8BA 6px,#E1DACE 6px,#E1DACE 12px)' : '#5F7D5E',
+      textColor: r.isBaseline ? '#7A756C' : '#3F5E3E',
       subLabel: r.isBaseline ? '' : (Math.round(r.orders).toLocaleString('en-US') + ' orders'),
       hasConv: !r.isBaseline && r.conversion != null,
       convLabel: r.conversion != null ? 'Conv ' + r.conversion.toFixed(1) + '%' : '',
-      convColor: (r.conversion != null && avgConversion != null && r.conversion > avgConversion * 1.3) ? '#1F7A38' : '#A6A093',
+      convColor: (r.conversion != null && avgConversion != null && r.conversion > avgConversion * 1.3) ? '#5F7D5E' : '#A6A093',
       convWeight: (r.conversion != null && avgConversion != null && r.conversion > avgConversion * 1.3) ? '700' : '400',
       hasMiniStats: !r.isBaseline,
       aovBarPct: !r.isBaseline ? aovScale(r.aov) : 0,
@@ -13029,7 +13104,7 @@ class Component extends DCLogic {
       convValLabel: r.conversion != null ? r.conversion.toFixed(1) + '%' : '—',
       // Above/below that year's No-Sale baseline reads as fill intensity (not an arrow — an arrow
       // there gets confused with the YoY marker elsewhere on this chart).
-      aovBarColor: (r.baselineAov == null || r.aov >= r.baselineAov) ? '#34A853' : '#BFE0CC',
+      aovBarColor: (r.baselineAov == null || r.aov >= r.baselineAov) ? '#8C8578' : '#D8D3C8',
       convBarColor: (r.baselineConv == null || (r.conversion != null && r.conversion >= r.baselineConv)) ? '#8B6FB0' : '#D8CBE8',
       hasYoy: !r.isBaseline && !!r.yoyArrow, yoyArrow: r.yoyArrow || '', yoyColor: r.yoyColor || '',
       highlightBg: r.isCurrentMonth ? '#F5EBD8' : 'transparent', highlightBorder: r.isCurrentMonth ? '#D9BF8C' : 'transparent',
@@ -14337,7 +14412,7 @@ class Component extends DCLogic {
       return generated + (r.rebill || 0) + (r.savedSubsSTS || 0) * (REBILL_AOV_BY_MONTH[r.month] ?? r.aov ?? 0);
     };
     const maxVal = Math.max(...totalCostRows.map(r => Math.max(allInOf(r), revOf(r))), 1) * 1.15;
-    const CHART_TOP = 20, CHART_BOTTOM = 360;
+    const CHART_TOP = 20, CHART_BOTTOM = 520;
     const yFor = (v) => CHART_BOTTOM - (v / maxVal) * (CHART_BOTTOM - CHART_TOP);
     const moneyK = (v) => v >= 999950 ? '$' + (Math.round(v/10000)/100) + 'M' : v >= 1000 ? '$' + (Math.round(v/100)/10).toFixed(1) + 'K' : '$' + Math.round(v);
     const totalCostAxisMultiYear = monthSpansYears(totalCostRows);
@@ -14480,7 +14555,7 @@ class Component extends DCLogic {
     const maxVal = Math.max(...costRows.map(r => Math.max(r.agentCostPerContact || 0, r.aiCostPerContact || 0, r.blendedCostPerContact || 0)), 1) * 1.2;
     // Per-platform chart gets its own scale so Gorgias's allocated cost doesn't flatten Chatty/FlipCX.
     const maxPlat = Math.max(...costRows.map(r => { const p = platformCpc(r); return Math.max(p.chattyCpcR, p.flipCpcR, p.gorgiasCpcR); }), 1) * 1.2;
-    const yFor = (v) => 200 - (v / maxVal) * 170;
+    const yFor = (v) => 460 - (v / maxVal) * 430;
     const LABEL_GAP = 30;
     const costAxisMultiYear = monthSpansYears(costRows);
     const costChartPoints = costRows.map((r, i) => {
@@ -14495,7 +14570,7 @@ class Component extends DCLogic {
       ];
       // Capped short of the axis (200) so a cluster of near-$0 labels (AI/Chatty/FlipCX before
       // launch) never gets pushed down far enough to collide with the month row just below it.
-      const ry = resolveLabelYs(cand, LABEL_GAP, 16, 178);
+      const ry = resolveLabelYs(cand, LABEL_GAP, 16, 438);
       return {
         x, boxX: x - labelBoxW/2, boxW: labelBoxW, labelFontPx, monthFontPx,
         month: axisMonthLabel(r.month, costAxisMultiYear), showMonth: i % monthStep === 0,
