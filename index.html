@@ -5395,6 +5395,20 @@ a:hover{color:var(--ink-deep);}
 
 /* Mobile: stack the two-column report grids and let the page scroll normally instead of
    forcing everything onto one screen — the one-screen-per-section layout is desktop-only. */
+/* Sidebar: never scrolls. Spacing tightens with the window height; low-priority lines drop on short screens. */
+[data-sidebar] { overflow: hidden !important; padding-top: clamp(12px, 3vh, 28px) !important; padding-bottom: clamp(12px, 3vh, 28px) !important; gap: clamp(8px, 2.6vh, 28px) !important; }
+[data-sidebar-nav] { gap: clamp(1px, .5vh, 6px) !important; }
+[data-sidebar-nav] [role="button"] { padding-top: clamp(6px, 1.25vh, 12px) !important; padding-bottom: clamp(6px, 1.25vh, 12px) !important; }
+[data-sidebar-footer] { gap: clamp(3px, .9vh, 10px) !important; padding-top: clamp(8px, 1.8vh, 18px) !important; }
+@media (max-height: 940px) { [data-sb-build], [data-sb-srclabel] { display: none !important; } }
+@media (max-height: 760px) { [data-sb-reset], [data-sb-checked] { display: none !important; } }
+@media (max-height: 680px) { [data-sb-feed] { display: none !important; } [data-sidebar-nav] [role="button"] { font-size: 14px !important; } }
+/* One-screen sections: on short windows the page grows instead of showing scrollbars inside a section. */
+@media (max-height: 860px) and (min-width: 861px) {
+  [data-fit] { height: auto !important; min-height: 100vh; overflow: visible !important; }
+  [data-fit] div[style*="overflow-y:auto"]:not([role="dialog"] *):not([style*="position:absolute"] *) { overflow-y: visible !important; min-height: auto !important; }
+  [data-fit] div[style*="min-height:0"]:not([role="dialog"] *):not([style*="position:absolute"] *) { min-height: auto !important; }
+}
 [data-nav-chev] { transition: background 200ms ease, color 200ms ease; }
 [data-nav-chev]:hover, [data-nav-chev]:focus-visible { background: rgba(255,255,255,.08); color: #EDE6D8 !important; }
 @media (prefers-reduced-motion: reduce) { [data-nav-sub], [data-nav-sub] *, [data-nav-chev] * { transition: none !important; } }
@@ -5548,7 +5562,7 @@ a:hover{color:var(--ink-deep);}
       </div>
     </div>
     <div data-sidebar-spacer="" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;">
-      <button sc-camel-on-click="{{ clearSession }}" style="width:100%;background:transparent;color:#6B6559;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;">Reset Login (Test)</button>
+      <button data-sb-reset="" sc-camel-on-click="{{ clearSession }}" style="width:100%;background:transparent;color:#6B6559;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;">Reset Login (Test)</button>
       <sc-if value="{{ isChrisB }}" hint-placeholder-val="{{ false }}">
         <div>
           <button sc-camel-on-click="{{ toggleReportingTools }}" style="width:100%;background:transparent;color:#B9B2A4;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -5619,17 +5633,17 @@ a:hover{color:var(--ink-deep);}
       </sc-if>
     </div>
     <div data-sidebar-footer="" style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);">
-      <div style="font:400 13px/1.4 'Lato';color:#B9B2A4;">Data source</div>
-      <div style="font:700 13px/1.4 'Lato';color:#EDE6D8;">CX Metrics feed</div>
+      <div data-sb-srclabel="" style="font:400 13px/1.4 'Lato';color:#B9B2A4;">Data source</div>
+      <div data-sb-feed="" style="font:700 13px/1.4 'Lato';color:#EDE6D8;">CX Metrics feed</div>
       <div style="font:400 12px/1.4 'Lato';color:#B9B2A4;">Data as of {{ dataAsOfLabel }}</div>
       <sc-if value="{{ isLoadingLive }}" hint-placeholder-val="{{ false }}">
         <div style="font:400 12px/1.4 'Lato';color:var(--sage);">Checking for updates…</div>
       </sc-if>
       <sc-if value="{{ lastFetchedLabel }}" hint-placeholder-val="{{ false }}">
-        <div style="font:400 12px/1.4 'Lato';color:#8C8578;">Page checked {{ lastFetchedLabel }}</div>
+        <div data-sb-checked="" style="font:400 12px/1.4 'Lato';color:#8C8578;">Page checked {{ lastFetchedLabel }}</div>
       </sc-if>
       <button sc-camel-on-click="{{ refresh }}" style="margin-top:4px;background:var(--sage);color:var(--ink-deep);border:none;border-radius:6px;padding:9px 12px;font:700 13px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;" style-hover="background:#a2c4a1;">Re-load data</button>
-      <div style="font:400 11px/1.4 'Lato';color:#6E6A60;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);">Dashboard build: {{ dashboardBuildDateLabel }}</div>
+      <div data-sb-build="" style="font:400 11px/1.4 'Lato';color:#6E6A60;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);">Dashboard build: {{ dashboardBuildDateLabel }}</div>
     </div>
   </div>
 
@@ -5672,7 +5686,7 @@ a:hover{color:var(--ink-deep);}
   </sc-if>
   <div data-scroll-container="" ref="{{ containerRef }}" sc-camel-on-scroll="{{ onScroll }}" style="flex:1;min-width:0;height:100vh;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;scroll-snap-type:none;">
 
-    <section data-report-section="" ref="{{ ccSectionRef }}" style="height:100vh;overflow-y:auto;padding:24px 40px 20px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;">
+    <section data-report-section="" data-fit="" ref="{{ ccSectionRef }}" style="height:100vh;overflow-y:auto;padding:24px 40px 20px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;">
 
       <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
         <div style="background:#F6E4C7;border:1px solid #D9B36B;border-radius:8px;padding:12px 18px;font:400 14px/1.4 'Lato';color:#6B4E1A;">
@@ -5881,7 +5895,7 @@ a:hover{color:var(--ink-deep);}
         <!-- RIGHT COLUMN -->
         <div style="display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow-y:auto;">
 
-          <div style="flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px 6px;display:flex;flex-direction:column;">
+          <div style="flex:0 1 auto;min-height:220px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px 6px;display:flex;flex-direction:column;">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;justify-content:space-between;">
               <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:nowrap;min-width:0;flex:1;overflow:hidden;">
               <span style="font:700 14px/1.2 'Lato';letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Automation by Channel</span>
@@ -5890,7 +5904,7 @@ a:hover{color:var(--ink-deep);}
               <span role="button" tabindex="0" sc-camel-on-click="{{ toggleChAutomationModal }}" data-expand-btn="1" title="Detailed view" style="cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);border:1.5px solid var(--sage-deep);border-radius:6px;padding:3px 8px;white-space:nowrap;">Detailed view ⤢</span>
             </div>
             <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:1px;">Lines start when each channel's automation went live.</div>
-            <div style="aspect-ratio:800/460;width:100%;margin-top:4px;">
+            <div style="aspect-ratio:800/460;width:100%;min-height:0;flex:0 1 auto;margin-top:4px;">
               <svg sc-camel-view-box="0 0 800 460" sc-camel-preserve-aspect-ratio="xMidYMid meet" style="width:100%;height:100%;font-family:'Lato',sans-serif;">
                 <g stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 6">
                   <line x1="80" y1="20" x2="784" y2="20"></line>
@@ -6038,7 +6052,7 @@ a:hover{color:var(--ink-deep);}
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Email</div>
-                <div style="flex:1;min-width:0;display:flex;height:36px;border-radius:6px;overflow:hidden;position:relative;">
+                <div style="flex:1;min-width:0;display:flex;height:32px;border-radius:6px;overflow:hidden;position:relative;">
 
                   <div style="width:{{ emailAgentPctLabel }}%;background:#B0842A;display:flex;align-items:center;min-width:0;overflow:hidden;">
                     <span data-split-label="agent" data-out-color="#B0842A" style="display:inline;padding:0 10px;color:#fff;font:700 14px/1 'Lato';white-space:nowrap;">{{ emailAgentPctLabel }}% human-handled</span>
@@ -6052,7 +6066,7 @@ a:hover{color:var(--ink-deep);}
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Phone</div>
-                <div style="flex:1;min-width:0;display:flex;height:36px;border-radius:6px;overflow:hidden;">
+                <div style="flex:1;min-width:0;display:flex;height:32px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ voiceAgentPctLabel }}%;background:var(--phone-deep);display:flex;align-items:center;min-width:0;overflow:hidden;">
                     <span data-split-label="agent" data-out-color="#6B4770" style="display:inline;padding:0 10px;color:#fff;font:700 14px/1 'Lato';white-space:nowrap;">{{ voiceAgentPctLabel }}% human-handled</span>
                   </div>
@@ -6065,7 +6079,7 @@ a:hover{color:var(--ink-deep);}
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">Chat</div>
-                <div style="flex:1;min-width:0;display:flex;height:36px;border-radius:6px;overflow:hidden;">
+                <div style="flex:1;min-width:0;display:flex;height:32px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ chatAgentPctLabel }}%;background:#1D271D;display:flex;align-items:center;min-width:0;overflow:hidden;">
                     <span data-split-label="agent" data-out-color="#1D271D" style="display:inline;padding:0 10px;color:#fff;font:700 14px/1 'Lato';white-space:nowrap;">{{ chatAgentPctLabel }}% human-handled</span>
                   </div>
@@ -6078,7 +6092,7 @@ a:hover{color:var(--ink-deep);}
 
               <div data-split-row="" style="display:flex;align-items:center;gap:14px;">
                 <div style="flex-shrink:0;width:48px;font:700 12px/1.1 'Lato';letter-spacing:.04em;text-transform:uppercase;text-align:right;">SMS</div>
-                <div style="flex:1;min-width:0;display:flex;height:36px;border-radius:6px;overflow:hidden;">
+                <div style="flex:1;min-width:0;display:flex;height:32px;border-radius:6px;overflow:hidden;">
                   <div style="width:{{ smsAgentPctLabel }}%;background:#8A3C3A;display:flex;align-items:center;min-width:0;overflow:hidden;">
                     <span data-split-label="agent" data-out-color="#8A3C3A" style="display:inline;padding:0 10px;color:#fff;font:700 14px/1 'Lato';white-space:nowrap;">{{ smsAgentPctLabel }}% human-handled</span>
                   </div>
@@ -6111,7 +6125,7 @@ a:hover{color:var(--ink-deep);}
       <div data-quality-root="" style="display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;"></div>
     </section>
 
-    <section data-report-section="" ref="{{ revSectionRef }}" style="height:100vh;overflow-y:auto;padding:12px 24px 10px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
+    <section data-report-section="" data-fit="" ref="{{ revSectionRef }}" style="height:100vh;overflow-y:auto;padding:12px 24px 10px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
 
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
@@ -6764,7 +6778,7 @@ a:hover{color:var(--ink-deep);}
       <div data-returns-products-root=""></div>
     </section>
 
-    <section data-report-section="" data-screen-label="Platform Cost Detail" ref="{{ platformSectionRef }}" style="height:100vh;overflow-y:auto;padding:10px 24px 6px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
+    <section data-report-section="" data-screen-label="Platform Cost Detail" data-fit="" ref="{{ platformSectionRef }}" style="height:100vh;overflow-y:auto;padding:10px 24px 6px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;border-top:1px solid var(--line);scroll-snap-align:start;scroll-snap-stop:always;">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
           <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Platform Cost Detail</h1>
@@ -7154,7 +7168,7 @@ a:hover{color:var(--ink-deep);}
       <div style="text-align:center;font:400 12px/1.3 'Lato';color:var(--muted);margin-top:2px;">Platform costs from the CX Metrics feed · Split by vendor using invoiced totals: Chatty (chat, through Aug 2026), Gorgias (Email, Chat &amp; SMS from Sep 2026, incl. Helpdesk &amp; SMS fees), FlipCX (phone)</div>
     </section>
 
-    <section data-report-section="" data-screen-label="Cost &amp; ROI" ref="{{ roiSectionRef }}" style="height:100vh;overflow-y:auto;padding:14px 36px 8px;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;">
+    <section data-report-section="" data-screen-label="Cost &amp; ROI" data-fit="" ref="{{ roiSectionRef }}" style="height:100vh;overflow-y:auto;padding:14px 36px 8px;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
           <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Cost &amp; ROI</h1>
