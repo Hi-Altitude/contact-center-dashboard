@@ -10841,8 +10841,9 @@ function renderPhoneSalesPage(force) {
     const TF = { A1: n0f, A2: pcf, A3: pcf, B1: pcf, B2: usd2f, B3: pcf, B4: usd0f };
     const thS = 'font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + MUTED + ';padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;';
     const tag = t => t ? '<div style="font:400 11px/1.2 Lato;color:' + MUTED + ';">' + t + '</div>' : '';
-    const cell = (c, t, extra) => '<td style="' + TD + 'text-align:right;' + (extra || '') + '">' + (c == null ? '<span style="color:#B8B0A1;">—</span>'
-      : '<span style="display:inline-block;vertical-align:top;color:' + MUTED + ';">' + c.v + tag(t) + '</span>' + (c.d ? '<span style="display:inline-block;vertical-align:top;min-width:132px;text-align:right;">' + c.d + '' + '</span>' : '<span style="display:inline-block;min-width:132px;"></span>')) + '</td>';
+    // Value and its gap stacked in one right-aligned block, so each sits directly under its own column header.
+    const cell = (c, t, extra) => '<td style="' + TD + 'text-align:right;vertical-align:top;' + (extra || '') + '">' + (c == null ? '<span style="color:#B8B0A1;">—</span>'
+      : '<div style="color:var(--ink);">' + c.v + '</div>' + (c.d ? '<div style="margin-top:2px;">' + c.d + '</div>' : '') + tag(t)) + '</td>';
     const narrowT = root.clientWidth < 820;
     const vsLab = { prev: 'Phone, ' + prevLab, web: 'Web, ' + periodLab, mix: 'web at phone’s mix' };
     const cmpBody = narrowT
@@ -10862,12 +10863,12 @@ function renderPhoneSalesPage(force) {
         '<th style="' + thS + 'text-align:right;border-left:1px solid var(--line);" title="' + webTip + '">Web, ' + periodLab + '</th>' +
         '<th style="' + thS + 'text-align:right;" title="Web re-weighted to phone’s share of repeat customers">Web at phone’s mix, ' + periodLab + '</th>' +
         '<th style="' + thS + 'text-align:right;border-left:1px solid var(--line);">Phone, last 6 months</th></tr></thead><tbody>' +
-      rowsT.map(r => '<tr><td style="' + TD + '"><span style="display:inline-block;min-width:22px;font:700 11px Lato;color:' + ACC + ';">' + r.n + '</span>' + r.lab + (r.sub ? '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-left:22px;white-space:normal;">' + r.sub + '</div>' : '') + '</td>' +
-          '<td style="' + TD + 'text-align:right;"><b>' + r.now + '</b>' + tag(r.nowTag) + '</td>' +
+      rowsT.map(r => '<tr><td style="' + TD + 'vertical-align:top;"><span style="display:inline-block;min-width:22px;font:700 11px Lato;color:' + ACC + ';">' + r.n + '</span>' + r.lab + (r.sub ? '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-left:22px;white-space:normal;">' + r.sub + '</div>' : '') + '</td>' +
+          '<td style="' + TD + 'text-align:right;vertical-align:top;"><b>' + r.now + '</b>' + tag(r.nowTag) + '</td>' +
           cell(r.prev, r.prevTag) +
-          (r.web == null && r.why ? '<td colspan="2" style="' + TD + 'text-align:center;border-left:1px solid var(--line);color:#B8B0A1;font-size:12px;">' + r.why + '</td>'
+          (r.web == null && r.why ? '<td colspan="2" style="' + TD + 'vertical-align:top;text-align:center;border-left:1px solid var(--line);color:#B8B0A1;font-size:12px;">' + r.why + '</td>'
             : cell(r.web, r.nowTag, 'border-left:1px solid var(--line);') + cell(r.mix, r.nowTag)) +
-          '<td style="' + TD + 'text-align:right;border-left:1px solid var(--line);padding-top:6px;padding-bottom:4px;">' + spark(TR[r.n], TF[r.n]) + '</td></tr>').join('') + '</tbody></table></div>') +
+          '<td style="' + TD + 'text-align:right;vertical-align:top;border-left:1px solid var(--line);padding-top:6px;padding-bottom:4px;">' + spark(TR[r.n], TF[r.n]) + '</td></tr>').join('') + '</tbody></table></div>') +
       '<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px 0;font:400 11px/1.4 Lato;color:' + MUTED + ';">' +
         (cur.webAov != null ? '<div><b>Web at phone’s mix</b> = web adjusted to phone’s customer mix (' + Math.round(cur.pRep * 100) + '% repeat buyers vs ' + Math.round(cur.wRep * 100) + '% on web), so the comparison is fair.</div>' : '') +
                 '<div>¹ Web conversion counts site visitors, not callers. ² Web uses an automatic offer after checkout; phone depends on the agent asking. ³ Latest month with a full 90 days of data' + (v90m ? ' (' + mLab(v90m) + ' orders)' : '') + ', whichever months you pick.</div></div></div>';
