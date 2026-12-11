@@ -9873,6 +9873,7 @@ function feedToRows(feed) {
       month: formatMonthLabel(m.month),
       emailVol: z(v.email_sent), emailAuto: pct(v.email_automation_rate), // Gorgias overall-automation-rate, as pulled
       voiceVol: z(v.voice_calls_answered_total), voiceAuto: pct(v.flip_automation_rate),
+      voiceAgentVol: nul(v.voice_calls_answered), // calls an agent answered: the only phone calls Dialpad surveys
       chatVol: z(v.chat_created), chatAuto: pct(v.chat_automation_rate), chatAutoResolved: nul(v.chat_ai_automated),
       smsVol: z(v.sms_conversations), smsAuto: pct(v.sms_automation_rate), // Gorgias overall-automation-rate, as pulled
       phoneOrders: z(v.phone_new_revenue), rebill: z(v.phone_rebill_revenue), chatOrders: z(v.chat_sales_revenue),
@@ -10318,9 +10319,9 @@ function renderQualityPage(force) {
   // Each is a function of a month list, so the page can show the selected period, the same-length period just before
   // it, and a 13-month trend with one definition.
   const allM = (feed.months || []).map(r => r.month).sort();
-  const chans = [['phone', 'Phone', 'voice_csat', 'voice_calls_answered_total'], ['email', 'Email', 'email_csat', 'email_sent'], ['chat', 'Chat', 'chat_csat', 'chat_created']];
+  const chans = [['phone', 'Phone', 'voice_csat', 'voice_calls_answered'], ['email', 'Email', 'email_csat', 'email_sent'], ['chat', 'Chat', 'chat_csat', 'chat_created']];
   const wavgM = (ms, k, wk) => { let s = 0, w = 0; ms.forEach(m => { const v = num((mv[m] || {})[k]), ww = num((mv[m] || {})[wk]); if (v != null && ww) { s += v * ww; w += ww; } }); return w ? s / w : null; };
-  const csatOf = ms => { let s = 0, w = 0; chans.forEach(([k, l, ck, vk]) => ms.forEach(m => { const v = num((mv[m] || {})[ck]), ww = num((mv[m] || {})[vk]); if (v != null && ww) { s += v * 20 * ww; w += ww; } })); return w ? s / w : null; };
+  const csatOf = ms => { let s = 0, w = 0; chans.forEach(([k, l, ck, vk]) => ms.forEach(m => { const x = mv[m] || {}, v = num(x[ck]), ww = num(x[vk]) != null ? num(x[vk]) : (k === 'phone' ? num(x.voice_calls_answered_total) : null); if (v != null && ww) { s += v * 20 * ww; w += ww; } })); return w ? s / w : null; };
   // Blended workload automation: summed counts before dividing (verified months only; legacy months as recorded).
   const autoOf = ms => { let a = 0, w = 0, legacy = false; ms.forEach(m => { const v = mv[m] || {}; if (v.verified_v === 1) { if (num(v.contacts_ai) != null && num(v.contacts_total)) { a += num(v.contacts_ai); w += num(v.contacts_total); } } else legacy = true; });
     return legacy ? wavgM(ms, 'automation_rate_omni', 'contacts_total') : (w ? a / w : null); };
@@ -10407,25 +10408,43 @@ function renderQualityPage(force) {
   const scaleLo = 70, scaleHi = 100, pos = v => Math.max(0, Math.min(100, (v - scaleLo) / (scaleHi - scaleLo) * 100));
   const csatChans = [['email', 'Email'], ['chat', 'Chat'], ['sms', 'SMS']].map(([k, l]) => ({ k, l, a: csat(k, 'ai'), h: csat(k, 'human') })).filter(x => x.a || x.h);
   const noSurvey = [['email', 'Email'], ['chat', 'Chat'], ['sms', 'SMS']].filter(([k]) => !csatChans.some(x => x.k === k)).map(([k, l]) => l);
-  const bar = (x, col, label) => '<div style="display:grid;grid-template-columns:96px minmax(0,1fr) 120px;gap:10px;align-items:center;">' +
+  const bar = (x, col, label) => '<div style="display:grid;grid-template-columns:104px minmax(0,1fr) 128px;gap:10px;align-items:center;">' +
     '<span style="font:700 12px Lato;color:' + col + ';">' + label + '</span>' +
-    '<div style="position:relative;height:22px;background:#F0EBE2;border-radius:5px;overflow:visible;">' +
-      (x ? '<div style="width:' + pos(x.v).toFixed(1) + '%;height:100%;background:' + col + ';border-radius:5px;"></div>' : '') +
+    '<div style="position:relative;height:18px;background:#F0EBE2;border-radius:5px;overflow:visible;">' +
+      (x ? '<div style="width:' + pos(x.v).toFixed(1) + '%;height:100%;background:' + (x.est ? 'repeating-linear-gradient(135deg,' + col + ' 0 6px,color-mix(in srgb,' + col + ' 55%,#fff) 6px 9px)' : col) + ';border-radius:5px;"></div>' : '') +
       '<div title="Goal ' + goal + '" style="position:absolute;left:' + pos(goal) + '%;top:-3px;bottom:-3px;width:2px;background:var(--ink);"></div>' +
       (bench != null ? '<div title="Industry median ' + bench + '" style="position:absolute;left:' + pos(bench) + '%;top:-3px;bottom:-3px;width:0;border-left:2px dashed #6B7F96;"></div>' : '') + '</div>' +
-    '<span style="font:700 15px Lato;color:var(--ink);text-align:right;">' + (x ? x.v.toFixed(1) : '—') + ' <span style="font:400 11px Lato;color:var(--muted);">' + (x ? CXP.n0(x.n) : '0') + ' surveys</span></span></div>';
-  const csatPanel = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;">' +
-    '<div>' + H14('CSAT: AI-involved vs people only') + '<div style="font:400 12px/1.35 Lato;color:var(--muted);margin-top:3px;">AI-involved = the AI replied, including tickets a person finished. Phone has no AI split (FlipCX doesn’t survey).</div></div>' +
+    '<span style="font:700 15px Lato;color:var(--ink);text-align:right;">' + (x ? x.v.toFixed(1) : '—') + ' <span style="font:400 11px Lato;color:var(--muted);">' + (x && x.subLabel != null ? x.subLabel : (x ? CXP.n0(x.n) : '0') + ' surveys') + '</span></span></div>';
+  // ---- Phone: FlipCX's AI-estimated CSAT for the calls Flip resolved and for agent calls (same method, so comparable),
+  // plus Dialpad's customer survey of agent calls as a reference. Flip's estimate never enters the headline CSAT.
+  const fq = {}; (((feed.flip_quality || {}).months) || []).forEach(r => { fq[r.month] = r; });
+  const fqAvg = (k, wk) => { let t = 0, w = 0, n = 0; sel.forEach(m => { const r = fq[m]; if (!r || r[k] == null) return; const ww = num(r[wk]) || 1; t += r[k] * ww; w += ww; n += num(r[wk]) || 0; }); return w ? { v: t / w * 20, n } : null; };
+  const phFlip = fqAvg('flip_ai_csat', 'flip_calls'), phAgentEst = fqAvg('agent_ai_csat', 'escalated_calls');
+  const phSurvV = wavg('voice_csat', 'voice_calls_answered'), phSurvN = sumF('voice_csat_responses');
+  const phSurvey = phSurvV == null ? null : { v: phSurvV * 20, n: phSurvN || 0 };
+  const phoneBlock = (phFlip || phAgentEst || phSurvey) ? (() => {
+    const gap = phFlip && phAgentEst ? phFlip.v - phAgentEst.v : null;
+    const calls = n => n ? CXP.n0(n) + ' calls' : '';
+    return '<div style="flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px 0;border-top:1px solid #EFEAE0;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font:700 13px Lato;letter-spacing:.06em;text-transform:uppercase;">Phone</span>' +
+      '<span style="font:700 12px Lato;color:' + CXP.MUTED + ';">' + (gap == null ? '' : (Math.abs(gap) < 0.05 ? 'Flip = agents' : 'Flip ' + (gap > 0 ? '+' : '−') + Math.abs(gap).toFixed(1) + ' pts vs agents') + ' (both AI-estimated)') + '</span></div>' +
+      ((phFlip || phAgentEst) ? bar(phFlip && Object.assign({ est: true, subLabel: calls(phFlip.n) }, phFlip), 'var(--ai)', 'Flip (AI est.)') +
+      bar(phAgentEst && Object.assign({ est: true, subLabel: calls(phAgentEst.n) }, phAgentEst), 'var(--human)', 'Agents (AI est.)')
+      : '<div style="font:italic 400 12px/1.3 Lato;color:var(--muted);">FlipCX’s AI estimate for ' + CXP.span(sel) + ' isn’t loaded yet; it comes in with the FlipCX pull.</div>') +
+      bar(phSurvey && Object.assign({ subLabel: (phSurvey.n ? CXP.n0(phSurvey.n) + ' ' : '') + 'surveys' }, phSurvey), 'var(--human)', 'Agents (survey)') + '</div>';
+  })() : '';
+  const csatPanel = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;display:flex;flex-direction:column;gap:6px;min-width:0;">' +
+    '<div>' + H14('CSAT: AI-involved vs people only') + '<div style="font:400 12px/1.35 Lato;color:var(--muted);margin-top:3px;">Solid = customer surveys; AI-involved = the AI replied, incl. tickets a person finished. Striped = FlipCX’s AI estimate, because calls Flip resolves aren’t surveyed.</div></div>' + phoneBlock +
     csatChans.map(x => {
       const enough = x.a && x.h && x.a.n >= SQ_MIN_SURVEYS && x.h.n >= SQ_MIN_SURVEYS, gap = enough ? x.a.v - x.h.v : null;
-      return '<div style="flex:1 1 0;max-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px 0;border-top:1px solid #EFEAE0;">' +
+      return '<div style="flex:1 1 0;max-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px 0;border-top:1px solid #EFEAE0;">' +
         '<div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font:700 13px Lato;letter-spacing:.06em;text-transform:uppercase;">' + x.l + '</span>' +
         '<span style="font:700 12px Lato;color:' + (gap == null ? '#A0742B' : CXP.MUTED) + ';">' + (gap == null ? (x.a && x.h ? 'too few surveys to compare' : '') : (Math.abs(gap) < 0.05 ? 'AI = people' : 'AI ' + (gap > 0 ? '+' : '−') + Math.abs(gap).toFixed(1) + ' pts vs people')) + '</span></div>' +
         bar(x.a, 'var(--ai)', 'AI-involved') + bar(x.h, 'var(--human)', 'People only') + '</div>';
     }).join('') +
     '<div style="display:flex;gap:16px;flex-wrap:wrap;font:400 11px Lato;color:var(--muted);margin-top:auto;"><span><span style="display:inline-block;width:2px;height:10px;background:var(--ink);vertical-align:-1px;margin-right:5px;"></span>Goal ' + goal + '</span>' +
     (bench != null ? '<span><span style="display:inline-block;width:0;height:10px;border-left:2px dashed #6B7F96;vertical-align:-1px;margin-right:5px;"></span>Industry median ' + bench + '</span>' : '') +
-    '<span>CSAT score out of 100, scale ' + scaleLo + '–' + scaleHi + '</span>' + (noSurvey.length ? '<span>No surveys: ' + noSurvey.join(', ') + '</span>' : '') + '</div></div>';
+    '<span>CSAT score out of 100, scale ' + scaleLo + '–' + scaleHi + '</span>' + (phoneBlock ? '<span><span style="display:inline-block;width:14px;height:9px;vertical-align:-1px;margin-right:5px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--muted) 0 3px,#fff 3px 5px);"></span>AI estimate (FlipCX), not a survey</span>' : '') + (noSurvey.length ? '<span>No surveys: ' + noSurvey.join(', ') + '</span>' : '') + '</div></div>';
   // ---- after the AI hands off, by channel: share handed to a person, and how long the person took to reply ----
   const hoPriorOk = prior.length && prior.every(m => m >= SQ_FIRST_FULL);
   const handoverMs = (ch, ms) => { let c = 0, h = 0; ms.forEach(m => { const x = (qby[m] || {})[ch] || {}; c += num(x.ai_covered) || 0; h += num(x.ai_handovers) || 0; }); return c ? { v: h / c, c, h } : null; };
@@ -11714,7 +11733,8 @@ class Component extends DCLogic {
     months.forEach(m => {
       const sc = scByMonth[m], row = rowsByMonth[m];
       if (!sc) return;
-      csatItems.push({ value: sc.phoneCsat != null ? sc.phoneCsat / 5 * 100 : null, weight: row ? row.voiceVol : 0, ch: 'phone' });
+      // Phone CSAT is a Dialpad survey of agent-answered calls only, so it is weighted by those calls (not by calls Flip resolved).
+      csatItems.push({ value: sc.phoneCsat != null ? sc.phoneCsat / 5 * 100 : null, weight: row ? (row.voiceAgentVol != null ? row.voiceAgentVol : row.voiceVol) : 0, ch: 'phone' });
       csatItems.push({ value: normCsat100(sc.emailCsat), weight: row ? row.emailVol : 0, ch: 'email' });
       if (sc.chatCsat != null) csatItems.push({ value: normCsat100(sc.chatCsat), weight: row ? row.chatVol : 0, ch: 'chat' });
       if (sc.smsCsat != null) csatItems.push({ value: normCsat100(sc.smsCsat), weight: row ? row.smsVol : 0, ch: 'sms' });
