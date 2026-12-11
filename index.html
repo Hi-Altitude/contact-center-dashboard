@@ -10535,9 +10535,9 @@ function psFunnelDetail() {
   const u0 = x => x == null ? '—' : '$' + Math.round(x).toLocaleString('en-US');
   const rows = (FN.months || []).filter(r => r.month >= '2025-04').sort((a, b) => (a.month < b.month ? 1 : -1)).map(r => {
     const v = mv[r.month] || {}, orders = num(v.phone_new_orders);
-    const f = r.flip && r.flip.purchase, pc_ = f ? f.calls : r.purchase_calls, pa_ = f ? (f.automated || 0) : (r.purchase_automated || 0);
+    const f = r.month >= '2026-06' && r.flip && r.flip.purchase, pc_ = f ? f.calls : r.purchase_calls, pa_ = f ? (f.automated || 0) : (r.purchase_automated || 0);
     const flipRes = pc_ ? pa_ / pc_ : null, reach = f ? f.escalated - (f.flip_abandon || 0) - (f.agent_abandon || 0) : null;
-    const preC = r.flip && r.flip.pre_purchase ? r.flip.pre_purchase.calls : r.pre_purchase_calls;
+    const preC = r.month >= '2026-06' && r.flip && r.flip.pre_purchase ? r.flip.pre_purchase.calls : r.pre_purchase_calls;
     const connected = orders != null && num(v.phone_conversion_rate) ? orders / num(v.phone_conversion_rate) : null;
     const attach = r.month >= (FN.addons_from || '9999') && orders && r.addon_orders != null ? r.addon_orders / orders : null;
     const V = r.value90, per90 = V && V.orders ? V.revenue_90d / V.orders : null, perUp = V && V.orders ? V.upfront_revenue / V.orders : null;
@@ -10635,12 +10635,16 @@ function renderPhoneSalesPage(force) {
   // purchase-intent calls would overstate it (Sep 2026 came out above 100%). Own month filter (only months with funnel
   // data); several months are summed before dividing, like every other section.
   const FN = feed.phone_funnel || { months: [] };
-  const fnMonths = (FN.months || []).filter(r => r.purchase_calls != null || (r.flip && r.flip.purchase)).map(r => r.month).sort();
+  const fnMonths = (FN.months || []).filter(r => r.purchase_calls != null || (r.flip && r.flip.purchase && r.month >= '2026-06')).map(r => r.month).sort();
   // Purchase-intent routing per month. Preferred: the FlipCX console read with the Intent filter (task step r), which has
   // abandons; reached a rep = escalated - Flip abandon - agent abandon (all calls, Sep 2026: 2,362 vs Dialpad answered 2,369).
   // Fallback: the intents table (calls and automated only; no reached-a-rep).
+  // FlipCX funnel readings before Jun 2026 are unreliable (intent names differed, so the purchase filter missed calls;
+  // Apr 2026 reads 48 purchase calls vs ~400 in other months, and Flip hang-ups read 0 in Apr-May). Not shown.
+  const FLIP_FUNNEL_FROM = '2026-06';
   const fxRoute = r => {
-    const f = r.flip && r.flip.purchase, pp = r.flip && r.flip.pre_purchase;
+    const ok = r.month >= FLIP_FUNNEL_FROM;
+    const f = ok && r.flip && r.flip.purchase, pp = ok && r.flip && r.flip.pre_purchase;
     if (f) { const fa = f.flip_abandon || 0, qa = f.agent_abandon || 0;
       return { calls: f.calls, auto: f.automated || 0, pre: pp ? pp.calls : r.pre_purchase_calls, flipHang: fa, queueHang: qa,
                afterHrs: f.escalated_business_hours != null ? Math.max(0, f.escalated - fa - f.escalated_business_hours) : null,
@@ -10838,7 +10842,7 @@ function renderPhoneSalesPage(force) {
     const thS = 'font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + MUTED + ';padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;';
     const tag = t => t ? '<div style="font:400 11px/1.2 Lato;color:' + MUTED + ';">' + t + '</div>' : '';
     const cell = (c, t, extra) => '<td style="' + TD + 'text-align:right;' + (extra || '') + '">' + (c == null ? '<span style="color:#B8B0A1;">—</span>'
-      : '<span style="display:inline-block;vertical-align:top;color:' + MUTED + ';">' + c.v + tag(t) + '</span>' + (c.d ? '<span style="display:inline-block;vertical-align:top;min-width:132px;text-align:right;">' + c.d + (c.w ? '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-top:2px;">web: ' + c.w.replace(/color:[^;]+;/, 'color:#8C8578;') + '</div>' : '') + '</span>' : '<span style="display:inline-block;min-width:132px;"></span>')) + '</td>';
+      : '<span style="display:inline-block;vertical-align:top;color:' + MUTED + ';">' + c.v + tag(t) + '</span>' + (c.d ? '<span style="display:inline-block;vertical-align:top;min-width:132px;text-align:right;">' + c.d + '' + '</span>' : '<span style="display:inline-block;min-width:132px;"></span>')) + '</td>';
     const narrowT = root.clientWidth < 820;
     const vsLab = { prev: 'Phone, ' + prevLab, web: 'Web, ' + periodLab, mix: 'web at phone’s mix' };
     const cmpBody = narrowT
@@ -10865,9 +10869,8 @@ function renderPhoneSalesPage(force) {
             : cell(r.web, r.nowTag, 'border-left:1px solid var(--line);') + cell(r.mix, r.nowTag)) +
           '<td style="' + TD + 'text-align:right;border-left:1px solid var(--line);padding-top:6px;padding-bottom:4px;">' + spark(TR[r.n], TF[r.n]) + '</td></tr>').join('') + '</tbody></table></div>') +
       '<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px 0;font:400 11px/1.4 Lato;color:' + MUTED + ';">' +
-        (cur.webAov != null ? '<div>' + Math.round(cur.pRep * 100) + '% of phone orders come from repeat customers vs ' + Math.round(cur.wRep * 100) + '% on web, and repeat customers spend more. “Web at phone’s mix” re-weights web to phone’s mix, so phone vs web compares like with like.</div>' : '') +
-                '<div>¹ Web conversion divides orders by site visits; callers have already picked up the phone. ² Web’s add-on is a one-click offer after checkout; phone relies on the agent asking' + (cur.webAttachMix != null && Math.abs(cur.webAttachMix - cur.webAttach) < 0.01 ? '. Matching phone’s customer mix barely moves web’s rate, so the gap isn’t about who is buying' : '') + '. ³ ' +
-        (v90s ? 'By customer type: new phone ' + usd0(v90s.pn) + ' vs web ' + usd0(v90s.wn) + '; repeat phone ' + usd0(v90s.pr) + ' vs web ' + usd0(v90s.wr) + ' (' + n0(v90s.nPn + v90s.nPr) + ' phone orders). ' : '') + '90-day value needs orders that have had a full 90 days, so that row uses the latest such month (' + (v90m ? 'orders placed in ' + mLab(v90m) + ' vs ' + (v90p ? mLab(v90p) : '—') : '') + ') whatever the month filter.</div></div></div>';
+        (cur.webAov != null ? '<div><b>Web at phone’s mix</b> = web adjusted to phone’s customer mix (' + Math.round(cur.pRep * 100) + '% repeat buyers vs ' + Math.round(cur.wRep * 100) + '% on web), so the comparison is fair.</div>' : '') +
+                '<div>¹ Web conversion counts site visitors, not callers. ² Web uses an automatic offer after checkout; phone depends on the agent asking. ³ Latest month with a full 90 days of data' + (v90m ? ' (' + mLab(v90m) + ' orders)' : '') + ', whichever months you pick.</div></div></div>';
     // ---- Phone vs the whole business: how much each moved since the first month, on one scale ----
     // Phone vs web, by month. The comparison line is web at phone's customer mix when it exists (a fair fight:
     // phone sells mostly to repeat customers, who spend more), otherwise raw web.
@@ -10938,7 +10941,7 @@ function renderPhoneSalesPage(force) {
     const ptsf = v => (v * 100).toFixed(1) + ' pts';
     const bizCharts = [bizChart(TR.B2, 'Upfront AOV', usd0f, false, usd0f), bizChart(TR.B3, 'Add-on rate', pcf, true, ptsf), bizChart(TR.B4, '90-day value per order', usd0f, false, usd0f)].filter(Boolean);
     const bizPanel = bizCharts.length ? '<div data-ps-biz="" style="display:flex;flex-direction:column;gap:6px;">' +
-      '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">Phone or the whole business? <span style="font-weight:400;text-transform:none;letter-spacing:0;">Phone vs web by month. *Web is re-weighted to phone’s customer mix (mostly repeat buyers), so a phone lead is earned, not just who calls. Lines moving together = the whole business; one line moving on its own = phone. The 90-day chart is by the month the orders were placed.</span></div>' +
+      '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">Phone or the whole business? <span style="font-weight:400;text-transform:none;letter-spacing:0;"><span style="color:' + PHD + ';font-weight:700;">━ Phone</span> vs <span style="color:#8C8578;font-weight:700;">┅ Web*</span> by month. Lines moving together = the whole business; a gap = phone. <span style="opacity:.8;">*adjusted to phone’s customer mix</span></span></div>' +
       '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'repeat(' + bizCharts.length + ',minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;">' + bizCharts.join('') + '</div></div>' : '';
     const steps = null;
     // Month filter: the same "Filter months" control as the other pages, listing only months that have funnel data.
@@ -10953,7 +10956,7 @@ function renderPhoneSalesPage(force) {
           return '<div onclick="psFunnelMonth(\'' + m + '\')" style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;cursor:pointer;font:400 14px Lato;">' +
             '<span><span style="display:inline-block;width:14px;height:14px;border:2px solid ' + ACC + ';border-radius:3px;margin-right:8px;vertical-align:-2px;background:' + (on ? ACC : 'transparent') + ';"></span>' + mLab(m) + '</span>' +
             '<span style="font-size:11px;color:' + MUTED + ';">' + (closed.indexOf(m) >= 0 ? '' : 'orders not closed') + '</span></div>'; }).join('') +
-        '<div style="font:400 11px/1.35 Lato;color:' + MUTED + ';margin:8px 10px 0;">Funnel data starts ' + mLab(fnMonths[0]) + ' (FlipCX call reasons by month).</div>' +
+        '<div style="font:400 11px/1.35 Lato;color:' + MUTED + ';margin:8px 10px 0;">Funnel data starts ' + mLab(fnMonths[0]) + ' (FlipCX call reasons by month). Earlier FlipCX months are left out: Flip used different intent names, so they undercount purchase calls.</div>' +
         '<div style="text-align:right;margin-top:8px;"><button onclick="psFunnelPicker()" style="background:' + ACC + ';color:#fff;border:0;border-radius:8px;padding:7px 16px;font:700 13px Lato;cursor:pointer;">Done</button></div></div>' : '') + '</div>';
     const wide = root.clientWidth > 1100;
     funnelHtml = '<div data-ps-funnel="" style="display:flex;flex-direction:column;gap:8px;">' +
