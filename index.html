@@ -10662,68 +10662,150 @@ function renderPhoneSalesPage(force) {
     const periodLab = FMs.length === 1 ? mLab(FMs[0]) : (FMs[0].slice(0, 4) === FMs[FMs.length - 1].slice(0, 4)
       ? MN[+FMs[0].slice(5) - 1] + '–' + MN[+FMs[FMs.length - 1].slice(5) - 1] + ' ' + FMs[0].slice(0, 4)
       : mLab(FMs[0]) + ' – ' + mLab(FMs[FMs.length - 1]));
-    const sum = f => FMs.reduce((a, m) => a + (f(m) || 0), 0);
-    const allHave = f => FMs.every(m => f(m) != null);
-    const RT = {}; FMs.forEach(m => RT[m] = fxRoute(fnRow(m)));
-    const purchase = sum(m => RT[m].calls), auto = sum(m => RT[m].auto), pre = sum(m => RT[m].pre);
-    const reachAll = FMs.every(m => RT[m].reached != null);
-    const reached = reachAll ? sum(m => RT[m].reached) : null, flipHangP = sum(m => RT[m].flipHang), queueHangP = sum(m => RT[m].queueHang);
-    const afterHrsP = sum(m => RT[m].afterHrs), reachMissing = FMs.filter(m => RT[m].reached == null);
-    const intents = sum(m => fnRow(m).intent_calls);
-    const callsF = m => numv((mv[m] || {}).flip_calls_total), hangF = m => numv((mv[m] || {}).flip_abandoned);
+    // Every metric for a set of months, so the selected period and the prior period are computed the same way.
     const ordF = m => numv((mv[m] || {}).phone_new_orders), revF = m => numv((mv[m] || {}).phone_new_revenue), convF = m => numv((mv[m] || {}).phone_conversion_rate);
-    const calls = allHave(callsF) ? sum(callsF) : null, aiHang = allHave(hangF) ? sum(hangF) : null;
-    const ordMonths = FMs.filter(m => ordF(m) != null);
-    const orders = ordMonths.length ? ordMonths.reduce((a, m) => a + ordF(m), 0) : null;
-    const rev = ordMonths.length ? ordMonths.reduce((a, m) => a + (revF(m) || 0), 0) : null;
-    const connected = ordMonths.reduce((a, m) => a + (convF(m) ? ordF(m) / convF(m) : 0), 0);
-    const conv = connected ? orders / connected : null, aov = orders ? rev / orders : null;
-    const missingOrd = FMs.filter(m => ordF(m) == null);
-    const adM = FMs.filter(m => m >= (FN.addons_from || '9999') && fnRow(m).addon_orders != null);
-    const adOrders = adM.reduce((a, m) => a + fnRow(m).addon_orders, 0), adRev = adM.reduce((a, m) => a + (fnRow(m).addon_revenue || 0), 0);
-    const adBase = adM.filter(m => ordF(m) != null).reduce((a, m) => a + ordF(m), 0);
-    const adBaseOrders = adM.filter(m => ordF(m) != null).reduce((a, m) => a + fnRow(m).addon_orders, 0);
-    const attach = adBase ? adBaseOrders / adBase : null;
+    const callsF = m => numv((mv[m] || {}).flip_calls_total), hangF = m => numv((mv[m] || {}).flip_abandoned);
+    const SEGK = ['phone_new', 'phone_repeat', 'web_new', 'web_repeat'];
+    const calc = Ms => {
+      const S1 = f => Ms.reduce((a, m) => a + (f(m) || 0), 0), all = f => Ms.length > 0 && Ms.every(m => f(m) != null);
+      const R = {}; Ms.forEach(m => R[m] = fxRoute(fnRow(m)));
+      const o = { n: Ms.length };
+      o.purchase = all(m => R[m].calls) ? S1(m => R[m].calls) : null;
+      o.auto = S1(m => R[m].auto); o.pre = S1(m => R[m].pre);
+      o.reached = all(m => R[m].reached) ? S1(m => R[m].reached) : null;
+      o.flipHang = S1(m => R[m].flipHang); o.queueHang = S1(m => R[m].queueHang); o.afterHrs = S1(m => R[m].afterHrs);
+      o.reachMissing = Ms.filter(m => R[m].reached == null);
+      o.intents = S1(m => fnRow(m).intent_calls);
+      o.calls = all(callsF) ? S1(callsF) : null; o.aiHang = all(hangF) ? S1(hangF) : null;
+      const om = Ms.filter(m => ordF(m) != null);
+      o.ordMonths = om; o.missingOrd = Ms.filter(m => ordF(m) == null);
+      o.orders = om.length ? om.reduce((a, m) => a + ordF(m), 0) : null;
+      o.rev = om.length ? om.reduce((a, m) => a + (revF(m) || 0), 0) : null;
+      o.connected = om.reduce((a, m) => a + (convF(m) ? ordF(m) / convF(m) : 0), 0);
+      o.conv = o.connected && o.orders != null ? o.orders / o.connected : null;
+      o.adM = Ms.filter(m => m >= (FN.addons_from || '9999') && fnRow(m).addon_orders != null);
+      o.adOrders = o.adM.reduce((a, m) => a + fnRow(m).addon_orders, 0); o.adRev = o.adM.reduce((a, m) => a + (fnRow(m).addon_revenue || 0), 0);
+      const adB = o.adM.filter(m => ordF(m) != null);
+      o.adBaseOrders = adB.reduce((a, m) => a + fnRow(m).addon_orders, 0);
+      const adBase = adB.reduce((a, m) => a + ordF(m), 0);
+      o.attach = adBase && o.adM.length === Ms.length ? o.adBaseOrders / adBase : null;
+      // New orders by channel x new/repeat customer (Power BI, same definition for phone and web).
+      const segOk = Ms.length > 0 && Ms.every(m => { const g = fnRow(m).orders_by_segment; return g && SEGK.every(k => g[k] && g[k].orders); });
+      if (segOk) {
+        const G = {}; SEGK.forEach(k => G[k] = { o: S1(m => fnRow(m).orders_by_segment[k].orders), u: S1(m => fnRow(m).orders_by_segment[k].upfront_revenue) });
+        const pO = G.phone_new.o + G.phone_repeat.o, wO = G.web_new.o + G.web_repeat.o;
+        o.aov = (G.phone_new.u + G.phone_repeat.u) / pO; o.webAov = (G.web_new.u + G.web_repeat.u) / wO;
+        o.pRep = G.phone_repeat.o / pO; o.wRep = G.web_repeat.o / wO;
+        o.webAovMix = (G.web_new.u / G.web_new.o) * (1 - o.pRep) + (G.web_repeat.u / G.web_repeat.o) * o.pRep;
+        o.aovSeg = { pn: G.phone_new.u / G.phone_new.o, pr: G.phone_repeat.u / G.phone_repeat.o, wn: G.web_new.u / G.web_new.o, wr: G.web_repeat.u / G.web_repeat.o };
+        o.webOrders = wO;
+        o.webAttach = Ms.every(m => fnRow(m).web_addon_orders != null) ? S1(m => fnRow(m).web_addon_orders) / wO : null;
+      } else { o.aov = o.orders ? o.rev / o.orders : null; o.webAov = null; o.webAttach = null; }
+      return o;
+    };
+    const cur = calc(FMs);
+    // Prior period: the same number of calendar months immediately before the selection.
+    const prevMs = (() => { const out = []; let y = +FMs[0].slice(0, 4), mo = +FMs[0].slice(5);
+      for (let k = 0; k < FMs.length; k++) { mo--; if (mo < 1) { mo = 12; y--; } out.unshift(y + '-' + String(mo).padStart(2, '0')); } return out; })();
+    const prv = calc(prevMs);
+    const prevLab = prevMs.length === 1 ? mLab(prevMs[0]) : MN[+prevMs[0].slice(5) - 1] + (prevMs[0].slice(0, 4) !== prevMs[prevMs.length - 1].slice(0, 4) ? ' ' + prevMs[0].slice(0, 4) : '') + '–' + mLab(prevMs[prevMs.length - 1]);
+    const purchase = cur.purchase || 0, auto = cur.auto, pre = cur.pre, reached = cur.reached, intents = cur.intents, calls = cur.calls;
+    const orders = cur.orders, connected = cur.connected, conv = cur.conv, aov = cur.aov, attach = cur.attach;
     // 90-day value: the latest month that has had a full 90 days (the selected months usually haven't yet).
-    const v90m = (FN.months || []).filter(x => x.value90 && x.value90.orders).map(x => x.month).sort().pop();
-    const V = v90m ? fnRow(v90m).value90 : null;
-    const perUp = V ? V.upfront_revenue / V.orders : null, per90 = V ? V.revenue_90d / V.orders : null;
+    const v90months = (FN.months || []).filter(x => x.value90 && x.value90.orders).map(x => x.month).sort();
+    const v90m = v90months[v90months.length - 1], v90p = v90months[v90months.length - 2];
+    const V = v90m ? fnRow(v90m).value90 : null, Vp = v90p ? fnRow(v90p).value90 : null;
+    const perUp = V ? V.upfront_revenue / V.orders : null, per90 = V ? V.revenue_90d / V.orders : null, per90p = Vp ? Vp.revenue_90d / Vp.orders : null;
+    const G90 = v90m && fnRow(v90m).orders_by_segment, g90ok = G90 && SEGK.every(k => G90[k] && G90[k].orders && G90[k].revenue_90d != null);
+    const v90s = g90ok ? (() => { const pv = k => G90[k].revenue_90d / G90[k].orders, pO = G90.phone_new.orders + G90.phone_repeat.orders, pRep = G90.phone_repeat.orders / pO;
+      const wO = G90.web_new.orders + G90.web_repeat.orders;
+      return { pn: pv('phone_new'), pr: pv('phone_repeat'), wn: pv('web_new'), wr: pv('web_repeat'), nPn: G90.phone_new.orders, nPr: G90.phone_repeat.orders,
+        web: (G90.web_new.revenue_90d + G90.web_repeat.revenue_90d) / wO, webMix: pv('web_new') * (1 - pRep) + pv('web_repeat') * pRep }; })() : null;
+    // ---- comparison rows (bottom of each card) ----
+    const GOOD = 'var(--sage-deep)', BAD = '#AF4848', FLAT = '#8C8578';
+    const chip = (d, txt, good) => d == null ? '' : '<span style="font:700 11px/1 Lato;color:' + (good == null || Math.abs(d) < 1e-9 ? FLAT : (good ? GOOD : BAD)) + ';white-space:nowrap;">' + (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + txt + '</span>';
+    const dPct = (now, was, upGood) => now == null || was == null || !was ? '' : chip(now / was - 1, (now >= was ? '+' : '−') + Math.abs((now / was - 1) * 100).toFixed(1) + '%', upGood == null ? null : (now >= was) === upGood);
+    const dPts = (now, was, upGood) => now == null || was == null ? '' : chip(now - was, (now >= was ? '+' : '−') + Math.abs((now - was) * 100).toFixed(1) + ' pts', upGood == null ? null : (now >= was) === upGood);
+    const crow = (lab, val, d, tip) => '<div' + (tip ? ' title="' + tip + '"' : '') + ' style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 12px/1.35 Lato;color:' + MUTED + ';"><span>' + lab + '</span><span style="text-align:right;"><b style="color:var(--ink);font-weight:700;">' + val + '</b>' + (d ? ' ' + d : '') + '</span></div>';
+    const cmp = rows => { rows = rows.filter(Boolean); return rows.length ? '<div style="margin-top:auto;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:3px;">' + rows.join('') + '</div>' : ''; };
+    const noPrior = crow(prevLab, 'no data', '');
     const arrow = '<div style="display:flex;align-items:center;justify-content:center;color:#B8B0A1;font:700 20px/1 Lato;">›</div>';
-    const step = (n, title, big, lines) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:6px;">' +
+    const webTip = 'Web = store orders not placed by an agent (Shopify DTC; no Amazon). Same order definition as phone: new orders and subscription starts, completed or shipping, no replacements, $0 orders excluded.';
+    const shortPrev = prevMs.length === 1 ? MN[+prevMs[0].slice(5) - 1] : 'prior ' + prevMs.length + ' mo';
+    // Cards answer "what happened": one number, its change vs the prior period, one or two lines of context.
+    // Everything compared side by side (prior period, web, web at phone's customer mix) lives in the table below.
+    const step = (n, title, big, delta, lines) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:6px;">' +
       '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:' + ACC + ';color:#fff;font:700 11px/20px Lato;text-align:center;flex-shrink:0;">' + n + '</span>' +
       '<span style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">' + title + '</span></div>' +
-      '<div style="font:600 32px/1 \'Playfair Display\';color:var(--ink);">' + big + '</div>' +
+      '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;"><span style="font:600 32px/1 \'Playfair Display\';color:var(--ink);">' + big + '</span>' +
+      (delta ? '<span style="font:400 11px/1 Lato;color:' + MUTED + ';white-space:nowrap;">' + delta + ' vs ' + shortPrev + '</span>' : '') + '</div>' +
       lines.filter(Boolean).map(l => '<div style="font:400 12px/1.35 Lato;color:' + MUTED + ';">' + l + '</div>').join('') + '</div>';
-    // Two groups with different denominators, so nothing implies one funnel from intent to order:
-    //  A. routing of PURCHASE-INTENT calls (FlipCX reasons); B. outcomes across ALL agent-connected calls (Power BI).
-    // "Reached a rep" is not inferred from "Flip didn't resolve it": escalated callers can still hang up in the queue.
     const passed = purchase - auto;
+    const prShare = (a, b) => a == null || !b ? null : a / b;
+    const ink = t => '<b style="color:var(--ink);">' + t + '</b>';
     const routing = [
-      step('A1', 'Purchase-intent calls', n0(purchase), [
-        '<b style="color:var(--ink);">+' + n0(pre) + '</b> pre-purchase (product questions, promo codes)',
-        intents ? 'of ' + n0(intents) + ' calls with a detected reason' + (calls ? ' (' + Math.round(intents / calls * 100) + '% of ' + n0(calls) + ' inbound calls)' : '') : '']),
-      step('A2', 'Resolved by Flip', purchase ? (auto / purchase * 100).toFixed(1) + '%' : '—', [
-        n0(auto) + ' of ' + n0(purchase) + ' purchase-intent calls; Flip can’t take orders']),
-      step('A3', 'Reached a rep', reached == null ? '—' : n0(reached), reached == null ? [
-        n0(passed) + ' passed on by Flip (escalated, or the caller hung up on Flip)',
-        'whether they reached a rep is read from FlipCX’s abandon counts; ' + (reachMissing.length === FMs.length ? 'not read yet for ' + periodLab : 'missing for ' + reachMissing.map(mLab).join(', ')) + ' (backfill queued)'] : [
-        '<b style="color:var(--ink);">' + pc(purchase ? reached / purchase : null) + '</b> of purchase-intent calls',
-        '<b style="color:var(--ink);">' + n0(flipHangP) + '</b> hung up on Flip · <b style="color:var(--ink);">' + n0(queueHangP) + '</b> hung up waiting for a rep',
-        afterHrsP ? 'includes ' + n0(afterHrsP) + ' escalated after hours, where FlipCX doesn’t count queue hang-ups' : '']),
+      step('A1', 'Purchase-intent calls', n0(purchase), prv.purchase == null ? '' : dPct(purchase, prv.purchase, null), [
+        ink('+' + n0(pre)) + ' pre-purchase calls (product questions, promo codes)']),
+      step('A2', 'Resolved by Flip', purchase ? (auto / purchase * 100).toFixed(1) + '%' : '—', prv.purchase == null ? '' : dPts(prShare(auto, purchase), prShare(prv.auto, prv.purchase), null), [
+        n0(auto) + ' of ' + n0(purchase) + '; Flip can’t take orders']),
+      step('A3', 'Reached a rep', reached == null ? '—' : pc(prShare(reached, purchase)), reached == null || prv.reached == null ? '' : dPts(prShare(reached, purchase), prShare(prv.reached, prv.purchase), true), reached == null ? [
+        'pending: read from FlipCX’s abandon counts (' + (cur.reachMissing.length === FMs.length ? 'backfill queued' : 'missing ' + cur.reachMissing.map(mLab).join(', ')) + ')'] : [
+        ink(n0(reached)) + ' calls · ' + n0(cur.flipHang) + ' hung up on Flip, ' + n0(cur.queueHang) + ' waiting for a rep']),
     ];
     const outcomes = [
-      step('B1', 'Conversion, all connected calls', conv == null ? '—' : pc(conv), orders == null ? ['orders for ' + periodLab + ' aren’t closed in the feed yet'] : [
-        n0(orders) + ' phone orders ÷ ' + n0(connected) + ' agent-connected calls (every reason, not only purchase intent)',
-        missingOrd.length ? 'excludes ' + missingOrd.map(mLab).join(', ') + ' (orders not closed yet)' : '']),
-      step('B2', 'Upfront AOV', aov == null ? '—' : usd2(aov), ['new-order revenue ÷ phone orders, at checkout']),
-      step('B3', 'Post-purchase add-ons', attach != null ? (attach * 100).toFixed(1) + '%' : (adM.length ? n0(adOrders) : '—'), !adM.length ? [
-        'tracked from ' + mLab(FN.addons_from || '2026-08') + ', once every phone order went through UltraCart'] : attach != null ? [
-        'of phone orders had an agent-added “Add” item (' + n0(adBaseOrders) + ' orders)', '<b style="color:var(--ink);">' + usd0(adRev) + '</b> add-on revenue'] : [
-        'orders with an “Add” item; the rate appears once the orders close', '<b style="color:var(--ink);">' + usd0(adRev) + '</b> add-on revenue']),
-      step('B4', 'All-in value per order (90 days)', per90 == null ? '—' : usd0(per90), V ? [
-        'vs <b style="color:var(--ink);">' + usd0(perUp) + '</b> upfront (' + (per90 >= perUp ? '+' : '−') + Math.abs(Math.round((per90 / perUp - 1) * 100)) + '%): rebills and repeat orders from the same customer',
-        'orders from ' + mLab(v90m) + ', the latest month with a full 90 days. <b style="color:#8C6A3F;">' + periodLab + ' is still maturing</b>; not affected by the month filter'] : ['still maturing: needs 90 days after month end']),
+      step('B1', 'Conversion', conv == null ? '—' : pc(conv), prv.conv == null ? '' : dPts(conv, prv.conv, true), orders == null ? ['orders for ' + periodLab + ' aren’t closed yet'] : [
+        n0(orders) + ' orders ÷ ' + n0(connected) + ' agent-connected calls (any reason)']),
+      step('B2', 'Upfront AOV', aov == null ? '—' : usd2(aov), prv.aov == null ? '' : dPct(aov, prv.aov, true), ['per new phone order, at checkout']),
+      step('B3', 'Add-on rate', attach != null ? pc(attach) : '—', attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true), !cur.adM.length ? [
+        'tracked from ' + mLab(FN.addons_from || '2026-08')] : [n0(cur.adBaseOrders) + ' orders with an agent-added item · ' + usd0(cur.adRev)]),
+      step('B4', '90-day value per order', per90 == null ? '—' : usd0(per90), per90p == null ? '' : dPct(per90, per90p, true), V ? [
+        mLab(v90m) + ' orders: ' + usd0(perUp) + ' upfront → ' + ink(usd0(per90)) + ' with rebills and repeat orders',
+        '<span style="color:#8C6A3F;">Latest month with a full 90 days; ' + periodLab + ' is still maturing</span>'] : ['needs 90 days after month end']),
     ];
+    // ---- comparison table: one row per measure, same columns throughout ----
+    const TD = 'padding:7px 10px;border-bottom:1px solid #EFEAE0;white-space:nowrap;';
+    const tdR = (t, extra) => '<td style="' + TD + 'text-align:right;' + (extra || '') + '">' + t + '</td>';
+    const na = (t, tip) => '<span title="' + tip + '" style="color:#B8B0A1;cursor:help;">' + t + '</span>';
+    const vsWeb = (d) => d ? d.replace(/([+−][0-9.]+(?:%| pts))/, 'phone $1') : '';
+    const rowsT = [
+      ['A1', 'Purchase-intent calls', n0(purchase), prv.purchase == null ? '—' : n0(prv.purchase), prv.purchase == null ? '' : dPct(purchase, prv.purchase, null), null, null, 'Phone only'],
+      ['A2', 'Resolved by Flip', pc(prShare(auto, purchase)), prv.purchase == null ? '—' : pc(prShare(prv.auto, prv.purchase)), prv.purchase == null ? '' : dPts(prShare(auto, purchase), prShare(prv.auto, prv.purchase), null), null, null, 'Phone only'],
+      ['A3', 'Reached a rep', reached == null ? '—' : pc(prShare(reached, purchase)), prv.reached == null ? '—' : pc(prShare(prv.reached, prv.purchase)), reached == null || prv.reached == null ? '' : dPts(prShare(reached, purchase), prShare(prv.reached, prv.purchase), true), null, null, 'Phone only'],
+      ['B1', 'Conversion', pc(conv), prv.conv == null ? '—' : pc(prv.conv), prv.conv == null ? '' : dPts(conv, prv.conv, true), null, null, 'Not comparable¹'],
+      ['B2', 'Upfront AOV', aov == null ? '—' : usd2(aov), prv.aov == null ? '—' : usd2(prv.aov), prv.aov == null ? '' : dPct(aov, prv.aov, true),
+        cur.webAov == null ? null : usd2(cur.webAov), cur.webAov == null ? null : [usd2(cur.webAovMix), vsWeb(dPct(aov, cur.webAovMix, true))]],
+      ['B3', 'Add-on rate', attach == null ? '—' : pc(attach), prv.attach == null ? '—' : pc(prv.attach), attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true),
+        cur.webAttach == null ? null : pc(cur.webAttach) + '²', cur.webAttach == null ? null : ['—', vsWeb(dPts(attach, cur.webAttach, true))]],
+      ['B4', '90-day value / order', per90 == null ? '—' : usd0(per90), per90p == null ? '—' : usd0(per90p), per90 == null || per90p == null ? '' : dPct(per90, per90p, true),
+        v90s ? usd0(v90s.web) : null, v90s ? [usd0(v90s.webMix), vsWeb(dPct(per90, v90s.webMix, true))] : null, null, v90m ? mLab(v90m) + ' vs ' + (v90p ? mLab(v90p) : '—') + ' orders³' : '', v90m ? mLab(v90m) : null, v90p ? mLab(v90p) : null],
+    ];
+    const thS = 'font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + MUTED + ';padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;';
+    const narrowT = root.clientWidth < 820;
+    const cmpBody = narrowT
+      ? rowsT.map(r => { const [n, lab, now, was, d, web, mix, why, sub, nowL, wasL] = r;
+          return '<div style="padding:8px 10px;border-bottom:1px solid #EFEAE0;font:400 12px/1.45 Lato;color:' + MUTED + ';">' +
+            '<div style="font:700 13px Lato;color:var(--ink);"><span style="color:' + ACC + ';margin-right:6px;">' + n + '</span>' + lab + '</div>' +
+            (sub && !nowL ? '<div>' + sub + '</div>' : '') +
+            '<div>' + (nowL || periodLab) + ' <b style="color:var(--ink);">' + now + '</b> · ' + (wasL || prevLab) + ' ' + was + ' ' + (d || '') + '</div>' +
+            '<div>' + (web == null ? (why || '') : 'Web ' + web + (mix[0] !== '—' ? ' · at phone’s mix ' + mix[0] : '') + ' ' + mix[1]) + '</div></div>'; }).join('')
+      : null;
+    const cmpTable = '<div data-ps-compare="" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;">' +
+      (narrowT ? cmpBody : '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);">' +
+      '<thead><tr><th style="' + thS + 'text-align:left;">Measure</th><th style="' + thS + 'text-align:right;color:' + PHD + ';">' + periodLab + '</th><th style="' + thS + 'text-align:right;">' + prevLab + '</th><th style="' + thS + 'text-align:right;">Change</th>' +
+      '<th style="' + thS + 'text-align:right;border-left:1px solid var(--line);" title="' + webTip + '">Web, same months</th><th style="' + thS + 'text-align:right;" title="Web re-weighted to phone’s share of repeat customers">Web at phone’s mix</th><th style="' + thS + 'text-align:right;">Phone vs web</th></tr></thead><tbody>' +
+      rowsT.map(r => {
+        const [n, lab, now, was, d, web, mix, why, sub] = r;
+        const webCells = web == null
+          ? '<td colspan="3" style="' + TD + 'text-align:center;border-left:1px solid var(--line);color:#B8B0A1;font-size:12px;">' + (why || '—') + '</td>'
+          : tdR(web, 'border-left:1px solid var(--line);') + tdR(mix[0]) + tdR(mix[1]);
+        return '<tr><td style="' + TD + '"><span style="display:inline-block;min-width:22px;font:700 11px Lato;color:' + ACC + ';">' + n + '</span>' + lab +
+          (sub ? '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-left:22px;">' + sub + '</div>' : '') + '</td>' +
+          tdR('<b>' + now + '</b>') + tdR(was, 'color:' + MUTED + ';') + tdR(d || '') + webCells + '</tr>';
+      }).join('') + '</tbody></table></div>') +
+      '<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px 0;font:400 11px/1.4 Lato;color:' + MUTED + ';">' +
+        (cur.webAov != null ? '<div>' + Math.round(cur.pRep * 100) + '% of phone orders come from repeat customers vs ' + Math.round(cur.wRep * 100) + '% on web, and repeat customers spend more. “Web at phone’s mix” re-weights web to phone’s mix, so phone vs web compares like with like.</div>' : '') +
+        '<div>¹ Web conversion divides orders by site visits; callers have already picked up the phone. ² Web’s add-on is a one-click offer after checkout; phone relies on the agent asking. ³ ' +
+        (v90s ? 'By customer type: new phone ' + usd0(v90s.pn) + ' vs web ' + usd0(v90s.wn) + '; repeat phone ' + usd0(v90s.pr) + ' vs web ' + usd0(v90s.wr) + ' (' + n0(v90s.nPn + v90s.nPr) + ' phone orders). ' : '') + 'Not affected by the month filter: the latest month with a full 90 days.</div></div></div>';
     const steps = null;
     // Month filter: the same "Filter months" control as the other pages, listing only months that have funnel data.
     const presets = [['latest', 'Latest complete month (default)'], ['last3', 'Last 3 complete months'], ['all', 'All months with funnel data']];
@@ -10752,7 +10834,8 @@ function renderPhoneSalesPage(force) {
       '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(' + (routing.length - 1) + ',minmax(0,1fr) 14px) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:' + (wide ? '6px' : '10px') + ';align-items:stretch;">' +
         (wide ? routing.join(arrow) : routing.join('')) + '</div>' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">B · Sales outcomes <span style="font-weight:400;text-transform:none;letter-spacing:0;">(denominator = every call an agent connected, any reason; Power BI)</span></div>' +
-      '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(4,minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;align-items:stretch;">' + outcomes.join('') + '</div></div>';
+      '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(4,minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;align-items:stretch;">' + outcomes.join('') + '</div>' +
+      '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">How this compares <span style="font-weight:400;text-transform:none;letter-spacing:0;">(prior period of the same length, and the website)</span></div>' + cmpTable + '</div>';
   }
 
   // ---- KPI strip ----
