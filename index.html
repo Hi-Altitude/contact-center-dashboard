@@ -10553,7 +10553,7 @@ function psFunnelDetail() {
     head.map((h, i) => th(h, i === 0)).join('') + '</tr></thead><tbody>' +
     rows.map(r => '<tr>' + r.map((c, i) => '<td style="text-align:' + (i ? 'right' : 'left') + ';padding:6px 8px;border-bottom:1px solid #EFEAE0;white-space:nowrap;">' + c + '</td>').join('') + '</tr>').join('') +
     '</tbody></table></div>' +
-    '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:10px;">Purchase and pre-purchase calls start Sep 2026 (FlipCX reasons by month; Feb 2026 once the FlipCX backfill lands). Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale; pre-purchase = product questions, promo codes, gift cards, points. Passed on = not resolved by Flip. Reached a rep = passed on minus callers who hung up on Flip or while waiting for a rep (FlipCX console, Intent filter set to the purchase intents). Conversion = phone new orders ÷ inbound calls connected (Power BI). Add-ons = UltraCart “Add” items on phone orders, from ' + MN[+(FN.addons_from || '2026-08').slice(5) - 1] + ' ' + (FN.addons_from || '2026-08').slice(0, 4) + '. 90-day value = everything the same customer bought in the 90 days from the phone order (rebills and repeat orders included), shown once the month has had 90 days; \u00d7 upfront compares it with the same orders\u2019 own upfront value. $0 orders, replacements and test orders are excluded throughout.</div>';
+    '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:10px;">Purchase and pre-purchase calls start Sep 2026 (FlipCX reasons by month; Feb 2026 once the FlipCX backfill lands). Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale; pre-purchase = product questions, promo codes, gift cards, points. Passed on = not resolved by Flip. Reached a rep = passed on minus callers who hung up on Flip or while waiting for a rep (FlipCX console, Intent filter set to the purchase intents). Conversion = phone new orders ÷ inbound calls connected (Power BI). Add-ons = UltraCart “Add” items on phone orders, from ' + MN[+(FN.addons_from || '2026-08').slice(5) - 1] + ' ' + (FN.addons_from || '2026-08').slice(0, 4) + '. 90-day value = everything the customer bought in the 90 days from their first phone order that month (rebills and repeat orders included; a customer with several orders that month is counted once), divided by orders, shown once the month has had 90 days; \u00d7 upfront compares it with the same orders\u2019 own upfront value. $0 orders, replacements and test orders are excluded throughout.</div>';
   cxDrill.open({ title: 'Phone sales by month: routing and outcomes', subtitle: 'Newest first. — = not tracked for that month; pending = FlipCX reading not in yet. Routing counts are purchase-intent calls only; conversion uses every agent-connected call.', html: html });
 }
 function psToggleAll() { const s = psState_(); s.expandAll = !s.expandAll; s.exp = {}; renderPhoneSalesPage(true); }
@@ -10763,7 +10763,7 @@ function renderPhoneSalesPage(force) {
       step('B3', 'Add-on rate', attach != null ? pc(attach) : '—', attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true), !cur.adM.length ? [
         'tracked from ' + mLab(FN.addons_from || '2026-08')] : [n0(cur.adBaseOrders) + ' orders with an agent-added item · ' + usd0(cur.adRev)]),
       step('B4', '90-day value per order', per90 == null ? '—' : usd0(per90), per90p == null ? '' : dPct(per90, per90p, true), V ? [
-        mLab(v90m) + ' orders: ' + usd0(perUp) + ' upfront → ' + ink(usd0(per90)) + ' with rebills and repeat orders',
+        'Orders placed in ' + mLab(v90m) + ': ' + usd0(perUp) + ' upfront → ' + ink(usd0(per90)) + ' with rebills and repeat orders',
         '<span style="color:#8C6A3F;">Latest month with a full 90 days; ' + periodLab + ' is still maturing</span>'] : ['needs 90 days after month end']),
     ];
     // ---- comparison table: one row per measure, same columns throughout ----
@@ -10771,45 +10771,175 @@ function renderPhoneSalesPage(force) {
     const tdR = (t, extra) => '<td style="' + TD + 'text-align:right;' + (extra || '') + '">' + t + '</td>';
     const na = (t, tip) => '<span title="' + tip + '" style="color:#B8B0A1;cursor:help;">' + t + '</span>';
     const vsWeb = (d) => d ? d.replace(/([+−][0-9.]+(?:%| pts))/, 'phone $1') : '';
+    // Each comparison column says exactly what the phone figure is compared with, and each cell holds that baseline
+    // plus the gap, so no number needs a second column to be understood. Gaps read as "phone is X higher/lower".
+    const C = (v, d, w) => ({ v: v, d: d || '', w: w || '' });
+    const shr = (a, b) => prShare(a, b);
+    // Gaps written as words so no header has to be decoded: over time "up/down", against web "phone … higher/lower".
+    const wordChip = (d, txt, good) => chip(d, txt, good);
+    const fmtP = x => Math.abs(x * 100).toFixed(1);
+    const tPct = (now, was, upGood) => now == null || was == null || !was ? '' : wordChip(now / was - 1, (now >= was ? 'up ' : 'down ') + fmtP(now / was - 1) + '%', upGood == null ? null : (now >= was) === upGood);
+    const tPts = (now, was, upGood) => now == null || was == null ? '' : wordChip(now - was, (now >= was ? 'up ' : 'down ') + fmtP(now - was) + ' pts', upGood == null ? null : (now >= was) === upGood);
+    const vPct = (now, was, upGood) => now == null || was == null || !was ? '' : wordChip(now / was - 1, 'phone ' + fmtP(now / was - 1) + '% ' + (now >= was ? 'higher' : 'lower'), upGood == null ? null : (now >= was) === upGood);
+    const vPts = (now, was, upGood) => now == null || was == null ? '' : wordChip(now - was, 'phone ' + fmtP(now - was) + ' pts ' + (now >= was ? 'higher' : 'lower'), upGood == null ? null : (now >= was) === upGood);
+    // ---- trend data: each of the last 6 months on its own, phone and (where it exists) web ----
+    const lastM = FMs[FMs.length - 1];
+    const back = (m, k) => { let y = +m.slice(0, 4), mo = +m.slice(5) - k; while (mo < 1) { mo += 12; y--; } return y + '-' + String(mo).padStart(2, '0'); };
+    const tMs = [5, 4, 3, 2, 1, 0].map(k => back(lastM, k));
+    const one = {}; tMs.forEach(m => one[m] = calc([m]));
+    const v90web = m => { const g = m && fnRow(m).orders_by_segment;
+      return g && g.web_new && g.web_repeat && g.web_new.revenue_90d != null && g.web_repeat.revenue_90d != null ? (g.web_new.revenue_90d + g.web_repeat.revenue_90d) / (g.web_new.orders + g.web_repeat.orders) : null; };
+    const v90webMix = m => { const g = m && fnRow(m).orders_by_segment; if (!g || !['phone_new', 'phone_repeat', 'web_new', 'web_repeat'].every(k => g[k] && g[k].orders && g[k].revenue_90d != null)) return null;
+      const pRep = g.phone_repeat.orders / (g.phone_new.orders + g.phone_repeat.orders);
+      return g.web_new.revenue_90d / g.web_new.orders * (1 - pRep) + g.web_repeat.revenue_90d / g.web_repeat.orders * pRep; };
+    const v90ph = m => { const x = m && fnRow(m).value90; return x && x.orders ? x.revenue_90d / x.orders : null; };
+    const v6 = v90months.slice(-6);
+    const ser = f => tMs.map(m => { const v = f(one[m]); return v == null || isNaN(v) ? null : v; });
+    const TR = {
+      A1: { ms: tMs, p: ser(o => o.purchase) }, A2: { ms: tMs, p: ser(o => shr(o.auto, o.purchase)) }, A3: { ms: tMs, p: ser(o => shr(o.reached, o.purchase)) },
+      B1: { ms: tMs, p: ser(o => o.conv) }, B2: { ms: tMs, p: ser(o => o.aov), w: ser(o => o.webAov), wm: ser(o => o.webAovMix), np: ser(o => o.orders) }, B3: { ms: tMs, p: ser(o => o.attach), w: ser(o => o.webAttach), wm: ser(o => o.webAttachMix), np: ser(o => o.orders) },
+      B4: { ms: v6, p: v6.map(v90ph), w: v6.map(v90web), wm: v6.map(v90webMix), np: v6.map(m => (fnRow(m).value90 || {}).orders || null) },
+    };
+    const webPrevB4 = v90web(v90p);
+    // Sparkline. With web: both lines start at the same point (first month both exist), so the slopes compare directly.
+    const spark = (t, fmtV) => {
+      if (!t || t.p.filter(v => v != null).length < 2) return '<span style="color:#B8B0A1;font-size:12px;">not enough months</span>';
+      const W = 132, H = 34, P = 4, n = t.ms.length;
+      const P2 = t.p, W2 = null;
+      const all = P2.filter(v => v != null);
+      let lo = Math.min.apply(null, all), hi = Math.max.apply(null, all); if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+      const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+      const X = k => P + k * (W - 2 * P) / (n - 1), Y = v => H - P - (v - lo) / (hi - lo) * (H - 2 * P);
+      const line = (arr, col, dash, wd) => { let d = '', pen = false; arr.forEach((v, k) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(v).toFixed(1) + ' '; pen = true; });
+        const last = arr.map((v, k) => [v, k]).filter(a => a[0] != null).pop();
+        return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + wd + '"' + (dash ? ' stroke-dasharray="3 2"' : '') + ' stroke-linecap="round" stroke-linejoin="round"/>' +
+          (last ? '<circle cx="' + X(last[1]).toFixed(1) + '" cy="' + Y(last[0]).toFixed(1) + '" r="2.6" fill="' + col + '"/>' : ''); };
+      const tip = t.ms.map((m, k) => MN[+m.slice(5) - 1] + ': phone ' + (t.p[k] == null ? '—' : fmtV(t.p[k])) + (t.w ? ', web ' + (t.w[k] == null ? '—' : fmtV(t.w[k])) : '')).join('\n');
+      return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="display:block;margin-left:auto;overflow:visible;"><title>' + tip + '</title>' +
+        line(P2, PHD, false, 2.2) + '</svg>' +
+        '<div style="display:flex;justify-content:space-between;width:' + W + 'px;margin-left:auto;font:400 10px Lato;color:' + MUTED + ';"><span>' + MN[+t.ms[0].slice(5) - 1] + '</span><span>' + MN[+t.ms[n - 1].slice(5) - 1] + '</span></div>';
+    };
+    const usd2f = v => usd2(v), pcf = v => pc(v), n0f = v => n0(v), usd0f = v => usd0(v);
     const rowsT = [
-      ['A1', 'Purchase-intent calls', n0(purchase), prv.purchase == null ? '—' : n0(prv.purchase), prv.purchase == null ? '' : dPct(purchase, prv.purchase, null), null, null, 'Phone only'],
-      ['A2', 'Resolved by Flip', pc(prShare(auto, purchase)), prv.purchase == null ? '—' : pc(prShare(prv.auto, prv.purchase)), prv.purchase == null ? '' : dPts(prShare(auto, purchase), prShare(prv.auto, prv.purchase), null), null, null, 'Phone only'],
-      ['A3', 'Reached a rep', reached == null ? '—' : pc(prShare(reached, purchase)), prv.reached == null ? '—' : pc(prShare(prv.reached, prv.purchase)), reached == null || prv.reached == null ? '' : dPts(prShare(reached, purchase), prShare(prv.reached, prv.purchase), true), null, null, 'Phone only'],
-      ['B1', 'Conversion', pc(conv), prv.conv == null ? '—' : pc(prv.conv), prv.conv == null ? '' : dPts(conv, prv.conv, true), null, null, 'Not comparable¹'],
-      ['B2', 'Upfront AOV', aov == null ? '—' : usd2(aov), prv.aov == null ? '—' : usd2(prv.aov), prv.aov == null ? '' : dPct(aov, prv.aov, true),
-        cur.webAov == null ? null : usd2(cur.webAov), cur.webAov == null ? null : [usd2(cur.webAovMix), vsWeb(dPct(aov, cur.webAovMix, true))]],
-      ['B3', 'Add-on rate', attach == null ? '—' : pc(attach), prv.attach == null ? '—' : pc(prv.attach), attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true),
-        cur.webAttach == null ? null : pc(cur.webAttach) + '²', cur.webAttach == null ? null : [cur.webAttachMix == null ? '—' : pc(cur.webAttachMix), vsWeb(dPts(attach, cur.webAttachMix == null ? cur.webAttach : cur.webAttachMix, true))]],
-      ['B4', '90-day value / order', per90 == null ? '—' : usd0(per90), per90p == null ? '—' : usd0(per90p), per90 == null || per90p == null ? '' : dPct(per90, per90p, true),
-        v90s ? usd0(v90s.web) : null, v90s ? [usd0(v90s.webMix), vsWeb(dPct(per90, v90s.webMix, true))] : null, null, v90m ? mLab(v90m) + ' vs ' + (v90p ? mLab(v90p) : '—') + ' orders³' : '', v90m ? mLab(v90m) : null, v90p ? mLab(v90p) : null],
+      { n: 'A1', lab: 'Purchase-intent calls', now: n0(purchase), prev: prv.purchase == null ? null : C(n0(prv.purchase), tPct(purchase, prv.purchase, null)), why: 'Phone only' },
+      { n: 'A2', lab: 'Resolved by Flip', now: pc(shr(auto, purchase)), prev: prv.purchase == null ? null : C(pc(shr(prv.auto, prv.purchase)), tPts(shr(auto, purchase), shr(prv.auto, prv.purchase), null)), why: 'Phone only' },
+      { n: 'A3', lab: 'Reached a rep', now: reached == null ? '—' : pc(shr(reached, purchase)), prev: prv.reached == null ? null : C(pc(shr(prv.reached, prv.purchase)), reached == null ? '' : tPts(shr(reached, purchase), shr(prv.reached, prv.purchase), true)), why: 'Phone only' },
+      { n: 'B1', lab: 'Conversion', now: pc(conv), prev: prv.conv == null ? null : C(pc(prv.conv), tPts(conv, prv.conv, true)), why: 'No web equivalent¹' },
+      { n: 'B2', lab: 'Upfront AOV', now: aov == null ? '—' : usd2(aov), prev: prv.aov == null ? null : C(usd2(prv.aov), tPct(aov, prv.aov, true), cur.webAov != null && prv.webAov != null ? tPct(cur.webAov, prv.webAov, null) : ''),
+        web: cur.webAov == null ? null : C(usd2(cur.webAov), vPct(aov, cur.webAov, true)), mix: cur.webAov == null ? null : C(usd2(cur.webAovMix), vPct(aov, cur.webAovMix, true)) },
+      { n: 'B3', lab: 'Add-on rate²', now: attach == null ? '—' : pc(attach), prev: attach == null || prv.attach == null ? null : C(pc(prv.attach), tPts(attach, prv.attach, true), cur.webAttach != null && prv.webAttach != null ? tPts(cur.webAttach, prv.webAttach, null) : ''),
+        web: cur.webAttach == null ? null : C(pc(cur.webAttach), vPts(attach, cur.webAttach, true)), mix: cur.webAttachMix == null ? (cur.webAttach == null ? null : C('—', '')) : C(pc(cur.webAttachMix), vPts(attach, cur.webAttachMix, true)) },
+      { n: 'B4', lab: '90-day value / order³', now: per90 == null ? '—' : usd0(per90), prev: per90p == null ? null : C(usd0(per90p), tPct(per90, per90p, true), v90s && webPrevB4 != null ? tPct(v90s.web, webPrevB4, null) : ''),
+        web: v90s ? C(usd0(v90s.web), vPct(per90, v90s.web, true)) : null, mix: v90s ? C(usd0(v90s.webMix), vPct(per90, v90s.webMix, true)) : null,
+        nowTag: v90m ? 'orders placed in ' + MN[+v90m.slice(5) - 1] : null, prevTag: v90p ? 'orders placed in ' + MN[+v90p.slice(5) - 1] : null,
+        sub: 'customers’ spend over 90 days ÷ orders, each customer counted once' },
     ];
+    const TF = { A1: n0f, A2: pcf, A3: pcf, B1: pcf, B2: usd2f, B3: pcf, B4: usd0f };
     const thS = 'font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + MUTED + ';padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;';
+    const tag = t => t ? '<div style="font:400 11px/1.2 Lato;color:' + MUTED + ';">' + t + '</div>' : '';
+    const cell = (c, t, extra) => '<td style="' + TD + 'text-align:right;' + (extra || '') + '">' + (c == null ? '<span style="color:#B8B0A1;">—</span>'
+      : '<span style="display:inline-block;vertical-align:top;color:' + MUTED + ';">' + c.v + tag(t) + '</span>' + (c.d ? '<span style="display:inline-block;vertical-align:top;min-width:132px;text-align:right;">' + c.d + (c.w ? '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-top:2px;">web: ' + c.w.replace(/color:[^;]+;/, 'color:#8C8578;') + '</div>' : '') + '</span>' : '<span style="display:inline-block;min-width:132px;"></span>')) + '</td>';
     const narrowT = root.clientWidth < 820;
+    const vsLab = { prev: 'Phone, ' + prevLab, web: 'Web, ' + periodLab, mix: 'web at phone’s mix' };
     const cmpBody = narrowT
-      ? rowsT.map(r => { const [n, lab, now, was, d, web, mix, why, sub, nowL, wasL] = r;
-          return '<div style="padding:8px 10px;border-bottom:1px solid #EFEAE0;font:400 12px/1.45 Lato;color:' + MUTED + ';">' +
-            '<div style="font:700 13px Lato;color:var(--ink);"><span style="color:' + ACC + ';margin-right:6px;">' + n + '</span>' + lab + '</div>' +
-            (sub && !nowL ? '<div>' + sub + '</div>' : '') +
-            '<div>' + (nowL || periodLab) + ' <b style="color:var(--ink);">' + now + '</b> · ' + (wasL || prevLab) + ' ' + was + ' ' + (d || '') + '</div>' +
-            '<div>' + (web == null ? (why || '') : 'Web ' + web + (mix[0] !== '—' ? ' · at phone’s mix ' + mix[0] : '') + ' ' + mix[1]) + '</div></div>'; }).join('')
+      ? rowsT.map(r => '<div style="padding:8px 10px;border-bottom:1px solid #EFEAE0;font:400 12px/1.5 Lato;color:' + MUTED + ';">' +
+          '<div style="display:flex;justify-content:space-between;font:700 13px Lato;color:var(--ink);"><span><span style="color:' + ACC + ';margin-right:6px;">' + r.n + '</span>' + r.lab + '</span><span>' + r.now + tag(r.nowTag) + '</span></div>' +
+          [['prev', r.prev, r.prevTag], ['web', r.web], ['mix', r.mix]].map(([k, c, t]) => c == null ? '' :
+            '<div style="display:flex;justify-content:space-between;gap:8px;"><span>vs ' + (r.nowTag && k === 'prev' ? 'phone, ' + mLab(v90p) : r.nowTag ? vsLab[k].replace(periodLab, mLab(v90m)) : vsLab[k]) + '</span><span>' + c.v + ' ' + c.d + '</span></div>').join('') +
+          (r.web == null && r.why ? '<div>' + r.why + '</div>' : '') + '</div>').join('')
       : null;
     const cmpTable = '<div data-ps-compare="" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;">' +
       (narrowT ? cmpBody : '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);">' +
-      '<thead><tr><th style="' + thS + 'text-align:left;">Measure</th><th style="' + thS + 'text-align:right;color:' + PHD + ';">' + periodLab + '</th><th style="' + thS + 'text-align:right;">' + prevLab + '</th><th style="' + thS + 'text-align:right;">Change</th>' +
-      '<th style="' + thS + 'text-align:right;border-left:1px solid var(--line);" title="' + webTip + '">Web, same months</th><th style="' + thS + 'text-align:right;" title="Web re-weighted to phone’s share of repeat customers">Web at phone’s mix</th><th style="' + thS + 'text-align:right;">Phone vs web</th></tr></thead><tbody>' +
-      rowsT.map(r => {
-        const [n, lab, now, was, d, web, mix, why, sub] = r;
-        const webCells = web == null
-          ? '<td colspan="3" style="' + TD + 'text-align:center;border-left:1px solid var(--line);color:#B8B0A1;font-size:12px;">' + (why || '—') + '</td>'
-          : tdR(web, 'border-left:1px solid var(--line);') + tdR(mix[0]) + tdR(mix[1]);
-        return '<tr><td style="' + TD + '"><span style="display:inline-block;min-width:22px;font:700 11px Lato;color:' + ACC + ';">' + n + '</span>' + lab +
-          (sub ? '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-left:22px;">' + sub + '</div>' : '') + '</td>' +
-          tdR('<b>' + now + '</b>') + tdR(was, 'color:' + MUTED + ';') + tdR(d || '') + webCells + '</tr>';
-      }).join('') + '</tbody></table></div>') +
+      '<thead><tr><th colspan="2" style="' + thS + 'border-bottom:0;"></th>' +
+        '<th colspan="3" style="' + thS + 'text-align:center;border-bottom:2px solid #A39B8C;">Compared with</th><th style="' + thS + 'border-bottom:0;"></th></tr>' +
+      '<tr><th style="' + thS + 'text-align:left;">Measure</th>' +
+        '<th style="' + thS + 'text-align:right;color:' + PHD + ';">Phone, ' + periodLab + '</th>' +
+        '<th style="' + thS + 'text-align:right;">Phone, ' + prevLab + '</th>' +
+        '<th style="' + thS + 'text-align:right;border-left:1px solid var(--line);" title="' + webTip + '">Web, ' + periodLab + '</th>' +
+        '<th style="' + thS + 'text-align:right;" title="Web re-weighted to phone’s share of repeat customers">Web at phone’s mix, ' + periodLab + '</th>' +
+        '<th style="' + thS + 'text-align:right;border-left:1px solid var(--line);">Phone, last 6 months</th></tr></thead><tbody>' +
+      rowsT.map(r => '<tr><td style="' + TD + '"><span style="display:inline-block;min-width:22px;font:700 11px Lato;color:' + ACC + ';">' + r.n + '</span>' + r.lab + (r.sub ? '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-left:22px;white-space:normal;">' + r.sub + '</div>' : '') + '</td>' +
+          '<td style="' + TD + 'text-align:right;"><b>' + r.now + '</b>' + tag(r.nowTag) + '</td>' +
+          cell(r.prev, r.prevTag) +
+          (r.web == null && r.why ? '<td colspan="2" style="' + TD + 'text-align:center;border-left:1px solid var(--line);color:#B8B0A1;font-size:12px;">' + r.why + '</td>'
+            : cell(r.web, r.nowTag, 'border-left:1px solid var(--line);') + cell(r.mix, r.nowTag)) +
+          '<td style="' + TD + 'text-align:right;border-left:1px solid var(--line);padding-top:6px;padding-bottom:4px;">' + spark(TR[r.n], TF[r.n]) + '</td></tr>').join('') + '</tbody></table></div>') +
       '<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px 0;font:400 11px/1.4 Lato;color:' + MUTED + ';">' +
         (cur.webAov != null ? '<div>' + Math.round(cur.pRep * 100) + '% of phone orders come from repeat customers vs ' + Math.round(cur.wRep * 100) + '% on web, and repeat customers spend more. “Web at phone’s mix” re-weights web to phone’s mix, so phone vs web compares like with like.</div>' : '') +
-        '<div>¹ Web conversion divides orders by site visits; callers have already picked up the phone. ² Web’s add-on is a one-click offer after checkout; phone relies on the agent asking' + (cur.webAttachMix != null && Math.abs(cur.webAttachMix - cur.webAttach) < 0.01 ? '. Matching phone’s customer mix barely moves web’s rate, so the gap isn’t about who is buying' : '') + '. ³ ' +
-        (v90s ? 'By customer type: new phone ' + usd0(v90s.pn) + ' vs web ' + usd0(v90s.wn) + '; repeat phone ' + usd0(v90s.pr) + ' vs web ' + usd0(v90s.wr) + ' (' + n0(v90s.nPn + v90s.nPr) + ' phone orders). ' : '') + 'Not affected by the month filter: the latest month with a full 90 days.</div></div></div>';
+                '<div>¹ Web conversion divides orders by site visits; callers have already picked up the phone. ² Web’s add-on is a one-click offer after checkout; phone relies on the agent asking' + (cur.webAttachMix != null && Math.abs(cur.webAttachMix - cur.webAttach) < 0.01 ? '. Matching phone’s customer mix barely moves web’s rate, so the gap isn’t about who is buying' : '') + '. ³ ' +
+        (v90s ? 'By customer type: new phone ' + usd0(v90s.pn) + ' vs web ' + usd0(v90s.wn) + '; repeat phone ' + usd0(v90s.pr) + ' vs web ' + usd0(v90s.wr) + ' (' + n0(v90s.nPn + v90s.nPr) + ' phone orders). ' : '') + '90-day value needs orders that have had a full 90 days, so that row uses the latest such month (' + (v90m ? 'orders placed in ' + mLab(v90m) + ' vs ' + (v90p ? mLab(v90p) : '—') : '') + ') whatever the month filter.</div></div></div>';
+    // ---- Phone vs the whole business: how much each moved since the first month, on one scale ----
+    // Phone vs web, by month. The comparison line is web at phone's customer mix when it exists (a fair fight:
+    // phone sells mostly to repeat customers, who spend more), otherwise raw web.
+    // Verdict = level first (is phone ahead or behind, how consistently), then trend (is the gap widening beyond
+    // phone's normal month-to-month noise), then a noise warning when phone swings far more than web.
+    const lsq = (ys) => { const pts = ys.map((y, k) => [k, y]).filter(a => a[1] != null), n = pts.length; if (n < 2) return { slope: 0, sd: 0 };
+      const mx = pts.reduce((a, b) => a + b[0], 0) / n, my = pts.reduce((a, b) => a + b[1], 0) / n;
+      const sxx = pts.reduce((a, b) => a + (b[0] - mx) * (b[0] - mx), 0), sxy = pts.reduce((a, b) => a + (b[0] - mx) * (b[1] - my), 0), sl = sxx ? sxy / sxx : 0;
+      const sd = Math.sqrt(pts.reduce((a, b) => a + Math.pow(b[1] - (my + sl * (b[0] - mx)), 2), 0) / Math.max(1, n - 2)); return { slope: sl, sd: sd, mean: my, se: sxx ? sd / Math.sqrt(sxx) : 0 }; };
+    const judge = (P, Wc, pts, fmtGap, np) => {
+      const K = P.map((v, k) => v != null && Wc[k] != null ? k : -1).filter(k => k >= 0), n = K.length;
+      const tolL = k => pts ? 0.005 : Math.abs(Wc[k]) * 0.02;
+      const ahead = K.filter(k => P[k] - Wc[k] > tolL(k)).length, behind = K.filter(k => Wc[k] - P[k] > tolL(k)).length;
+      const avgGap = K.reduce((a, k) => a + P[k] - Wc[k], 0) / n;
+      let head, col;
+      if (ahead === n) { head = 'Phone ahead every month'; col = GOOD; }
+      else if (behind === n) { head = 'Phone behind every month'; col = BAD; }
+      else if (ahead >= n - 1 && avgGap > 0) { head = 'Phone ahead in ' + ahead + ' of ' + n + ' months'; col = GOOD; }
+      else if (behind >= n - 1 && avgGap < 0) { head = 'Phone behind in ' + behind + ' of ' + n + ' months'; col = BAD; }
+      else { head = 'No consistent gap'; col = '#8C8578'; }
+      const gapTxt = (avgGap >= 0 ? '+' : '−') + fmtGap(Math.abs(avgGap)) + ' on average';
+      const fp = lsq(K.map(k => P[k])), fw = lsq(K.map(k => Wc[k]));
+      // A trend call needs 5+ months and a gap change bigger than twice its own uncertainty (slope standard errors).
+      const drift = (fp.slope - fw.slope) * (n - 1), noise = Math.max(2 * Math.sqrt(fp.se * fp.se + fw.se * fw.se) * (n - 1), pts ? 0.01 : Math.abs(fw.mean) * 0.03);
+      const trend = n < 5 ? { t: 'Trend: too early to call (' + n + ' months of data)', c: MUTED }
+        : Math.abs(drift) <= noise ? { t: 'Trend: in step with web', c: MUTED }
+        : drift > 0 ? { t: 'Trend: phone gaining on web (' + (drift >= 0 ? '+' : '−') + fmtGap(Math.abs(drift)) + ' over the period)', c: GOOD }
+        : { t: 'Trend: phone slipping vs web (−' + fmtGap(Math.abs(drift)) + ' over the period)', c: BAD };
+      const cv = f => f.mean ? f.sd / Math.abs(f.mean) : 0;
+      const avgN = np ? Math.round(K.reduce((a, k) => a + (np[k] || 0), 0) / n) : null;
+      const noisy = cv(fp) > 0.05 && cv(fp) > 2 * Math.max(cv(fw), 0.005);
+      return { head, col, gapTxt, trend, noisy: noisy ? 'Phone swings a lot month to month' + (avgN ? ' (about ' + n0(avgN) + ' orders a month vs thousands on web)' : '') + ': judge the average, not single months.' : '' };
+    };
+    const bizChart = (t, title, fmtV, pts, fmtGap) => {
+      if (!t || !t.w) return '';
+      const useMix = t.wm && t.wm.filter(v => v != null).length >= 2, WW = useMix ? t.wm : t.w;
+      const n = t.ms.length, base = t.ms.findIndex((_, k) => t.p[k] != null && WW[k] != null);
+      if (base < 0 || t.ms.filter((_, k) => t.p[k] != null && WW[k] != null).length < 2) return '';
+      const Pv = t.p.map((v, k) => k < base ? null : v), Wv = WW.map((v, k) => k < base ? null : v);
+      const J = judge(Pv, Wv, pts, fmtGap, t.np);
+      const vals = Pv.concat(Wv).filter(v => v != null);
+      let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals); const sp = Math.max(hi - lo, Math.abs(hi) * 0.04 || 1); lo -= sp * 0.15; hi += sp * 0.15;
+      const W = 420, H = 150, L = 54, R = 104, T = 10, B = 22;
+      const X = k => L + (k - base) * (W - L - R) / Math.max(1, n - 1 - base), Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+      const path = arr => { let d = '', pen = false; arr.forEach((v, k) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(v).toFixed(1) + ' '; pen = true; }); return d; };
+      const lastK = arr => { for (let k = n - 1; k >= 0; k--) if (arr[k] != null) return k; return -1; };
+      const lp = lastK(Pv), lw = lastK(Wv);
+      let yP = Y(Pv[lp]), yW = Y(Wv[lw]); if (Math.abs(yP - yW) < 13) { const mid = (yP + yW) / 2, up = yP <= yW; yP = mid + (up ? -7 : 7); yW = mid + (up ? 7 : -7); }
+      const ticks = [lo + sp * 0.15, (lo + hi) / 2, hi - sp * 0.15];
+      const dots = (arr, col, r, who) => arr.map((v, k) => v == null ? '' : '<circle cx="' + X(k).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="' + r + '" fill="' + col + '"><title>' + MN[+t.ms[k].slice(5) - 1] + ' ' + who + ': ' + fmtV(v) + '</title></circle>').join('');
+      const wName = useMix ? 'Web*' : 'Web';
+      return '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 8px;min-width:0;display:flex;flex-direction:column;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">' + title + '</span>' +
+        '<span style="font:400 11px Lato;color:' + MUTED + ';">' + mLab(t.ms[base]) + ' – ' + mLab(t.ms[n - 1]) + '</span></div>' +
+        '<div style="margin:6px 0 2px;font:700 14px/1.2 Lato;color:' + J.col + ';">' + J.head + ' <span style="font-weight:400;font-size:12px;">' + J.gapTxt + '</span></div>' +
+        '<div style="font:700 11px/1.35 Lato;color:' + J.trend.c + ';">' + J.trend.t + '</div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;margin-top:4px;" role="img" aria-label="' + title + ': phone ' + fmtV(Pv[lp]) + ', web ' + fmtV(Wv[lw]) + '">' +
+          ticks.map(v => '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#EFEAE0" stroke-width="1"/>' +
+            '<text x="' + (L - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end" font-family="Lato" font-size="10" fill="#8C8578">' + fmtV(v) + '</text>').join('') +
+          t.ms.map((m, k) => k < base ? '' : '<text x="' + X(k).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-family="Lato" font-size="10" fill="#8C8578">' + MN[+m.slice(5) - 1] + '</text>').join('') +
+          '<path d="' + path(Wv) + '" fill="none" stroke="#A39B8C" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>' +
+          '<path d="' + path(Pv) + '" fill="none" stroke="' + PHD + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+          dots(Wv, '#A39B8C', 2.6, wName) + dots(Pv, PHD, 3, 'phone') +
+          '<text x="' + (X(lp) + 8).toFixed(1) + '" y="' + (yP + 4).toFixed(1) + '" font-family="Lato" font-size="11" font-weight="700" fill="' + PHD + '">Phone ' + fmtV(Pv[lp]) + '</text>' +
+          '<text x="' + (X(lw) + 8).toFixed(1) + '" y="' + (yW + 4).toFixed(1) + '" font-family="Lato" font-size="11" fill="#8C8578">' + wName + ' ' + fmtV(Wv[lw]) + '</text>' +
+        '</svg>' + (J.noisy ? '<div style="font:400 11px/1.35 Lato;color:#8C6A3F;margin-top:2px;">' + J.noisy + '</div>' : '') + '</div>';
+    };
+    const ptsf = v => (v * 100).toFixed(1) + ' pts';
+    const bizCharts = [bizChart(TR.B2, 'Upfront AOV', usd0f, false, usd0f), bizChart(TR.B3, 'Add-on rate', pcf, true, ptsf), bizChart(TR.B4, '90-day value per order', usd0f, false, usd0f)].filter(Boolean);
+    const bizPanel = bizCharts.length ? '<div data-ps-biz="" style="display:flex;flex-direction:column;gap:6px;">' +
+      '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">Phone or the whole business? <span style="font-weight:400;text-transform:none;letter-spacing:0;">Phone vs web by month. *Web is re-weighted to phone’s customer mix (mostly repeat buyers), so a phone lead is earned, not just who calls. Lines moving together = the whole business; one line moving on its own = phone. The 90-day chart is by the month the orders were placed.</span></div>' +
+      '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'repeat(' + bizCharts.length + ',minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;">' + bizCharts.join('') + '</div></div>' : '';
     const steps = null;
     // Month filter: the same "Filter months" control as the other pages, listing only months that have funnel data.
     const presets = [['latest', 'Latest complete month (default)'], ['last3', 'Last 3 complete months'], ['all', 'All months with funnel data']];
@@ -10839,7 +10969,7 @@ function renderPhoneSalesPage(force) {
         (wide ? routing.join(arrow) : routing.join('')) + '</div>' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">B · Sales outcomes <span style="font-weight:400;text-transform:none;letter-spacing:0;">(denominator = every call an agent connected, any reason; Power BI)</span></div>' +
       '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(4,minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;align-items:stretch;">' + outcomes.join('') + '</div>' +
-      '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">How this compares <span style="font-weight:400;text-transform:none;letter-spacing:0;">(prior period of the same length, and the website)</span></div>' + cmpTable + '</div>';
+      '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">How this compares <span style="font-weight:400;text-transform:none;letter-spacing:0;">(prior period of the same length, and the website)</span></div>' + cmpTable + bizPanel + '</div>';
   }
 
   // ---- KPI strip ----
