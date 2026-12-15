@@ -7353,7 +7353,7 @@ a:hover{color:var(--ink-deep);}
         </div>
         <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:14px;">
           <span style="font:600 48px/1 'Playfair Display';color:var(--ink);">{{ slaLabel }}</span>
-          <span style="font:700 15px/1.3 'Lato';color:var(--ink);max-width:220px;">of phone, email, chat &amp; SMS contacts were answered on time</span>
+          <span style="font:700 15px/1.3 'Lato';color:var(--ink);max-width:240px;">of phone, email, chat &amp; SMS contacts were answered on time<span style="display:block;font:400 12px/1.3 'Lato';color:var(--muted);margin-top:2px;">Digital = first reply, including AI (Gorgias SLA)</span></span>
         </div>
         <div style="font:700 13px/1.35 'Lato';color:{{ slaExceptionColor }};margin-top:6px;">{{ slaExceptionLabel }}</div>
         </div>
@@ -9495,12 +9495,12 @@ function feedToScorecards(feed) {
       voiceSla: p(v.voice_sla_pct), voiceSec80: n(v.voice_answer_sec_at_80), voiceAbandon: p(v.voice_true_abandon_rate),
       phoneCsat: csat.length ? csat.reduce((a, b) => a + b, 0) / csat.length : null,
       phoneRevenue: n(v.phone_new_revenue), phoneAov: n(v.phone_aov),
-      emailSla: first(p(v.email_person_ontime_pct), p(v.email_sla_pct)), emailSlaN: n(v.email_person_replies), emailAht: first(n(v.email_human_frt_avg_min), n(v.email_frt_avg_min_legacy)),
+      emailSla: p(v.email_sla_pct), emailPersonSla: p(v.email_person_ontime_pct), emailPersonN: n(v.email_person_replies), emailPersonP80: n(v.email_person_reply_p80_min), emailAht: first(n(v.email_human_frt_avg_min), n(v.email_frt_avg_min_legacy)),
       // One-Touch Ticket Rate (Gorgias) and legacy FCR (Kustomer/Chatty) measure different things: kept apart, never merged.
       emailOneTouch: p(v.email_one_touch_rate), emailFcrLegacy: p(v.email_fcr_legacy), emailCsat: first(c20(v.email_csat), p(v.digital_csat_legacy)),
-      chatSla: first(p(v.chat_person_ontime_pct), p(v.chat_sla_pct)), chatSlaN: n(v.chat_person_replies), chatAht: first(n(v.chat_human_frt_avg_min), n(v.chat_frt_avg_min_legacy)),
+      chatSla: p(v.chat_sla_pct), chatPersonSla: p(v.chat_person_ontime_pct), chatPersonN: n(v.chat_person_replies), chatPersonP80: n(v.chat_person_reply_p80_min), chatAht: first(n(v.chat_human_frt_avg_min), n(v.chat_frt_avg_min_legacy)),
       chatOneTouch: p(v.chat_one_touch_rate), chatFcrLegacy: p(v.chat_fcr_legacy), chatRevenue: n(v.chat_sales_revenue), chatAov: n(v.chat_sales_aov),
-      smsSla: first(p(v.sms_person_ontime_pct), p(v.sms_sla_pct)), smsSlaN: n(v.sms_person_replies), smsAht: first(n(v.sms_human_frt_avg_min), n(v.sms_frt_avg_min_legacy)),
+      smsSla: p(v.sms_sla_pct), smsPersonSla: p(v.sms_person_ontime_pct), smsPersonN: n(v.sms_person_replies), smsPersonP80: n(v.sms_person_reply_p80_min), smsAht: first(n(v.sms_human_frt_avg_min), n(v.sms_frt_avg_min_legacy)),
       smsOneTouch: p(v.sms_one_touch_rate), smsFcrLegacy: p(v.sms_fcr_legacy),
       contactsPerOrder: n(v.contacts_per_order),
       contactsPerOrderHuman: (n(v.contacts_human) != null && n(v.company_orders_ex_amazon)) ? Number(v.contacts_human) / Number(v.company_orders_ex_amazon) : null,
@@ -10052,7 +10052,7 @@ function renderQualityPage(force) {
         '<div style="font:400 11px/1.35 Lato;color:var(--muted);margin-top:4px;">' + (!r.ho.h ? '' : r.med != null ? 'typical (median)' + (r.medP != null ? ' · ' + chg(r.med, r.medP, fmtH) : '') + (r.frt != null ? '<br>average ' + fmtH(r.frt) : '') :
           (r.frt != null ? 'average' + (r.frtP != null ? ' · ' + chg(r.frt, r.frtP, fmtH) : '') : '')) + '</div></div></div>').join('') +
     (hoRows.length ? '' : '<div style="font:400 13px Lato;color:var(--muted);">No AI activity in these months.</div>') + '</div>' +
-    '<div style="font:400 11px/1.35 Lato;color:var(--muted);">Real handoffs only; typical (median) ticket; from ' + CXP.lab(SQ_FIRST_FULL) + '.</div><div data-howto-src="sq" hidden>First reply is timed from the AI’s last message to a person’s first message, counting real handoffs only: tickets the AI snoozed or closed itself are left out (a person closing those later is not a customer waiting). The typical (median) ticket is the headline; the average is pulled up by a few slow tickets. Comparisons start once both periods have the AI live on email (' + CXP.lab(SQ_FIRST_FULL) + ' on).</div></div>';
+    '<div style="font:400 11px/1.35 Lato;color:var(--muted);">Real handoffs only; typical (median) ticket; from ' + CXP.lab(SQ_FIRST_FULL) + '. <a href="javascript:void(0)" onclick="cxSq.detail()" style="color:var(--sage-deep);font-weight:700;">Replies from a person on time ⤢</a></div><div data-howto-src="sq" hidden>First reply is timed from the AI’s last message to a person’s first message, counting real handoffs only: tickets the AI snoozed or closed itself are left out (a person closing those later is not a customer waiting). The typical (median) ticket is the headline; the average is pulled up by a few slow tickets. Comparisons start once both periods have the AI live on email (' + CXP.lab(SQ_FIRST_FULL) + ' on).</div></div>';
   // ---- header: title + period pill, "Time Period" box with the month filter (as on the Contact Center page) ----
   const presets = [['latest', 'Latest month (default)'], ['last3', 'Last 3 months'], ['all', 'All months since ' + CXP.lab(months[0])]];
   const pickerHtml = CXP.picker('cxSq', S, months, presets, picked.length ? '' : S.mode, sel, ACC, 'Quality data starts ' + CXP.lab(months[0]) + ' (Gorgias launch).')
@@ -10071,6 +10071,8 @@ function renderQualityPage(force) {
   root.dataset.key = key;
 }
 
+// Goal for replies from a person on time (Service Quality detailed view). Change here to move the goal.
+const PERSON_REPLY_GOAL = 80;
 const cxSq = Object.assign(CXP.ns('sq', renderQualityPage), {
   detail: () => {
     const feed = window.__CX_FEED || {}, Q = ((feed.ai_quality || {}).months || []).slice().reverse();
@@ -10080,8 +10082,55 @@ const cxSq = Object.assign(CXP.ns('sq', renderQualityPage), {
     Q.forEach(r => ['email', 'chat', 'sms'].forEach(ch => { const c = (r.channels || {})[ch]; if (!c) return;
       rows.push([CXP.lab(r.month), ch.toUpperCase(), c20(num(c.csat_ai), num(c.csat_ai_n)), c20(num(c.csat_human), num(c.csat_human_n)),
         num(c.handover_rate) == null ? '—' : CXP.p1(num(c.handover_rate)), CXP.n0(num(c.ai_covered)), CXP.n0(num(c.ai_handovers))]); }));
-    cxDrill.open({ title: 'Service quality by month and channel', subtitle: 'CSAT ×20 with survey counts in brackets.',
-      html: CXP.table(['Month', 'Channel', 'CSAT AI-involved', 'CSAT people only', 'Handover rate', 'AI worked on', 'Handed over'], rows, 2) });
+    cxDrill.open({ title: 'Service quality detail', subtitle: 'Replies from a person on time, then CSAT and handoffs by month and channel.',
+      html: cxSq.personReplies() +
+        '<div style="font:700 12px/1.3 Lato;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;">CSAT and handoffs by month <span style="font-weight:400;text-transform:none;letter-spacing:0;">(CSAT ×20, survey counts in brackets)</span></div>' +
+        CXP.table(['Month', 'Channel', 'CSAT AI-involved', 'CSAT people only', 'Handover rate', 'AI worked on', 'Handed over'], rows, 2) });
+  },
+  // Replies from a person on time: the stricter operating measure (the Executive Summary shows the helpdesk's own
+  // first-reply SLA, which counts AI replies). Share of tickets a person replied to whose first reply from a person came
+  // within target, in business hours: email 2 h and SMS 15 min from the customer's message, chat 10 min from the AI
+  // handing over. Card = the months selected on the page; trend = every month measured, up to 13. Goal: PERSON_REPLY_GOAL.
+  personReplies: () => {
+    const feed = window.__CX_FEED || {}, GOAL = PERSON_REPLY_GOAL;
+    const num = x => (x === null || x === undefined || x === '' || isNaN(Number(x))) ? null : Number(x);
+    const mv = {}; (feed.months || []).forEach(r => { mv[r.month] = r.values || {}; });
+    const all = Object.keys(mv).sort().filter(m => ['email', 'chat', 'sms'].some(ch => num(mv[m][ch + '_person_ontime_pct']) != null)).slice(-13);
+    if (!all.length) return '<div style="font:400 13px Lato;color:var(--muted);">Replies-from-a-person figures are not in the feed yet.</div>';
+    const shown = (CXP.state('sq', 'latest').shown || []).filter(m => all.indexOf(m) >= 0);
+    const sel = shown.length ? shown : all.slice(-1), prevM = all[all.indexOf(sel[0]) - 1];
+    const CH = [['all', 'All digital', 'email, chat & SMS combined', 'var(--sage-deep)'], ['email', 'Email', 'target 2 business hours', '#8A6A1F'],
+                ['chat', 'Chat', 'target 10 min after AI handoff', '#243024'], ['sms', 'SMS', 'target 15 business minutes', '#8A3C3A']];
+    const agg = (ch, ms) => { let on = 0, n = 0, p80 = 0, pw = 0;
+      ms.forEach(m => (ch === 'all' ? ['email', 'chat', 'sms'] : [ch]).forEach(c => { const v = mv[m] || {}, r = num(v[c + '_person_ontime_pct']), k = num(v[c + '_person_replies']), q = num(v[c + '_person_reply_p80_min']);
+        if (r != null && k) { on += r * k; n += k; if (q != null && ch !== 'all') { p80 += q * k; pw += k; } } }));
+      return n ? { v: on / n * 100, n, p80: pw ? p80 / pw : null } : null; };
+    const fmtMin = m => m == null ? '—' : m >= 90 ? (m / 60).toFixed(1) + ' h' : Math.round(m) + ' min';
+    const tile = ([ch, name, sub, col]) => {
+      const a = agg(ch, sel), pv = prevM && sel.length === 1 ? agg(ch, [prevM]) : null;
+      const trend = all.map(m => ({ m, a: agg(ch, [m]) })).filter(t => t.a);
+      const W = 220, H = 46, P = 5, lo = Math.min(GOAL, ...trend.map(t => t.a.v)) - 5, hi = Math.max(GOAL, ...trend.map(t => t.a.v)) + 5;
+      const X = i => trend.length < 2 ? W / 2 : P + i * (W - 2 * P) / (trend.length - 1), Y = v => H - P - (v - lo) / (hi - lo) * (H - 2 * P);
+      const hov = JSON.stringify(trend.map((t, i) => [+X(i).toFixed(1), +Y(t.a.v).toFixed(1), CXP.lab(t.m), t.a.v.toFixed(1) + '% on time', CXP.n0(t.a.n) + ' replies' + (t.a.p80 != null ? ' · 80% within ' + fmtMin(t.a.p80) : '')]));
+      const svg = trend.length < 2 ? '<div style="font:400 11px Lato;color:var(--muted);height:' + H + 'px;">trend starts ' + CXP.lab(trend[0] ? trend[0].m : all[0]) + '</div>' :
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" data-spark="' + hov.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" data-spark-col="' + col + '" style="display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;">' +
+          '<line x1="0" x2="' + W + '" y1="' + Y(GOAL).toFixed(1) + '" y2="' + Y(GOAL).toFixed(1) + '" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>' +
+          '<polyline points="' + trend.map((t, i) => X(i).toFixed(1) + ',' + Y(t.a.v).toFixed(1)).join(' ') + '" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' +
+          trend.map((t, i) => '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(t.a.v).toFixed(1) + '" r="2.6" fill="' + col + '"/>').join('') + '</svg>' +
+          '<div style="display:flex;justify-content:space-between;font:400 10px Lato;color:var(--muted);"><span>' + CXP.lab(trend[0].m) + '</span><span>' + CXP.lab(trend[trend.length - 1].m) + '</span></div>';
+      const ok = a && a.v >= GOAL, d = a && pv ? a.v - pv.v : null;
+      return '<div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:5px;">' +
+        '<div style="font:700 12px/1.2 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + col + ';">' + name + '</div>' +
+        '<div style="font:400 11px/1.2 Lato;color:var(--muted);">' + sub + '</div>' +
+        '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font:600 30px/1 \'Playfair Display\';color:var(--ink);">' + (a ? a.v.toFixed(0) + '%' : '—') + '</span>' +
+          (a ? '<span style="font:700 12px/1 Lato;color:' + (ok ? 'var(--sage-deep)' : '#AF4848') + ';">' + (ok ? 'meets' : 'below') + ' ' + GOAL + '% goal</span>' : '') + '</div>' +
+        '<div style="font:400 11px/1.35 Lato;color:var(--muted);">' + (a ? CXP.n0(a.n) + ' replies' + (a.p80 != null ? ' · 80% within ' + fmtMin(a.p80) : '') : 'no replies') +
+          (d != null ? ' · <span style="font-weight:700;color:' + (d >= 0 ? 'var(--sage-deep)' : '#AF4848') + ';">' + (d >= 0 ? '▲ up ' : '▼ down ') + Math.abs(d).toFixed(1) + ' pts</span> vs ' + CXP.lab(prevM) : '') + '</div>' +
+        '<div style="margin-top:auto;padding-top:4px;">' + svg + '</div></div>';
+    };
+    return '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep);">Replies from a person, on time · ' + CXP.esc(CXP.span(sel)) + '</div>' +
+      '<div style="font:400 12px/1.4 Lato;color:var(--muted);margin:3px 0 10px;max-width:900px;">Of the tickets a person replied to, the share whose first reply from a person came within target, in business hours (ET, Mon–Fri 9–7, Sat–Sun 9–5). AI replies and auto-replies don’t count, so this is stricter than the first-reply SLA on the Executive Summary. Dashed line = ' + GOAL + '% goal. Trend from ' + CXP.lab(all[0]) + ', when it was first measured; hover a month for its value.</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">' + CH.map(tile).join('') + '</div>';
   },
 });
 window.cxSq = cxSq; window.renderQualityPage = renderQualityPage;
@@ -12033,10 +12082,11 @@ class Component extends DCLogic {
       // from Oct 2026, Gorgias human-handled tickets per channel (AI-resolved tickets have no agent SLA).
       const elig = (h, legacy) => (row && h != null) ? h : (row ? legacy : 0);
       slaItems.push({ value: sc.voiceSla, weight: elig(row && row.voiceOffered, row && row.voiceVol), ch: 'phone' });
-      // Email, chat and SMS from Sep 2026: weighted by the replies from a person the on-time share is counted on.
-      slaItems.push({ value: sc.emailSla, weight: sc.emailSlaN != null ? sc.emailSlaN : elig(row && row.emailHumanTickets, row && row.emailVol), ch: 'email', n: sc.emailSlaN });
-      slaItems.push({ value: sc.chatSla, weight: sc.chatSlaN != null ? sc.chatSlaN : elig(row && row.chatHumanTickets, row && row.chatVol), ch: 'chat', n: sc.chatSlaN });
-      slaItems.push({ value: sc.smsSla, weight: sc.smsSlaN != null ? sc.smsSlaN : elig(row && row.smsHumanTickets, row && row.smsVol), ch: 'sms', n: sc.smsSlaN });
+      // Email, chat and SMS: the helpdesk's own first-reply SLA (Gorgias from Sep 2026), which counts AI replies, weighted by
+      // each channel's tickets. The stricter "reply from a person" measure lives in the Service Quality detailed view.
+      slaItems.push({ value: sc.emailSla, weight: row ? row.emailVol : 0, ch: 'email' });
+      slaItems.push({ value: sc.chatSla, weight: row ? row.chatVol : 0, ch: 'chat' });
+      slaItems.push({ value: sc.smsSla, weight: row ? row.smsVol : 0, ch: 'sms' });
     });
     return { csatItems, slaItems };
     };
@@ -12144,20 +12194,8 @@ class Component extends DCLogic {
                  bi > 0 && o.i < bi ? (preNote || 'Before the ' + (brkLabel ? 'change' : 'definition change') + '; not like-for-like') : ''])) };
     };
     const csatSpark = mkSpark(m => wavg(csatSlaItems([m]).csatItems), v => String(Math.round(v)), 'Sep 2026', 'Survey source changed Sep 2026 (Gorgias)', v => v.toFixed(1) + ' / 100', 'Old survey source (before Gorgias)');
-    const slaSpark = (() => {
-      const s = mkSpark(m => wavg(csatSlaItems([m]).slaItems), v => Math.round(v) + '%', 'Sep 2026', '', v => v.toFixed(1) + '% on time', 'Old definition: any reply counted, including AI');
-      if (!s.has || !s.hasBrk) return Object.assign(s, { hasPre: false });
-      // Split the line where the measure changed: earlier months stay as faint context, unjoined to the new line.
-      const xy = s.points.split(' ').map(t => t.split(',').map(Number)), cut = s.brkX * 1;
-      const pre = xy.filter(q => q[0] < cut), post = xy.filter(q => q[0] >= cut);
-      if (post.length < 1 || pre.length < 1) return Object.assign(s, { hasPre: false });
-      const val = m => { try { return wavg(csatSlaItems([m]).slaItems); } catch (e) { return null; } };
-      const firstNew = sparkMonths.find(m => monthIdx(m) >= monthIdx('Sep 2026') && val(m) != null);
-      const short = m => { const p = String(m).split(' '); return p[0].slice(0, 3) + " '" + String(p[1]).slice(-2); };
-      return Object.assign(s, { hasPre: true, prePoints: pre.map(q => q.join(',')).join(' '), points: post.map(q => q.join(',')).join(' '),
-        x0: String(post[0][0]), y0: String(post[0][1]), m0: short(firstNew), v0: Math.round(val(firstNew)) + '%',
-        brkLabel: 'Grey: before Sep 2026, when email, chat and SMS counted any reply (including AI). Not comparable.' });
-    })();
+    // Same definition every month (first reply incl. AI); only the helpdesk changed in Sep 2026, marked like the other cards.
+    const slaSpark = Object.assign(mkSpark(m => wavg(csatSlaItems([m]).slaItems), v => Math.round(v) + '%', 'Sep 2026', 'Helpdesk changed Sep 2026 (Gorgias)', v => v.toFixed(1) + '% on time', 'Kustomer and Chatty SLA (before Gorgias)'), { hasPre: false });
     const workloadSparkB = mkSpark(m => humanPer100Of([m]), v => String(Math.round(v)), 'Oct 2026', 'Definition changed Oct 2026 (verified volumes)', v => v.toFixed(1) + ' per 100 orders', 'Old definition (before verified volumes)');
     const spendSpark = mkSpark(m => rowsByMonth[m] ? allInMonthlyCost(rowsByMonth[m]) || null : null, v => '$' + Math.round(v / 1000) + 'K', 'Sep 2026', 'Platforms changed Sep 2026 (Gorgias)', v => '$' + Math.round(v).toLocaleString('en-US'), 'Before the Gorgias switch');
     // Plain-English version: "about 1 conversation for every 3 orders", to the nearest half order.
@@ -12343,7 +12381,7 @@ class Component extends DCLogic {
         return ch.length > 1 ? 'Lowest: ' + ch[0][0] + ' ' + Math.round(ch[0][1]) + ' · Highest: ' + ch[ch.length - 1][0] + ' ' + Math.round(ch[ch.length - 1][1]) : ''; })(),
       ...(() => { const D = {
           csat: ['How the CSAT score is measured', '<p>Average survey star rating (1 to 5) multiplied by 20, so 5 stars = 100. This summary rounds to a whole number; the Service Quality page shows one decimal (for example 88.3), so the two can differ by a fraction. Channels are combined weighted by contact volume (phone calls answered, emails sent, chats, SMS conversations).</p><p><b>It is a score, not the share of surveys that were positive.</b> The goal and the industry median are on the same 0 to 100 scale.</p><p>Industry median: ' + CXP.esc(BENCHMARKS.csat.source) + '</p><p>Survey source changed in Sep 2026 (Kustomer to Gorgias), so earlier months are not like-for-like.</p>'],
-          sla: ['How "answered on time" is measured', '<p><b>Phone:</b> calls answered by an agent within 1 minute of entering Dialpad, out of calls offered (hang-ups under 10 seconds excluded). Recalculated from Dialpad call records from May 2025.</p><p><b>Email, chat and SMS (from Sep 2026):</b> share of tickets where a person\u2019s first reply came within target, in business hours (ET, Mon\u2013Fri 9\u201319, Sat\u2013Sun 9\u201317). Email 2 hours and SMS 15 minutes from the customer\u2019s message; chat 10 minutes from the AI handing the chat over. Replies from the AI and auto-replies do not count. Earlier months used Gorgias\u2019s own SLA figure, which also counted AI replies and resolution time, so they are not comparable.</p><p>Channels are combined weighted by calls offered (phone) and replies from a person (email, chat, SMS). The dashed line is the common industry target of 80% within target (Call Centre Helper; Nextiva): a target convention, not a measured industry average. Channels below goal are listed under the total.</p>'],
+          sla: ['How "answered on time" is measured', '<p><b>Phone:</b> calls answered by an agent within 1 minute of entering Dialpad, out of calls offered (hang-ups under 10 seconds excluded). Recalculated from Dialpad call records from May 2025.</p><p><b>Email, chat and SMS:</b> first reply, including AI: the share of tickets that met the helpdesk\u2019s first-response SLA, exactly as Gorgias reports it (Kustomer and Chatty before Sep 2026). An AI reply counts, so this measures how fast customers hear back, not how fast a person helps them. The stricter measure, a reply from a person within target, is under Service Quality \u2192 Detailed view.</p><p>Channels are combined weighted by calls offered (phone) and tickets (email, chat, SMS). The dashed line is the common industry target of 80% within target (Call Centre Helper; Nextiva): a target convention, not a measured industry average. Channels below goal are listed under the total.</p>'],
           cost: ['How spend vs budget is measured', '<p>Tracked contact center spend for the month: BPO labor, AI platforms (FlipCX, Gorgias), Dialpad and PCI Pal (plus Kustomer before Sep 2026). In-house salaries are not included.</p><p>Compared with the budgeted lines for the same items. Budget lines start Jan 2027; before that no budget comparison is shown.</p>'],
           workload: ['How human workload is measured', '<p>Contacts a person handled for every 100 company orders (excluding Amazon). Lower is better; there is no target.</p><p>From Oct 2026: Dialpad calls answered by an agent plus Gorgias tickets a person handled (Gorgias billable workload minus automated interactions). Earlier months use the recorded legacy count and are not like-for-like, so year-ago comparisons are replaced by the prior period until Oct 2027.</p>'] };
         const go = { csat: 'service-quality', sla: 'contact-center', cost: 'cost-per-contact', workload: 'contact-center' };
@@ -12663,9 +12701,8 @@ class Component extends DCLogic {
     // Small inline trend sparkline (last up-to-6 real months) for a card's headline metric.
     // Every point gets its own dot + value label (not just the endpoints) — evenly spaced via
     // flexbox, which lines up with the polyline's equally-spaced x positions below.
-    // Email, chat and SMS on-time changed meaning in Sep 2026 (a person's reply within target), so
-    // their trends start there and are never compared with earlier months.
-    const SLA_NEW = { emailSla: 1, chatSla: 1, smsSla: 1 }, SLA_FROM = monthIdx('Sep 2026');
+    // Email, chat and SMS on-time is the helpdesk's first-reply SLA in every month, so trends run unbroken.
+    const SLA_NEW = {}, SLA_FROM = monthIdx('Sep 2026');
     const slaOld = (field, row) => !!SLA_NEW[field] && !!row && monthIdx(row.month) < SLA_FROM;
     const slaSplit = (field) => !!SLA_NEW[field] && r && monthIdx(r.month) >= SLA_FROM;
     const spark = (field, color, fmt) => {
