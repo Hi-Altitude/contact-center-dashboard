@@ -7287,7 +7287,7 @@ a:hover{color:var(--ink-deep);}
         <sc-if value="{{ csatSpark.has }}" hint-placeholder-val="{{ false }}">
         <div style="width:100%;max-width:250px;margin:auto auto 0;padding-top:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);">&#9650; Higher is better</span></div>
-          <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
+          <svg viewBox="0 0 300 100" data-spark="{{ csatSpark.hover }}" data-spark-col="var(--ink-deep)" style="display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;" aria-hidden="true">
             <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
             <sc-if value="{{ csatSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><line x1="{{ csatSpark.brkX }}" y1="10" x2="{{ csatSpark.brkX }}" y2="96" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
             <polyline points="{{ csatSpark.points }}" fill="none" stroke="var(--ink-deep)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
@@ -7388,7 +7388,7 @@ a:hover{color:var(--ink-deep);}
         <sc-if value="{{ slaSpark.has }}" hint-placeholder-val="{{ false }}">
         <div style="width:100%;max-width:250px;margin:auto auto 0;padding-top:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);">&#9650; Higher is better</span></div>
-          <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
+          <svg viewBox="0 0 300 100" data-spark="{{ slaSpark.hover }}" data-spark-col="var(--ink-deep)" style="display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;" aria-hidden="true">
             <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
             <sc-if value="{{ slaSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><line x1="{{ slaSpark.brkX }}" y1="10" x2="{{ slaSpark.brkX }}" y2="96" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
             <sc-if value="{{ slaSpark.hasPre }}" hint-placeholder-val="{{ false }}"><polyline points="{{ slaSpark.prePoints }}" fill="none" stroke="#C9C2B4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline></sc-if>
@@ -7495,7 +7495,7 @@ a:hover{color:var(--ink-deep);}
         <sc-if value="{{ spendSpark.has }}" hint-placeholder-val="{{ false }}">
         <div style="width:100%;max-width:250px;margin:auto auto 0;padding-top:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);"></span></div>
-          <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
+          <svg viewBox="0 0 300 100" data-spark="{{ spendSpark.hover }}" data-spark-col="var(--ink-deep)" style="display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;" aria-hidden="true">
             <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
             <sc-if value="{{ spendSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><line x1="{{ spendSpark.brkX }}" y1="10" x2="{{ spendSpark.brkX }}" y2="96" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
             <polyline points="{{ spendSpark.points }}" fill="none" stroke="var(--ink-deep)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
@@ -7549,7 +7549,7 @@ a:hover{color:var(--ink-deep);}
         <sc-if value="{{ workloadSpark.has }}" hint-placeholder-val="{{ true }}">
         <div style="width:100%;max-width:250px;margin:auto auto 0;padding-top:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;"><span>13-month trend</span><span style="color:var(--sage-deep);">&#9660; Lower is better</span></div>
-          <svg viewBox="0 0 300 100" style="display:block;width:100%;height:auto;overflow:visible;" aria-hidden="true">
+          <svg viewBox="0 0 300 100" data-spark="{{ workloadSpark.hover }}" data-spark-col="var(--human-deep)" style="display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;" aria-hidden="true">
             <line x1="12" y1="96" x2="288" y2="96" stroke="var(--line)" stroke-width="1"></line>
             <sc-if value="{{ workloadSpark.hasBrk }}" hint-placeholder-val="{{ false }}"><line x1="{{ workloadSpark.brkX }}" y1="10" x2="{{ workloadSpark.brkX }}" y2="96" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
             <polyline points="{{ workloadSpark.points }}" fill="none" stroke="var(--human-deep)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
@@ -10381,7 +10381,8 @@ function renderPhoneSalesPage(force) {
         return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + wd + '"' + (dash ? ' stroke-dasharray="3 2"' : '') + ' stroke-linecap="round" stroke-linejoin="round"/>' +
           (last ? '<circle cx="' + X(last[1]).toFixed(1) + '" cy="' + Y(last[0]).toFixed(1) + '" r="2.6" fill="' + col + '"/>' : ''); };
       const tip = t.ms.map((m, k) => MN[+m.slice(5) - 1] + ': phone ' + (t.p[k] == null ? '—' : fmtV(t.p[k])) + (t.w ? ', web ' + (t.w[k] == null ? '—' : fmtV(t.w[k])) : '')).join('\n');
-      return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="display:block;margin-left:auto;overflow:visible;"><title>' + tip + '</title>' +
+      const hov = JSON.stringify(t.ms.map((m, k) => t.p[k] == null ? null : [+X(k).toFixed(1), +Y(t.p[k]).toFixed(1), MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4), fmtV(t.p[k]), t.w && t.w[k] != null ? 'Web ' + fmtV(t.w[k]) : '']).filter(Boolean));
+      return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" data-spark="' + hov.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" data-spark-col="' + PHD + '" style="display:block;margin-left:auto;overflow:visible;cursor:crosshair;" aria-label="' + CXP.esc(tip) + '">' +
         line(P2, PHD, false, 2.2) + '</svg>' +
         '<div style="display:flex;justify-content:space-between;width:' + W + 'px;margin-left:auto;font:400 10px Lato;color:' + MUTED + ';"><span>' + MN[+t.ms[0].slice(5) - 1] + '</span><span>' + MN[+t.ms[n - 1].slice(5) - 1] + '</span></div>';
     };
@@ -11637,6 +11638,44 @@ function renderStaffing(force) {
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 
+// Sparkline hover: any <svg data-spark='[[x, y, month, value, note], …]'> (viewBox coordinates) shows a dot on the
+// nearest month and a tooltip with its value. The dot and tooltip live outside <body> so the page's redraw observer
+// (which watches body) never fires on mouse moves, and nothing is added to the template-managed SVG.
+(function cxSparkHover() {
+  let dot = null, tip = null, cache = { s: '', v: [] };
+  const ensure = () => { if (dot) return;
+    dot = document.createElement('div'); tip = document.createElement('div');
+    dot.style.cssText = 'position:fixed;z-index:99998;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none;display:none;';
+    tip.style.cssText = 'position:fixed;z-index:99999;pointer-events:none;display:none;background:#2E2B26;color:#fff;border-radius:6px;padding:6px 9px;font:400 12px/1.35 Lato,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);';
+    document.documentElement.appendChild(dot); document.documentElement.appendChild(tip); };
+  const hide = () => { if (dot) { dot.style.display = 'none'; tip.style.display = 'none'; } };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const move = e => {
+    const svg = e.target && e.target.closest ? e.target.closest('svg[data-spark]') : null;
+    if (!svg) return hide();
+    const raw = svg.getAttribute('data-spark') || '';
+    if (raw !== cache.s) { let v = []; try { v = JSON.parse(raw) || []; } catch (er) { v = []; } cache = { s: raw, v }; }
+    const pts = cache.v, m = svg.getScreenCTM && svg.getScreenCTM();
+    if (!pts.length || !m) return hide();
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const loc = pt.matrixTransform(m.inverse());
+    let best = pts[0]; pts.forEach(q => { if (Math.abs(q[0] - loc.x) < Math.abs(best[0] - loc.x)) best = q; });
+    const sp = svg.createSVGPoint(); sp.x = best[0]; sp.y = best[1]; const scr = sp.matrixTransform(m);
+    ensure();
+    dot.style.background = best[4] && /^(Old|Before)/.test(best[4]) ? '#A39B8C' : (svg.getAttribute('data-spark-col') || '#2E2B26'); // grey on months before a definition change
+    dot.style.left = scr.x + 'px'; dot.style.top = scr.y + 'px'; dot.style.display = 'block';
+    tip.innerHTML = '<span style="opacity:.75;">' + esc(best[2]) + '</span> &nbsp;<b>' + esc(best[3]) + '</b>' + (best[4] ? '<div style="opacity:.75;font-size:11px;">' + esc(best[4]) + '</div>' : '');
+    tip.style.display = 'block';
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = scr.x - tw / 2, y = scr.y - th - 12;
+    x = Math.max(6, Math.min(window.innerWidth - tw - 6, x)); if (y < 6) y = scr.y + 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  document.addEventListener('pointermove', move, { passive: true });
+  document.addEventListener('pointerdown', move, { passive: true });
+  document.addEventListener('scroll', hide, true);
+  window.addEventListener('blur', hide);
+})();
+
 // Guards against a request that never resolves (seen intermittently on the published-sheet
 // endpoint) by aborting it after 8s so callers' own retry/error handling actually gets to run.
 function fetchWithTimeout(url, opts, ms = 20000) {
@@ -12083,10 +12122,12 @@ class Component extends DCLogic {
       const short = m => { const p = String(m).split(' '); return p[0].slice(0, 3) + " '" + String(p[1]).slice(-2); };
       return { has: true, points: pts.map(o => X(o.i).toFixed(1) + ',' + Y(o.v).toFixed(1)).join(' '),
                x0: X(f.i).toFixed(1), y0: Y(f.v).toFixed(1), x1: X(l.i).toFixed(1), y1: Y(l.v).toFixed(1),
-               v0: String(Math.round(f.v)), v1: String(Math.round(l.v)), m0: short(sparkMonths[f.i]), m1: short(sparkMonths[l.i]) };
+               v0: String(Math.round(f.v)), v1: String(Math.round(l.v)), m0: short(sparkMonths[f.i]), m1: short(sparkMonths[l.i]),
+               hover: JSON.stringify(pts.map(o => [+X(o.i).toFixed(1), +Y(o.v).toFixed(1), sparkMonths[o.i], o.v.toFixed(1), ''])) };
     })();
     // The same 13-month sparkline for the other cards, with a dotted marker where the measure changed.
-    const mkSpark = (valOf, fmt, brk, brkLabel) => {
+    // hover = [x, y, month, value, note] per point, read by the sparkline hover (cxSparkHover) to show each month's value.
+    const mkSpark = (valOf, fmt, brk, brkLabel, tipFmt, preNote) => {
       const vals = sparkMonths.map(m => { try { return valOf(m); } catch (e) { return null; } });
       const pts = vals.map((v, i) => ({ v, i })).filter(o => o.v != null && isFinite(o.v));
       if (pts.length < 2) return { has: false };
@@ -12098,11 +12139,13 @@ class Component extends DCLogic {
       return { has: true, points: pts.map(o => X(o.i).toFixed(1) + ',' + Y(o.v).toFixed(1)).join(' '),
                x0: X(f.i).toFixed(1), y0: Y(f.v).toFixed(1), x1: X(l.i).toFixed(1), y1: Y(l.v).toFixed(1),
                v0: fmt(f.v), v1: fmt(l.v), m0: short(sparkMonths[f.i]), m1: short(sparkMonths[l.i]),
-               hasBrk: bi > 0, brkX: bi > 0 ? (X(bi) - 132 / Math.max(sparkMonths.length - 1, 1)).toFixed(1) : '0', brkLabel: brkLabel || '' };
+               hasBrk: bi > 0, brkX: bi > 0 ? (X(bi) - 132 / Math.max(sparkMonths.length - 1, 1)).toFixed(1) : '0', brkLabel: brkLabel || '',
+               hover: JSON.stringify(pts.map(o => [+X(o.i).toFixed(1), +Y(o.v).toFixed(1), sparkMonths[o.i], (tipFmt || fmt)(o.v),
+                 bi > 0 && o.i < bi ? (preNote || 'Before the ' + (brkLabel ? 'change' : 'definition change') + '; not like-for-like') : ''])) };
     };
-    const csatSpark = mkSpark(m => wavg(csatSlaItems([m]).csatItems), v => String(Math.round(v)), 'Sep 2026', 'Survey source changed Sep 2026 (Gorgias)');
+    const csatSpark = mkSpark(m => wavg(csatSlaItems([m]).csatItems), v => String(Math.round(v)), 'Sep 2026', 'Survey source changed Sep 2026 (Gorgias)', v => v.toFixed(1) + ' / 100', 'Old survey source (before Gorgias)');
     const slaSpark = (() => {
-      const s = mkSpark(m => wavg(csatSlaItems([m]).slaItems), v => Math.round(v) + '%', 'Sep 2026', '');
+      const s = mkSpark(m => wavg(csatSlaItems([m]).slaItems), v => Math.round(v) + '%', 'Sep 2026', '', v => v.toFixed(1) + '% on time', 'Old definition: any reply counted, including AI');
       if (!s.has || !s.hasBrk) return Object.assign(s, { hasPre: false });
       // Split the line where the measure changed: earlier months stay as faint context, unjoined to the new line.
       const xy = s.points.split(' ').map(t => t.split(',').map(Number)), cut = s.brkX * 1;
@@ -12115,8 +12158,8 @@ class Component extends DCLogic {
         x0: String(post[0][0]), y0: String(post[0][1]), m0: short(firstNew), v0: Math.round(val(firstNew)) + '%',
         brkLabel: 'Grey: before Sep 2026, when email, chat and SMS counted any reply (including AI). Not comparable.' });
     })();
-    const workloadSparkB = mkSpark(m => humanPer100Of([m]), v => String(Math.round(v)), 'Oct 2026', 'Definition changed Oct 2026 (verified volumes)');
-    const spendSpark = mkSpark(m => rowsByMonth[m] ? allInMonthlyCost(rowsByMonth[m]) || null : null, v => '$' + Math.round(v / 1000) + 'K', 'Sep 2026', 'Platforms changed Sep 2026 (Gorgias)');
+    const workloadSparkB = mkSpark(m => humanPer100Of([m]), v => String(Math.round(v)), 'Oct 2026', 'Definition changed Oct 2026 (verified volumes)', v => v.toFixed(1) + ' per 100 orders', 'Old definition (before verified volumes)');
+    const spendSpark = mkSpark(m => rowsByMonth[m] ? allInMonthlyCost(rowsByMonth[m]) || null : null, v => '$' + Math.round(v / 1000) + 'K', 'Sep 2026', 'Platforms changed Sep 2026 (Gorgias)', v => '$' + Math.round(v).toLocaleString('en-US'), 'Before the Gorgias switch');
     // Plain-English version: "about 1 conversation for every 3 orders", to the nearest half order.
     const ordersPerContact = contactsPer100Exact ? Math.round(100 / contactsPer100Exact * 2) / 2 : null;
     const gorgiasIdx = monthIdx('Sep 2026');
