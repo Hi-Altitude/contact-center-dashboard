@@ -6997,12 +6997,11 @@ a:hover{color:var(--ink-deep);}
           <div style="display:inline-block;background:#F5F2EE;border-radius:14px;padding:4px 11px;font:700 10px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">For {{ roiLatestMonthLabel }} · {{ roiRevBasisLabel }}</div>
           <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;"><div style="font:500 clamp(32px,4vw,46px)/0.95 'Playfair Display';color:var(--sage-deep);">{{ roiPerDollarLabel }}</div></div>
           <div style="font:700 11px/1.3 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Revenue per $1 of Contact Cost</div>
-          <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:2px;">Margin per contact {{ marginPctLabel }} ({{ marginDollarLabel }} on {{ marginCostDollarLabel }})</div>
-          <div style="display:flex;height:20px;border-radius:5px;overflow:hidden;margin-top:8px;">
-            <div style="height:100%;width:{{ marginCostSegPct }}%;background:var(--blended);display:flex;align-items:center;justify-content:center;"><span style="font:700 10px/1 'Lato';color:#fff;white-space:nowrap;overflow:hidden;">{{ marginCostDollarLabel }}</span></div>
-            <div style="height:100%;width:{{ marginMarginSegPct }}%;background:var(--sage-deep);display:flex;align-items:center;justify-content:center;"><span style="font:700 10px/1 'Lato';color:#fff;white-space:nowrap;overflow:hidden;">{{ marginDollarLabel }}</span></div>
+          <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;margin-top:8px;font:700 11px/1 'Lato';">
+            <span style="color:var(--sage-deep);">Revenue / contact</span><div style="height:12px;background:#F1ECE3;border-radius:3px;"><div style="height:100%;width:100%;background:var(--sage-deep);border-radius:3px;"></div></div><span style="color:var(--ink);text-align:right;">{{ marginRevDollarLabel }}</span>
+            <span style="color:var(--blended);">Cost / contact</span><div style="height:12px;background:#F1ECE3;border-radius:3px;"><div style="height:100%;width:{{ marginCostSegPct }}%;background:var(--blended);border-radius:3px;"></div></div><span style="color:var(--ink);text-align:right;">{{ marginCostDollarLabel }}</span>
           </div>
-          <div style="display:flex;gap:10px;margin-top:4px;"><span style="font:700 10px/1 'Lato';color:var(--blended);">■ Human + AI Cost/contact</span><span style="font:700 10px/1 'Lato';color:var(--sage-deep);">■ Margin/contact</span></div>
+          <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:4px;">Left after cost: <b style="color:var(--ink);">{{ marginDollarLabel }}</b> a contact ({{ marginPctLabel }} over cost)</div>
         </div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;">
           <div style="display:inline-block;background:#F5F2EE;border-radius:14px;padding:4px 11px;font:700 10px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">{{ annualizedBadgeHeader }}</div>
@@ -9602,7 +9601,7 @@ const CXP = {
       else if (o.crossed) chip = '<span style="display:inline-block;font:700 12px/1 Lato;color:#8C6A3F;background:#F6EFE3;border-radius:999px;padding:5px 10px;">⚠ not like-for-like</span>';
       else { const d = now.v - was.v, flat = Math.abs(d) < (o.flatAt || 1e-9), good = o.lowerBetter ? d < 0 : d > 0;
         chip = '<span style="display:inline-block;font:700 12px/1 Lato;color:#fff;background:' + (flat ? '#A39B8C' : good ? 'var(--sage-deep)' : '#AF4848') + ';border-radius:999px;padding:5px 10px;">' +
-          (flat ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))) + (good ? ' better' : ' worse')) + '</span>'; }
+          (flat ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))) + (good ? ' better' : ' worse')) + (o.chipSuffix || '') + '</span>'; }
     }
     const keys = (o.goal ? '<span><b style="display:inline-block;width:2px;height:10px;background:var(--ink);vertical-align:-1px;"></b> ' + CXP.esc(o.goal.short || 'goal') + '</span>' : '') +
       (o.bench ? '<span><b style="display:inline-block;height:10px;border-left:2px dashed #6B7F96;vertical-align:-1px;"></b> ' + CXP.esc(o.bench.short || 'benchmark') + '</span>' : '');
@@ -10315,9 +10314,9 @@ function renderPhoneSalesPage(force) {
     const prShare = (a, b) => a == null || !b ? null : a / b;
     const ink = t => '<b style="color:var(--ink);">' + t + '</b>';
     const routing = [
-      step('A1', 'Purchase-intent calls', n0(purchase), prv.purchase == null ? '' : dPct(purchase, prv.purchase, null), [
+      step('A1', 'Purchase-intent calls', n0(purchase), prv.purchase == null ? '' : dPct(purchase, prv.purchase, true), [
         ink('+' + n0(pre)) + ' pre-purchase calls (product questions, promo codes)']),
-      step('A2', 'Resolved by Flip', purchase ? (auto / purchase * 100).toFixed(1) + '%' : '—', prv.purchase == null ? '' : dPts(prShare(auto, purchase), prShare(prv.auto, prv.purchase), null), [
+      step('A2', 'Resolved by Flip', purchase ? (auto / purchase * 100).toFixed(1) + '%' : '—', prv.purchase == null ? '' : dPts(prShare(auto, purchase), prShare(prv.auto, prv.purchase), false), [
         n0(auto) + ' of ' + n0(purchase) + '; Flip can’t take orders']),
       step('A3', 'Reached a rep', reached == null ? '—' : pc(prShare(reached, purchase)), reached == null || prv.reached == null ? '' : dPts(prShare(reached, purchase), prShare(prv.reached, prv.purchase), true), reached == null ? [
         'pending: read from FlipCX’s abandon counts (' + (cur.reachMissing.length === FMs.length ? 'backfill queued' : 'missing ' + cur.reachMissing.map(mLab).join(', ')) + ')'] : [
@@ -10388,15 +10387,15 @@ function renderPhoneSalesPage(force) {
     };
     const usd2f = v => usd2(v), pcf = v => pc(v), n0f = v => n0(v), usd0f = v => usd0(v);
     const rowsT = [
-      { n: 'A1', lab: 'Purchase-intent calls', now: n0(purchase), prev: prv.purchase == null ? null : C(n0(prv.purchase), tPct(purchase, prv.purchase, null)), why: 'Phone only' },
-      { n: 'A2', lab: 'Resolved by Flip', now: pc(shr(auto, purchase)), prev: prv.purchase == null ? null : C(pc(shr(prv.auto, prv.purchase)), tPts(shr(auto, purchase), shr(prv.auto, prv.purchase), null)), why: 'Phone only' },
+      { n: 'A1', lab: 'Purchase-intent calls', now: n0(purchase), prev: prv.purchase == null ? null : C(n0(prv.purchase), tPct(purchase, prv.purchase, true)), why: 'Phone only' },
+      { n: 'A2', lab: 'Resolved by Flip', now: pc(shr(auto, purchase)), prev: prv.purchase == null ? null : C(pc(shr(prv.auto, prv.purchase)), tPts(shr(auto, purchase), shr(prv.auto, prv.purchase), false)), why: 'Phone only' },
       { n: 'A3', lab: 'Reached a rep', now: reached == null ? '—' : pc(shr(reached, purchase)), prev: prv.reached == null ? null : C(pc(shr(prv.reached, prv.purchase)), reached == null ? '' : tPts(shr(reached, purchase), shr(prv.reached, prv.purchase), true)), why: 'Phone only' },
       { n: 'B1', lab: 'Conversion', now: pc(conv), prev: prv.conv == null ? null : C(pc(prv.conv), tPts(conv, prv.conv, true)), why: 'No web equivalent¹' },
-      { n: 'B2', lab: 'Phone upfront AOV', now: aov == null ? '—' : usd2(aov), prev: prv.aov == null ? null : C(usd2(prv.aov), tPct(aov, prv.aov, true), cur.webAov != null && prv.webAov != null ? tPct(cur.webAov, prv.webAov, null) : ''),
+      { n: 'B2', lab: 'Phone upfront AOV', now: aov == null ? '—' : usd2(aov), prev: prv.aov == null ? null : C(usd2(prv.aov), tPct(aov, prv.aov, true), cur.webAov != null && prv.webAov != null ? tPct(cur.webAov, prv.webAov, true) : ''),
         web: cur.webAov == null ? null : C(usd2(cur.webAov), vPct(aov, cur.webAov, true)), mix: cur.webAov == null ? null : C(usd2(cur.webAovMix), vPct(aov, cur.webAovMix, true)) },
-      { n: 'B3', lab: 'Add-on rate²', now: attach == null ? '—' : pc(attach), prev: attach == null || prv.attach == null ? null : C(pc(prv.attach), tPts(attach, prv.attach, true), cur.webAttach != null && prv.webAttach != null ? tPts(cur.webAttach, prv.webAttach, null) : ''),
+      { n: 'B3', lab: 'Add-on rate²', now: attach == null ? '—' : pc(attach), prev: attach == null || prv.attach == null ? null : C(pc(prv.attach), tPts(attach, prv.attach, true), cur.webAttach != null && prv.webAttach != null ? tPts(cur.webAttach, prv.webAttach, true) : ''),
         web: cur.webAttach == null ? null : C(pc(cur.webAttach), vPts(attach, cur.webAttach, true)), mix: cur.webAttachMix == null ? (cur.webAttach == null ? null : C('—', '')) : C(pc(cur.webAttachMix), vPts(attach, cur.webAttachMix, true)) },
-      { n: 'B4', lab: '90-day value / order³', now: per90 == null ? '—' : usd0(per90), prev: per90p == null ? null : C(usd0(per90p), tPct(per90, per90p, true), v90s && webPrevB4 != null ? tPct(v90s.web, webPrevB4, null) : ''),
+      { n: 'B4', lab: '90-day value / order³', now: per90 == null ? '—' : usd0(per90), prev: per90p == null ? null : C(usd0(per90p), tPct(per90, per90p, true), v90s && webPrevB4 != null ? tPct(v90s.web, webPrevB4, true) : ''),
         web: v90s ? C(usd0(v90s.web), vPct(per90, v90s.web, true)) : null, mix: v90s ? C(usd0(v90s.webMix), vPct(per90, v90s.webMix, true)) : null,
         nowTag: v90m ? 'orders placed in ' + MN[+v90m.slice(5) - 1] : null, prevTag: v90p ? 'orders placed in ' + MN[+v90p.slice(5) - 1] : null,
         sub: 'customers’ spend over 90 days ÷ orders, each customer counted once' },
@@ -10536,13 +10535,13 @@ function renderPhoneSalesPage(force) {
         (wide ? routing.join(arrow) : routing.join('')) + '</div>' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">B · Sales outcomes <span style="font-weight:400;text-transform:none;letter-spacing:0;">(denominator = every call an agent connected, any reason; Power BI)</span></div>' +
       '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(4,minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;align-items:stretch;">' + outcomes.join('') + '</div>' +
-      '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">How this compares <span style="font-weight:400;text-transform:none;letter-spacing:0;">(prior period of the same length, and the website)</span></div>' + cmpTable + bizPanel + '</div>';
+      '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">How this compares <span style="font-weight:400;text-transform:none;letter-spacing:0;">(prior period of the same length, and the website. Green = better; a lower share resolved by Flip counts as better because Flip can’t take orders)</span></div>' + cmpTable + bizPanel + '</div>';
   }
 
   // ---- KPI strip ----
   // Each card: this year (phone colour) vs the same months last year (grey), one chip for better / worse / not comparable.
   const vsPs = (now, was, fmt, dfmt) => CXP.vs({ now: now == null ? null : { label: Y, v: now }, was: !B || was == null ? null : { label: PY, v: was },
-    fmt, dfmt: d => (was ? (d / was * 100).toFixed(1) + '%' : dfmt(d)), color: PHD, crossed: false, labelW: 40, flatAt: Math.abs(was || 0) * 0.005 });
+    fmt, dfmt: d => (was ? (d / was * 100).toFixed(1) + '%' : dfmt(d)), color: PHD, crossed: false, chipSuffix: ' than ' + PY, labelW: 40, flatAt: Math.abs(was || 0) * 0.005 });
   if (yoyCross) usedBreak = true;
   // One not-like-for-like line for the whole strip (style rule: once per section, never on every card).
   const kpiFlag = yoyCross ? '<div data-section-flag="" style="font:400 12px/1.35 Lato;color:#8C6A3F;background:#F6EFE3;border-radius:8px;padding:6px 10px;margin-bottom:6px;"><b>\u26A0\uFE0E Not like-for-like:</b> ' + CXP.esc(yearLabel + ' vs ' + (prevLabel || 'prior year')) + ' spans the ' + brks.map(b => (b.label || 'definition change') + ' (' + MN[+b.from.slice(5) - 1] + ' ' + b.from.slice(0, 4) + ')').join(', ') + ', so read the changes below with that in mind.</div>' : '';
@@ -10567,10 +10566,11 @@ function renderPhoneSalesPage(force) {
     return '<div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0;">' +
       '<div style="font:700 11px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';">' + label + '</div>' +
       '<div style="font:600 30px/1.1 \'Playfair Display\';color:' + col + ';margin-top:4px;">' + (l == null ? '—' : (l >= 0 ? '+' : '−') + Math.abs(l * 100).toFixed(1) + '%') + '</div>' +
+      '<div style="font:400 11px/1.2 Lato;color:' + MUTED + ';">sale days vs regular days</div>' +
       (sl[k] == null || rg[k] == null ? '' : (() => { const mx = Math.max(sl[k], rg[k]) * 1.1 || 1;
         const r = (lab, v, c) => '<div style="display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px;align-items:center;"><span style="font:700 11px Lato;color:' + c + ';">' + lab + '</span><div style="height:12px;background:#F1ECE3;border-radius:3px;"><div style="height:100%;width:' + (v / mx * 100).toFixed(1) + '%;background:' + c + ';border-radius:3px;"></div></div><span style="font:700 11px/1 Lato;color:var(--ink);text-align:right;">' + fmt(v) + '</span></div>';
         return '<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;">' + r('Sale', sl[k], SALE) + r('Regular', rg[k], '#A39B8C') + '</div>'; })()) +
-      (lp == null ? '' : '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">' + PY + ' full year: ' + (lp >= 0 ? '+' : '−') + Math.abs(lp * 100).toFixed(1) + '%</div>') + '</div>';
+      (lp == null ? '' : '<div style="font:400 11px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">' + 'Same comparison, ' + PY + ': ' + (lp >= 0 ? '+' : '−') + Math.abs(lp * 100).toFixed(1) + '%</div>') + '</div>';
   };
   // Each campaign's revenue per day against the year's regular-day average (fills the panel under the tiles).
   const campRD = []; cur.filter(p => p.sale).forEach(p => { let c = campRD.find(x => x.name === p.campaign); if (!c) { c = { name: p.campaign, start: p.start, days: 0, rev: 0 }; campRD.push(c); } c.days += p.days; c.rev += p.rev; });
@@ -10642,9 +10642,9 @@ function renderPhoneSalesPage(force) {
       '<td style="padding:8px 8px;font-weight:700;white-space:nowrap;border-bottom:1px solid #F0EBE2;"><span style="display:inline-block;width:14px;color:' + MUTED + ';">' + (open ? '▾' : '▸') + '</span>' + FULL[+ym.slice(5) - 1] + '</td>' +
       td(M.days + (saleDays ? ' <span style="color:' + SALE + ';font-weight:700;">(' + saleDays + ' sale)</span>' : '')) +
       td('<b>' + usd0(M.rev) + '</b>') +
-      td(yoy == null ? '<span style="color:' + MUTED + ';">\u2014</span>' : (crossYm([ym], [PY + ym.slice(4)])
+      td(yoy == null ? '<span style="color:' + MUTED + ';">no ' + MN[+ym.slice(5) - 1] + ' ' + PY + '</span>' : (crossYm([ym], [PY + ym.slice(4)])
         ? (usedBreak = true, '<span title="' + esc(brkNote) + '" style="font-weight:700;font-style:italic;color:#A0742B;">\u26A0\uFE0E ' + (yoy >= 0 ? '+' : '\u2212') + Math.abs(yoy * 100).toFixed(0) + '%</span>')
-        : '<span style="font-weight:700;color:' + (yoy >= 0 ? GREEN : RED) + ';">' + (yoy >= 0 ? '+' : '\u2212') + Math.abs(yoy * 100).toFixed(0) + '%</span>')) +
+        : '<span style="font-weight:700;color:' + (yoy >= 0 ? GREEN : RED) + ';">' + (yoy >= 0 ? '+' : '\u2212') + Math.abs(yoy * 100).toFixed(0) + '%</span>') + ' <span style="font:400 11px Lato;color:' + MUTED + ';">vs ' + MN[+ym.slice(5) - 1] + ' ' + PY + '</span>') +
       td(usd0(M.revDay)) + td(usd2(M.aov || 0)) + td(pc(M.conv, 2)) + td(n0(M.ord)) + td((M.ordDay || 0).toFixed(1)) + '<td style="border-bottom:1px solid #F0EBE2;"></td></tr>';
     if (open) ps_.forEach(p => {
       const a = agg([p]);
@@ -10657,7 +10657,7 @@ function renderPhoneSalesPage(force) {
   });
   rowsHtml += '<tr style="background:#EFEBE4;font-weight:700;">' +
     '<td style="padding:9px 8px;">' + Y + ' total' + (monthsCur.length < 12 ? ' (' + span(monthsCur) + ')' : '') + '</td>' + td(A.days + (sl.days ? ' <span style="color:' + SALE + ';">(' + sl.days + ' sale)</span>' : '')) + td(usd0(A.rev)) +
-    td(B ? (yoyCross ? '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' : '<span style="color:' + (A.rev >= B.rev ? GREEN : RED) + ';">') + (A.rev >= B.rev ? '+' : '\u2212') + Math.abs((A.rev / B.rev - 1) * 100).toFixed(0) + '%</span>' : '') +
+    td(B ? (yoyCross ? '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' : '<span style="color:' + (A.rev >= B.rev ? GREEN : RED) + ';">') + (A.rev >= B.rev ? '+' : '\u2212') + Math.abs((A.rev / B.rev - 1) * 100).toFixed(0) + '%</span> <span style="font:400 11px Lato;color:' + MUTED + ';">vs ' + (prevLabel || PY) + '</span>' : '') +
     td(usd0(A.revDay || 0)) + td(usd2(A.aov || 0)) + td(pc(A.conv, 2)) + td(n0(A.ord)) + td((A.ordDay || 0).toFixed(1)) + '<td></td></tr>';
   const allOpen = !!S.expandAll;
   const table = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;">' +
@@ -10666,7 +10666,7 @@ function renderPhoneSalesPage(force) {
       '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">Click a month to see its sale and regular periods. Period cells are shaded green when they beat the month and red when below, like the sheet.</div></div>' +
       '<span onclick="psToggleAll()" style="cursor:pointer;font:700 12px/1 Lato;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:8px;padding:6px 10px;">' + (allOpen ? 'Collapse all ▴' : 'Expand all ▾') + '</span></div>' +
     '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);">' +
-      '<thead><tr>' + th('Month', 'left') + th('Days') + th('Revenue') + th('vs ' + PY) + th('Rev / day') + th('AOV') + th('Conversion') + th('Orders') + th('Orders / day') + th('Period', 'left') + '</tr></thead>' +
+      '<thead><tr>' + th('Month', 'left') + th('Days') + th('Revenue') + th('Revenue vs ' + PY) + th('Rev / day') + th('AOV') + th('Conversion') + th('Orders') + th('Orders / day') + th('Period', 'left') + '</tr></thead>' +
       '<tbody>' + rowsHtml + '</tbody></table></div></div>';
 
   // ---- sale campaigns ----
@@ -10692,7 +10692,7 @@ function renderPhoneSalesPage(force) {
     if (!base.days) { base = rg; baseNote = ' *'; }
     const lift = base.revDay ? a.revDay / base.revDay - 1 : null;
     const pi = priorInst(instOf(list[0])), pa = pi ? agg(pi.list) : null;
-    return { name, start: list[0].start, end: list[list.length - 1].end, a, lift, baseNote, pa, paYear: pi ? pi.start.slice(0, 4) : '',
+    return { name, start: list[0].start, end: list[list.length - 1].end, a, lift, baseNote, base: base.revDay, pa, paYear: pi ? pi.start.slice(0, 4) : '',
              paCross: pi ? crossYm([list[0].ym], [pi.list[0].ym]) : false };
   }).sort((x, y) => x.start < y.start ? -1 : 1);
   let campHtml = '';
@@ -10700,15 +10700,15 @@ function renderPhoneSalesPage(force) {
     campHtml += '<tr>' +
       '<td style="padding:7px 8px;font-weight:700;border-bottom:1px solid #F0EBE2;">' + esc(c.name) + '</td>' +
       td(md(c.start) + (c.end !== c.start ? '–' + md(c.end) : ''), 'text-align:left;') + td(c.a.days) + td(usd0(c.a.rev)) + td(usd0(c.a.revDay)) +
-      td(c.lift == null ? '—' : '<span style="font-weight:700;color:' + (c.lift >= 0 ? GREEN : RED) + ';">' + (c.lift >= 0 ? '+' : '−') + Math.abs(c.lift * 100).toFixed(0) + '%' + c.baseNote + '</span>') +
+      td(c.lift == null ? '—' : '<span style="font-weight:700;color:' + (c.lift >= 0 ? GREEN : RED) + ';">' + (c.lift >= 0 ? '+' : '−') + Math.abs(c.lift * 100).toFixed(0) + '%' + c.baseNote + '</span> <span style="font:400 11px Lato;color:' + MUTED + ';">vs ' + usd0(c.base) + '</span>') +
       td(pc(c.a.conv, 1)) + td(usd2(c.a.aov || 0)) + td(n0(c.a.ord)) +
-      td(c.pa ? (c.paCross ? (usedBreak = true, '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' + usd0(c.pa.revDay) + '</span>') : usd0(c.pa.revDay)) + ' <span style="color:' + MUTED + ';">(' + c.paYear + ', ' + c.pa.days + 'd)</span>' : '<span style="color:' + MUTED + ';">\u2014</span>') + '</tr>';
+      td(c.pa ? (c.paCross ? (usedBreak = true, '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' + usd0(c.pa.revDay) + '</span>') : usd0(c.pa.revDay)) + ' <span style="color:' + MUTED + ';">(' + c.paYear + ', ' + c.pa.days + 'd)</span>' : '<span style="color:' + MUTED + ';">no ' + PY + ' sale with this name</span>') + '</tr>';
   });
   const campTable = !campRows.length ? '' : '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;">' +
     '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Sale campaigns · ' + Y + ' (' + campRows.length + ')</div>' +
-    '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">Lift = revenue per day during the campaign vs the regular days of the same month' + (campRows.some(c => c.baseNote) ? ' (* no regular days that month, so vs the year’s regular days)' : '') + '. Previous = the same occasion the year before, matched by name; sale periods that run back to back count as one sale.</div>' +
+    '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:3px;">Lift = revenue per day during the campaign vs the regular days of the same month' + (campRows.some(c => c.baseNote) ? ' (* no regular days that month, so vs the year’s regular days)' : '') + '. Same sale last year = the same occasion the year before, matched by name; sale periods that run back to back count as one sale.</div>' +
     '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);">' +
-      '<thead><tr>' + th('Campaign', 'left') + th('Dates', 'left') + th('Days') + th('Revenue') + th('Rev / day') + th('Lift') + th('Conversion') + th('AOV') + th('Orders') + th('Previous rev / day') + '</tr></thead>' +
+      '<thead><tr>' + th('Campaign', 'left') + th('Dates', 'left') + th('Days') + th('Revenue') + th('Rev / day') + th('Lift vs regular days, same month') + th('Conversion') + th('AOV') + th('Orders') + th('Same sale in ' + PY + ', rev / day') + '</tr></thead>' +
       '<tbody>' + campHtml + '</tbody></table></div></div>';
 
   root.innerHTML =
@@ -10800,6 +10800,8 @@ function renderReturns(force) {
   const allProducts = Array.from(new Set([].concat(...months.map(m => (pb[m.month] || []).map(x => x.key)))));
   const A = agg(sel), P = prior.length ? agg(prior) : null;
   const RS = reasonAgg(sel), RP = prior.length ? reasonAgg(prior) : null;
+  window.__RET_TYPE_SEL = { months: sel.map(m => m.month), label: period(sel) }; // read by retTypeDetail
+  const hasType = ((feed.breakdowns || {}).returns_by_type || []).length > 0;
 
   // ---- direction badges: lower is better; gray "not final yet" when a period is still filling in ----
   const pill = (txt, col, bg) => '<span style="display:inline-block;font:700 13px/1 Lato;color:' + col + ';background:' + bg + ';border-radius:12px;padding:5px 10px;">' + txt + '</span>';
@@ -10871,7 +10873,7 @@ function renderReturns(force) {
   months.forEach((m, i) => { svg += '<text x="' + X(i) + '" y="' + (H - 16) + '" text-anchor="middle" style="font:' + (selKeys.indexOf(m.month) >= 0 ? 700 : 400) + ' 11px Lato;fill:' + (selKeys.indexOf(m.month) >= 0 ? 'var(--ink)' : '#7A756C') + ';">' + short(m.month) + '</text>' +
     (!isMature(m) ? '<text x="' + X(i) + '" y="' + (H - 3) + '" text-anchor="middle" style="font:400 10px Lato;fill:#7A756C;">' + (inLbl[m.values.returns_maturity] || '') + '</text>' : ''); });
   svg += '</svg>';
-  const tog = (k, t) => '<span onclick="retSetChart(\'' + k + '\')" style="cursor:pointer;padding:5px 10px;border-radius:6px;font:700 12px Lato;' + (S.chart === k || (!S.chart && k === 'pct') ? 'background:' + TEAL + ';color:#fff;' : 'color:' + TEAL + ';') + '">' + t + '</span>';
+  const tog = (k, t) => '<span onclick="retSetChart(\'' + k + '\')" style="cursor:pointer;display:inline-block;padding:3px 10px;border-radius:6px;font:700 12px/1.2 Lato;' + (S.chart === k || (!S.chart && k === 'pct') ? 'background:' + TEAL + ';color:#fff;' : 'color:' + TEAL + ';') + '">' + t + '</span>';
 
   // ---- reasons (selected vs prior) ----
   const reasons = Object.keys(RS.shares).sort((a, b) => RS.shares[b] - RS.shares[a]);
@@ -11106,10 +11108,11 @@ function renderReturns(force) {
     '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 900 ? 'minmax(0,1.5fr) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:12px;margin-top:12px;">' +
       '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + TEAL + ';">By order month</span>' +
-        '<span style="border:1px solid ' + TEAL + ';border-radius:8px;padding:2px;">' + tog('pct', '% of orders') + tog('usd', '$ returned') + '</span></div>' + svg +
+        '<span style="display:inline-flex;gap:2px;border:1px solid ' + TEAL + ';border-radius:8px;padding:2px;overflow:hidden;vertical-align:middle;">' + tog('pct', '% of orders') + tog('usd', '$ returned') + '</span></div>' + svg +
         '<div style="font:400 11px Lato;color:' + MUTED + ';margin-top:4px;">Shaded months are your selection. Hollow points and light bars are still filling in.</div></div>' +
       '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;display:flex;flex-direction:column;gap:9px;">' +
-        '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + TEAL + ';">Why customers return</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + TEAL + ';">Why customers return</span>' +
+          (hasType ? '<span role="button" tabindex="0" onclick="retTypeDetail()" data-expand-btn="1" title="By order type: one-time, first subscription order, rebill" style="cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + TEAL + ';border:1.5px solid ' + TEAL + ';border-radius:6px;padding:2px 8px;margin:-3px 0;">By order type ⤢</span>' : '') + '</div>' +
         '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';">Share of returns with a reason \u00b7 <b style="color:' + TEAL + ';">' + period(sel) + '</b>' + (prior.length ? ' vs <span style="color:#9DB89B;font-weight:700;">' + period(prior) + '</span> (pts change)' : '') + '</div>' +
         reasonRows + '<div style="font:400 12px/1.3 Lato;color:' + MUTED + ';margin-top:auto;">A reason was recorded for ' + pct(RS.coverage, 0) + ' of these returns.</div></div>' +
     '</div>' +
@@ -11133,6 +11136,48 @@ function retState_() {
   return window.__RET_SEL;
 }
 function retSave_() { try { const s = Object.assign({}, window.__RET_SEL); delete s.open; delete s.openP; delete s.table; delete s.exp; localStorage.setItem('cx_returns_sel_v2', JSON.stringify(s)); } catch (e) {} renderReturns(true); }
+// "Why customers return" detailed view: returns split by what was returned — a one-time purchase, the first order of a
+// subscription, or a subscription rebill (Power BI order type) — with each type's return rate and reasons. Uses the
+// months selected on the Returns page. Reasons are counted per returned item, so they are shown as shares of the
+// reasons recorded, not added up to the return count.
+function retTypeDetail() {
+  const feed = window.__CX_FEED || {}, B = (feed.breakdowns || {}).returns_by_type || [], sel = window.__RET_TYPE_SEL || { months: [], label: '' };
+  const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], lbl = ym => MN[+ym.slice(5) - 1] + ' ' + ym.slice(0, 4);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const lab = {}; ((feed.breakdowns || {}).returns_reasons || []).forEach(r => (r.items || []).forEach(it => { lab[it.key] = it.label; }));
+  const TYPES = [['one-time', 'One-time purchase', '#8A9BB0'], ['start subscription', 'Subscription · first order', 'var(--sage-deep)'], ['rebill', 'Subscription · rebill', '#B98B5E']];
+  const byM = {}; B.forEach(r => { byM[r.month] = r.types || []; });
+  const ms = (sel.months.length ? sel.months : B.map(r => r.month).slice(-6)).filter(m => byM[m]);
+  if (!ms.length) { cxDrill.open({ title: 'Why customers return, by order type', subtitle: '', html: '<div style="padding:20px;color:var(--muted);font:400 14px Lato;">No order-type breakdown for these months yet.</div>' }); return; }
+  const agg = (months, key) => { let ret = 0, ord = 0; const rs = {}; let nr = 0, tot = 0;
+    months.forEach(m => { const t = (byM[m] || []).find(x => x.key === key); if (!t) return;
+      if (t.returns != null) { ret += t.returns; if (t.rate_orders) ord += t.returns / t.rate_orders; }
+      (t.reasons || []).forEach(r => { if (r.key === '(not recorded)') { nr += r.returns; return; } const l = lab[r.key] || r.label || r.key; rs[l] = (rs[l] || 0) + r.returns; tot += r.returns; }); });
+    return { ret, ord, rate: ord ? ret / ord : null, rs, tot, cov: tot + nr ? tot / (tot + nr) : null }; };
+  const A = TYPES.map(t => Object.assign({ key: t[0], name: t[1], col: t[2] }, agg(ms, t[0]))), allRet = A.reduce((a, t) => a + t.ret, 0);
+  const reasons = Array.from(new Set([].concat(...A.map(t => Object.keys(t.rs))))).sort((a, b) => A.reduce((s, t) => s + (t.rs[b] || 0), 0) - A.reduce((s, t) => s + (t.rs[a] || 0), 0));
+  const maxSh = Math.max(0.01, ...A.map(t => Math.max(0, ...Object.values(t.rs).map(v => t.tot ? v / t.tot : 0))));
+  const card = t => '<div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:6px;">' +
+    '<div style="font:700 12px/1.2 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + t.col + ';">' + t.name + '</div>' +
+    '<div style="display:flex;align-items:baseline;gap:8px;"><span style="font:600 28px/1 \'Playfair Display\';color:var(--ink);">' + (t.rate == null ? '—' : (t.rate * 100).toFixed(1) + '%') + '</span><span style="font:400 12px/1.2 Lato;color:var(--muted);">of these orders returned</span></div>' +
+    '<div style="font:400 12px/1.3 Lato;color:var(--muted);">' + t.ret.toLocaleString('en-US') + ' returns · ' + (allRet ? Math.round(t.ret / allRet * 100) : 0) + '% of all returns</div>' +
+    '<div style="font:700 11px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Reasons given</div>' +
+    reasons.map(r => { const sh = t.tot ? (t.rs[r] || 0) / t.tot : 0;
+      return '<div style="display:grid;grid-template-columns:130px minmax(0,1fr) 38px;gap:6px;align-items:center;"><span style="font:400 12px/1.2 Lato;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(r) + '</span>' +
+        '<div style="height:9px;background:#F1ECE3;border-radius:3px;"><div style="height:100%;width:' + (sh / maxSh * 100).toFixed(1) + '%;background:' + t.col + ';border-radius:3px;"></div></div>' +
+        '<span style="font:700 12px/1 Lato;color:var(--ink);text-align:right;">' + Math.round(sh * 100) + '%</span></div>'; }).join('') +
+    '<div style="font:400 11px/1.3 Lato;color:var(--muted);">Reason recorded for ' + (t.cov == null ? '—' : Math.round(t.cov * 100) + '%') + ' of returned items.</div></div>';
+  const th = (t, l) => '<th style="text-align:' + (l ? 'left' : 'right') + ';font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;">' + t + '</th>';
+  const td = (c, l) => '<td style="text-align:' + (l ? 'left' : 'right') + ';padding:6px 8px;border-bottom:1px solid #EFEAE0;white-space:nowrap;">' + c + '</td>';
+  const rows = B.map(r => r.month).slice().reverse().map(m => { const inSel = ms.indexOf(m) >= 0;
+    return '<tr style="' + (inSel ? 'background:#F3F6F1;' : '') + '">' + td(lbl(m), true) + TYPES.map(t => { const a = agg([m], t[0]); return td(a.rate == null ? '—' : (a.rate * 100).toFixed(1) + '%') + td(a.ret ? a.ret.toLocaleString('en-US') : '—'); }).join('') + '</tr>'; }).join('');
+  const html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">' + A.map(card).join('') + '</div>' +
+    '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px;">By order month</div>' +
+    '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);"><thead><tr>' + th('Order month', true) +
+    TYPES.map(t => th(t[1] + ' · rate') + th('returns')).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:10px;">Order type from Power BI (returns model, order source: one-time, start subscription, rebill). Rate = returns ÷ orders of that type, by order month, same filters as the returns dashboard. A return can list more than one item and reason, so reasons are shares of the reasons recorded and don’t add up to the return count. Shaded rows are the months selected on the page. Recent months are still filling in.</div>';
+  cxDrill.open({ title: 'Why customers return, by order type', subtitle: sel.label ? 'Cards: ' + sel.label + ' (the months selected on the page)' : '', html: html });
+}
 function retTogglePicker(w) { const s = retState_(); if (w === 'p') s.openP = !s.openP; else s.open = !s.open; renderReturns(true); }
 function retGoProducts() { const c = document.querySelector('[data-screen-label="Returns - Product Details"]'); if (!c) return;
   const sc = c.parentElement; sc.scrollTo({ top: c.offsetTop, behavior: 'smooth' }); try { history.replaceState(null, '', '#returns-products'); } catch (e) {} }
@@ -11247,7 +11292,7 @@ document.addEventListener('click', e => {
 
 window.psFunnelPicker = psFunnelPicker; window.psFunnelMode = psFunnelMode; window.psFunnelMonth = psFunnelMonth; window.psFunnelDetail = psFunnelDetail;
 window.psSetYear = psSetYear; window.psToggleMonth = psToggleMonth; window.psToggleAll = psToggleAll; window.renderPhoneSalesPage = renderPhoneSalesPage;
-window.retFocus = retFocus; window.retGoProducts = retGoProducts; window.retToggleTable = retToggleTable; window.retExpand = retExpand; window.retTogglePicker = retTogglePicker; window.retSetMode = retSetMode; window.retToggleMonth = retToggleMonth; window.retSetChart = retSetChart; window.renderReturns = renderReturns;
+window.retFocus = retFocus; window.retTypeDetail = retTypeDetail; window.retGoProducts = retGoProducts; window.retToggleTable = retToggleTable; window.retExpand = retExpand; window.retTogglePicker = retTogglePicker; window.retSetMode = retSetMode; window.retToggleMonth = retToggleMonth; window.retSetChart = retSetChart; window.renderReturns = renderReturns;
 
 // Contact Handling Split: a label stays inside its bar segment only if it fits the segment's actual width;
 // otherwise it moves to the column right of the bar, in the segment's color. Measured, so labels are never
@@ -11315,7 +11360,7 @@ function renderCostMix(force) {
     const nd = sr ? phoneNeed(pk.m, (sv.voice_calls_answered || 0) + (sv.voice_true_abandons || 0), sv.voice_aht_min) : null;
     if (nd && sr.phone_agents - nd.fte >= 1.5) story += ' Spend peaked at ' + k1(pk.total) + ' in ' + CXP.lab(pk.m) + ', with AI costs started and phone staffing still above need.'; }
   // Stacked monthly bars.
-  const wide = root.clientWidth > 900, W = Math.max(300, Math.round(root.clientWidth * (wide ? 0.64 : 1) - 40)), H = 150, pl = 8, pr = 8, pt = 16, pb = 20;
+  const wide = root.clientWidth > 900, W = Math.max(300, Math.round(root.clientWidth * (wide ? 0.64 : 1) - 40)), H = 166, pl = 8, pr = 8, pt = 32, pb = 20;
   const n = rows.length, slot = (W - pl - pr) / n, bw = Math.min(34, slot * 0.62), X = i => pl + slot * (i + 0.5);
   const mx = Math.max(...rows.map(r => r.total)) * 1.12, Y = v => pt + (1 - v / mx) * (H - pt - pb), every = Math.max(1, Math.ceil(44 / slot));
   const bars = rows.map((r, i) => { let y = H - pb; const seg = (v, c, nm) => { if (!(v > 0)) return ''; const h = (H - pt - pb) * v / mx; y -= h; return '<rect x="' + (X(i) - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + c + '"><title>' + CXP.lab(r.m) + ' · ' + nm + ': ' + usd(v) + '</title></rect>'; };
@@ -11324,8 +11369,16 @@ function renderCostMix(force) {
       ((i % every === 0 && i <= n - 1 - every) || i === n - 1 ? '<text x="' + X(i).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10" fill="#8A8273">' + lab(r.m) + '</text>' : ''); }).join('');
   const firstOf = f => allKeys.find(k => (byM[k] || {})[f] > 0);
   const launches = [['cost_flipcx', 'FlipCX'], ['cost_gorgias', 'Gorgias']].map(([f, nm]) => ({ k: firstOf(f), nm })).filter(o => o.k && o.k !== allKeys[0]);
-  const marks = launches.map(o => { const i = rows.findIndex(r => r.m === o.k); return i < 0 ? '' : '<text x="' + X(i).toFixed(1) + '" y="10" text-anchor="middle" font-size="10" font-weight="700" fill="' + C.ai + '">\u25be ' + o.nm + '</text>'; }).join('');
-  const svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Monthly contact center spend by type"><line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + (H - pb) + '" y2="' + (H - pb) + '" stroke="#E1DACE"/>' + bars + marks + '</svg>';
+  // Platform changes drawn as a break: a dashed line between the last month before and the first month on the new
+  // platform, labelled in words so nobody has to remember the dates.
+  const brkTxt = { FlipCX: 'FlipCX phone AI starts', Gorgias: 'Helpdesk switches to Gorgias' };
+  let lastEnd = -1e9, lane = 0;
+  const marks = launches.map(o => { const i = rows.findIndex(r => r.m === o.k); if (i < 0) return '';
+    const x = X(i) - slot / 2, t = brkTxt[o.nm] || (o.nm + ' starts'), tw = t.length * 5.4 + 10, right = x + tw > W - pr;
+    const x0 = right ? x - tw : x, y = (x0 < lastEnd + 6 && lane === 0) ? 23 : 11; lane = y === 23 ? 1 : 0; lastEnd = x0 + tw;
+    return '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (y - 9) + '" y2="' + (H - pb) + '" stroke="' + C.ai + '" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<text x="' + (right ? x - 4 : x + 4).toFixed(1) + '" y="' + y + '" text-anchor="' + (right ? 'end' : 'start') + '" font-size="10" font-weight="700" fill="' + C.ai + '">' + (right ? '\u25c2 ' : '') + CXP.esc(t) + (right ? '' : ' \u25b8') + '</text>'; }).join('');
+  const svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Monthly contact center spend by type"><line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + (H - pb) + '" y2="' + (H - pb) + '" stroke="#E1DACE"/>' + marks + bars + '</svg>';
   const sw = (c, t) => '<span style="display:inline-flex;align-items:center;gap:4px;"><i style="display:inline-block;width:9px;height:9px;background:' + c + ';"></i>' + t + '</span>';
   const legend = '<div style="display:flex;gap:12px;flex-wrap:wrap;font:700 11px Lato;color:' + MUT + ';">' + sw(C.people, 'People (BPO agents)') + sw(C.tools, 'Agent tools') + sw(C.ai, 'AI platforms') + '</div>';
   const left = '<div style="min-width:0;"><div style="font:400 13px/1.4 Lato;color:var(--ink);margin-bottom:4px;">' + CXP.esc(story) + '</div>' +
@@ -11575,7 +11628,12 @@ function renderStaffing(force) {
 (function () {
   let t = null; const run = () => { clearTimeout(t); t = setTimeout(() => { fitSplitLabels(); try { renderStaffing(); } catch (e) { console.warn('staffing', e); } try { renderRevTrend(); } catch (e) { console.warn('revtrend', e); } try { renderRoiBars(); } catch (e) { console.warn('roibars', e); } try { renderCostMix(); } catch (e) { console.warn('costmix', e); } try { renderHours(); } catch (e) { console.warn('hours', e); } try { renderReturns(); } catch (e) { console.warn('returns page', e); } try { renderPhoneSalesPage(); } catch (e) { console.warn('phone sales page', e); } try { renderRetentionPage(); } catch (e) { console.warn('retention page', e); } try { renderQualityPage(); } catch (e) { console.warn('quality page', e); } try { renderDeckExtras(); } catch (e) { console.warn('deck extras', e); } }, 60); };
   window.addEventListener('resize', run); window.addEventListener('load', run);
-  const start = () => new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true });
+  // Charts drawn at their card's size bail out while the page is hidden (passphrase gate, hidden tab). A size change
+  // isn't a DOM mutation, so watch the body and every chart root for size changes and redraw when they get room.
+  const ro = window.ResizeObserver ? new ResizeObserver(run) : null, seen = new WeakSet();
+  const watch = () => { if (!ro) return; [document.body, ...document.querySelectorAll('[data-revtrend-root],[data-roibars-root],[data-staffing-root],[data-costmix-root],[data-hours-root]')].forEach(e => { if (e && !seen.has(e)) { seen.add(e); ro.observe(e); } }); };
+  document.addEventListener('visibilitychange', run);
+  const start = () => { watch(); new MutationObserver(() => { watch(); run(); }).observe(document.body, { childList: true, subtree: true, characterData: true }); };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 
