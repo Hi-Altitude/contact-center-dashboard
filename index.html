@@ -5596,7 +5596,6 @@ a:hover{color:var(--ink-deep);}
 
     </div>
     <div data-sidebar-spacer="" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;">
-      <button data-sb-reset="" sc-camel-on-click="{{ clearSession }}" style="width:100%;background:transparent;color:#6B6559;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;">Sign out</button>
       <sc-if value="{{ isChrisB }}" hint-placeholder-val="{{ false }}">
         <div>
           <button sc-camel-on-click="{{ toggleReportingTools }}" style="width:100%;background:transparent;color:#B9B2A4;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -5609,10 +5608,25 @@ a:hover{color:var(--ink-deep);}
               <button sc-camel-on-click="{{ generateReport }}" style="width:100%;text-align:left;background:transparent;color:#EDE6D8;border:none;border-radius:5px;padding:8px 9px;font:700 12px/1.2 'Lato';cursor:pointer;">Generate Monthly Report</button>
               <button sc-camel-on-click="{{ toggleReportNumbers }}" style="width:100%;text-align:left;background:transparent;color:#EDE6D8;border:none;border-radius:5px;padding:8px 9px;font:700 12px/1.2 'Lato';cursor:pointer;">Edit AI &amp; Chargeback Numbers</button>
               <button sc-camel-on-click="{{ toggleTierCalc }}" style="width:100%;text-align:left;background:transparent;color:#EDE6D8;border:none;border-radius:5px;padding:8px 9px;font:700 12px/1.2 'Lato';cursor:pointer;">Gorgias Tier Calculator</button>
+              <button data-revoke-all="" sc-camel-on-click="{{ askRevokeAll }}" title="Emergency: every open session, including yours, has to sign in again" style="width:100%;text-align:left;background:transparent;color:#E39A8A;border:none;border-top:1px solid rgba(255,255,255,.1);border-radius:0;padding:9px 9px 8px;margin-top:2px;font:700 12px/1.2 'Lato';cursor:pointer;">⚠ Sign out all users</button>
+              <button data-lockdown="" sc-camel-on-click="{{ askLockdown }}" title="{{ lockdownTitle }}" style="width:100%;text-align:left;background:transparent;color:{{ lockdownColor }};border:none;border-radius:0 0 5px 5px;padding:8px 9px;font:700 12px/1.2 'Lato';cursor:pointer;">{{ lockdownLabel }}</button>
             </div>
           </div>
           </div>
 
+        </div>
+      </sc-if>
+      <sc-if value="{{ confirmShow }}" hint-placeholder-val="{{ false }}">
+        <div data-cx-modal-backdrop="" sc-camel-on-click="{{ confirmNo }}" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;">
+          <div data-confirm-dialog="" role="alertdialog" aria-modal="true" aria-labelledby="cx-confirm-title" aria-describedby="cx-confirm-body" tabindex="-1" sc-camel-on-click="{{ stopProp }}" style="background:#fff;color:var(--ink);text-align:left;border-radius:14px;padding:22px 24px 20px;width:min(460px,100%);box-shadow:0 18px 48px rgba(0,0,0,.3);border-top:5px solid {{ confirmAccent }};">
+            <div id="cx-confirm-title" style="font:600 24px/1.2 'Playfair Display';color:var(--ink);">Do you really want to do this?</div>
+            <div style="font:700 13px/1.3 'Lato';letter-spacing:.06em;text-transform:uppercase;color:{{ confirmAccent }};margin-top:10px;">{{ confirmWhat }}</div>
+            <div id="cx-confirm-body" style="font:400 14px/1.5 'Lato';color:#5E5A52;margin-top:6px;">{{ confirmBody }}</div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap;">
+              <button data-confirm-no="" type="button" sc-camel-on-click="{{ confirmNo }}" style="background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:10px 18px;font:700 13px/1 'Lato';cursor:pointer;">Cancel</button>
+              <button data-confirm-yes="" type="button" sc-camel-on-click="{{ confirmYes }}" style="background:{{ confirmAccent }};color:#fff;border:none;border-radius:8px;padding:10px 18px;font:700 13px/1 'Lato';cursor:pointer;">{{ confirmYesLabel }}</button>
+            </div>
+          </div>
         </div>
       </sc-if>
       <sc-if value="{{ tierCalcShow }}" hint-placeholder-val="{{ false }}">
@@ -5717,6 +5731,15 @@ a:hover{color:var(--ink-deep);}
       </sc-if>
     </div>
     <div data-sidebar-footer="" style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);">
+      <div data-sb-account="" title="Signed in as {{ accountEmail }}" style="display:flex;align-items:center;gap:9px;padding:7px 7px 7px 8px;margin-bottom:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;">
+        <div aria-hidden="true" style="flex:0 0 32px;height:32px;border-radius:50%;background:var(--sage);color:var(--ink-deep);display:flex;align-items:center;justify-content:center;font:700 13px/1 'Lato';letter-spacing:.02em;">{{ accountInitials }}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font:700 13px/1.25 'Lato';color:#EDE6D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ accountName }}</div>
+          <div style="font:400 11.5px/1.3 'Lato';color:#B9B2A4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ accountEmail }}</div>
+          <sc-if value="{{ lockdownOn }}" hint-placeholder-val="{{ false }}"><div data-lock-pill="" title="Lockdown is on: only you can open the dashboard" style="display:block;width:fit-content;white-space:nowrap;margin-top:4px;background:#AF4848;color:#fff;border-radius:999px;padding:2px 8px;font:700 10px/1.3 'Lato';letter-spacing:.04em;text-transform:uppercase;">🔒 Locked to you</div></sc-if>
+        </div>
+        <button data-sb-reset="" type="button" sc-camel-on-click="{{ clearSession }}" aria-label="Sign out" title="Sign out" style="flex:0 0 30px;height:30px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:0;color:#EDE6D8;cursor:pointer;"><svg width="15" height="15" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6"/><path d="M10.5 11 13.5 8l-3-3"/><path d="M13.5 8H6"/></svg></button>
+      </div>
       <div data-sb-srclabel="" style="font:400 13px/1.4 'Lato';color:#B9B2A4;">Data source</div>
       <div data-sb-feed="" style="font:700 13px/1.4 'Lato';color:#EDE6D8;">CX Metrics feed</div>
       <div style="font:400 12px/1.4 'Lato';color:#B9B2A4;">Data as of {{ dataAsOfLabel }}</div>
@@ -7173,7 +7196,12 @@ a:hover{color:var(--ink-deep);}
 
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
       <div style="min-width:0;flex:1 1 380px;">
-        <span role="button" tabindex="0" sc-camel-on-click="{{ backToDashboardFromExec }}" style="cursor:pointer;display:inline-block;font:700 12px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">← Full Dashboard</span>
+        <div data-exec-account="" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px;">
+        <span role="button" tabindex="0" sc-camel-on-click="{{ backToDashboardFromExec }}" style="cursor:pointer;display:inline-block;font:700 12px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);">← Full Dashboard</span>
+          <span style="width:1px;height:12px;background:var(--line);" aria-hidden="true"></span>
+          <span title="{{ accountEmail }}" style="display:inline-flex;align-items:center;gap:6px;font:400 12px/1 'Lato';color:var(--muted);"><span aria-hidden="true" style="width:20px;height:20px;border-radius:50%;background:var(--sage-deep);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 9.5px/1 'Lato';">{{ accountInitials }}</span>Signed in as <b style="color:var(--ink);font-weight:700;">{{ accountName }}</b></span>
+          <span role="button" tabindex="0" sc-camel-on-click="{{ clearSession }}" style="cursor:pointer;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;">Sign out</span>
+        </div>
         <div style="font:500 30px/1.15 'Playfair Display';color:var(--sage-deep);letter-spacing:-.01em;">How is the Contact Center doing?</div>
         <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:8px;">{{ execPeriodLabel }}</div>
         <sc-if value="{{ execHasLagNote }}" hint-placeholder-val="{{ false }}"><div style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:8px;max-width:520px;">{{ execLagNote }}</div></sc-if>
@@ -11841,7 +11869,7 @@ class Component extends DCLogic {
     return { rows: null, loading: true, error: null, lastFetched: null, activeSection: 'contact-center', sankeyDropdownOpen: false,
       ccFilterMonths: null, ccFilterPrev: undefined, ccFilterOpen: false, revFilterMonths: null, revFilterPrev: undefined, revFilterOpen: false,
       showExecSummary: false, execSubMode: 'executive', execPeriodMode: 'month',
-      unlocked: !!stored, ssoError: '', loggedInEmail: stored ? stored.email : null, reportingToolsOpen: false,
+      unlocked: !!stored, ssoError: '', loggedInEmail: stored ? stored.email : null, loggedInName: stored ? (stored.name || '') : '', reportingToolsOpen: false,
       showReportDeck: false, scorecards: null, scorecardsError: null, scorecardsLoading: false, reportNumbersOpen: false, reportNumbers: readReportNumbers(), presentMode: false, expandedCard: null,
       phoneSales: null, phoneSalesError: null, phoneSalesLoading: false,
       goalHistory: readGoalHistory(), goalEditorOpen: null, goalDraftValue: '', goalDraftMonth: '', goalHoverMetric: null, goalPinnedMetric: null };
@@ -11854,17 +11882,51 @@ class Component extends DCLogic {
     if (c.hd !== SSO_DOMAIN) { this.setState({ ssoError: 'Use your hialtitudebrands.com account (' + c.email + ' can’t open this dashboard).' }); try { google.accounts.id.disableAutoSelect(); } catch (e) {} return; }
     const email = String(c.email).toLowerCase();
     this._ssoCred = cred;
-    writeSso({ cred, email, exp: c.exp });
-    this.setState({ unlocked: true, ssoError: '', loggedInEmail: email });
+    writeSso({ cred, email, name: c.name || '', exp: c.exp });
+    this.setState({ unlocked: true, ssoError: '', loggedInEmail: email, loggedInName: c.name || '' });
     this.loadData().then(() => this.goToInitialHash());
   };
 
   clearSession = (msg) => {
     clearSso(); this._ssoCred = null; this._feed = null;
     try { if (window.google && google.accounts) google.accounts.id.disableAutoSelect(); } catch (e) {}
-    this.setState({ unlocked: false, ssoError: typeof msg === 'string' ? msg : '', loggedInEmail: null, reportingToolsOpen: false });
+    this.setState({ unlocked: false, ssoError: typeof msg === 'string' ? msg : '', loggedInEmail: null, loggedInName: '', reportingToolsOpen: false });
   };
 
+  // Emergency controls (owner only). Each asks "Do you really want to do this?" in an in-page dialog first; the feed
+  // re-checks that the request comes from the owner's verified account before acting.
+  //   Sign out all users: sign-ins issued before now are refused, so every open session (yours too) signs in again.
+  //   Lockdown: only the owner can open the dashboard until it is lifted; everyone else sees a "locked" message.
+  askRevokeAll = () => this.setState({ confirmAction: 'revoke', reportingToolsOpen: false });
+  askLockdown = () => this.setState(s => ({ confirmAction: s.lockdownOn ? 'unlock' : 'lock', reportingToolsOpen: false }));
+  confirmNo = () => this.setState({ confirmAction: null });
+  ownerAction = async (action) => {
+    const res = await fetchWithTimeout(FEED_ENDPOINT + '?action=' + action + '&id_token=' + encodeURIComponent(this._ssoCred || ''), { cache: 'no-store' });
+    const r = JSON.parse(await res.text());
+    if (!r || !r.ok) throw new Error(r && r.error || 'no reply');
+    return r;
+  };
+  confirmYes = async () => {
+    const act = this.state.confirmAction;
+    this.setState({ confirmAction: null });
+    try {
+      if (act === 'revoke') {
+        const r = await this.ownerAction('revoke_all');
+        const t = new Date(r.signed_out_at * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        this.clearSession('All users were signed out at ' + t + '. Sign in again to continue.');
+      } else if (act === 'lock' || act === 'unlock') {
+        const r = await this.ownerAction(act === 'lock' ? 'lockdown_on' : 'lockdown_off');
+        this.setState({ lockdownOn: !!r.lockdown });
+      }
+    } catch (e) {
+      window.alert('That didn’t go through (' + (e && e.message || e) + '). Try again. If the dashboard can’t be reached, the same switches are in Apps Script: set FEED_SESSIONS_AFTER to the current time, or run feedLockdownOff.');
+    }
+  };
+  loadLockStatus = () => {
+    if (this._lockStatusFor === this._ssoCred) return;
+    this._lockStatusFor = this._ssoCred;
+    this.ownerAction('status').then(r => this.setState({ lockdownOn: !!r.lockdown })).catch(() => {});
+  };
   toggleReportingTools = () => this.setState(s => ({ reportingToolsOpen: !s.reportingToolsOpen }));
   toggleTierCalc = () => this.setState(s => ({ tierCalcOpen: !s.tierCalcOpen, reportingToolsOpen: false }));
   // Owner-only tools: compares a one-way SHA-256 hash of the Google-verified email (the feed only answers a token Google
@@ -13036,7 +13098,7 @@ class Component extends DCLogic {
     });
     this._a11yObs.observe(document.body, { childList: true, subtree: true });
     if (!document.getElementById('cx-a11y-style')) { const st = document.createElement('style'); st.id = 'cx-a11y-style';
-      st.textContent = ':focus-visible{outline:3px solid #B9852F !important;outline-offset:2px;border-radius:6px}[role="dialog"]:focus{outline:none}button[aria-disabled="true"]{opacity:.35;cursor:default}';
+      st.textContent = ':focus-visible{outline:3px solid #B9852F !important;outline-offset:2px;border-radius:6px}[role="dialog"]:focus,[role="alertdialog"]:focus{outline:none}button[aria-disabled="true"]{opacity:.35;cursor:default}';
       document.head.appendChild(st); }
     // Data is not fetched until Google sign-in hands over an ID token (see onCredential).
     window.__CX_SSO_CB = this.onCredential;
@@ -13075,6 +13137,7 @@ class Component extends DCLogic {
       const res = await fetchWithTimeout(url, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const text = await res.text();
+      if (/^\s*\{\s*"error"\s*:\s*"locked"/.test(text)) { this.clearSession('The dashboard is temporarily locked by its owner. Try again later, or contact the dashboard owner.'); return; }
       if (/^\s*\{\s*"error"\s*:\s*"unauthorized"/.test(text)) { this.clearSession('This account isn’t allowed, or the sign-in expired. Sign in again.'); return; }
       let rows;
       if (feedIsJson(text)) { this._feed = applyVerifiedMetrics(feedParse(text)); window.__CX_FEED = this._feed; FEED_BREAKS_RUNTIME = feedWithDefaultBreaks(this._feed.breaks); rows = feedToRows(this._feed); } // CX Metrics JSON feed
@@ -13855,8 +13918,20 @@ class Component extends DCLogic {
       platformNavCur: activeSection === 'platform' ? 'location' : 'false', phoneSalesNavCur: activeSection === 'phone-sales' ? 'location' : 'false', phoneFunnelNavCur: activeSection === 'phone-funnel' ? 'location' : 'false',
       projNavCur: activeSection === 'projection' ? 'location' : 'false', roiNavCur: activeSection === 'roi' ? 'location' : 'false',
       qualityNavCur: activeSection === 'quality' ? 'location' : 'false', retentionNavCur: activeSection === 'retention' ? 'location' : 'false',
-      clearSession: this.clearSession,
-      isChrisB: this.ownerCheck(this.state.loggedInEmail), tierCalcShow: !!(this.state.tierCalcOpen && this.state.ownerOk), toggleTierCalc: this.toggleTierCalc,
+      clearSession: this.clearSession, askRevokeAll: this.askRevokeAll, askLockdown: this.askLockdown,
+      lockdownOn: !!this.state.lockdownOn, lockdownLabel: this.state.lockdownOn ? '🔓 Unlock dashboard for everyone' : '🔒 Lock dashboard to me only',
+      lockdownColor: this.state.lockdownOn ? '#9DC59B' : '#E39A8A',
+      lockdownTitle: this.state.lockdownOn ? 'Lockdown is on: only you can open the dashboard' : 'Emergency: block everyone but you until you unlock it',
+      ...(() => { const a = this.state.confirmAction, C = {
+          revoke: ['Sign out all users', 'Every open dashboard session, including yours, will be signed out and must sign in again with a company Google account. Use this if a sign-in may have been stolen.', 'Yes, sign out all users', '#AF4848'],
+          lock: ['Lock the dashboard to you only', 'Everyone except you will be blocked and see a “temporarily locked” message, even with a valid company account, until you unlock it here. Your own session stays open.', 'Yes, lock the dashboard', '#AF4848'],
+          unlock: ['Unlock the dashboard for everyone', 'Anyone with a hialtitudebrands.com Google account will be able to sign in and open the dashboard again.', 'Yes, unlock it', '#5F7D5E'] }[a];
+        return { confirmShow: !!C, confirmWhat: C ? C[0] : '', confirmBody: C ? C[1] : '', confirmYesLabel: C ? C[2] : '', confirmAccent: C ? C[3] : '#AF4848',
+                 confirmYes: this.confirmYes, confirmNo: this.confirmNo }; })(),
+      ...(() => { const e = this.state.loggedInEmail || '', n = (this.state.loggedInName || '').trim() || e.split('@')[0];
+        const ini = (n.split(/[\s._-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
+        return { accountName: n, accountEmail: e, accountInitials: ini }; })(),
+      isChrisB: this.ownerCheck(this.state.loggedInEmail) && (this.loadLockStatus(), true), tierCalcShow: !!(this.state.tierCalcOpen && this.state.ownerOk), toggleTierCalc: this.toggleTierCalc,
       reportingToolsOpen: this.state.reportingToolsOpen,
       reportingToolsArrow: this.state.reportingToolsOpen ? '▴' : '▾',
       reportingToolsRot: this.state.reportingToolsOpen ? '-90deg' : '90deg', reportingToolsRows: this.state.reportingToolsOpen ? '1fr' : '0fr',
