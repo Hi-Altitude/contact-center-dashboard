@@ -9891,7 +9891,7 @@ function renderRetentionPage(force) {
   const chart = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Still subscribed at 90 days, by month of first order</div>' +
     '<div style="font:700 12px Lato;"><span style="color:' + PH + ';">● Phone</span> &nbsp; <span style="color:' + WEB + ';">● Web</span> &nbsp; <span style="color:#8A8273;font-weight:400;">shaded = months shown above</span></div></div>' +
-    '<svg viewBox="0 0 ' + W + ' ' + H + '" data-spark="' + CXP.esc(JSON.stringify(xs.map(m => [+xi(m).toFixed(1), +yi(rate(m, 'phone')).toFixed(1), CXP.lab(m), 'Phone ' + CXP.p1(rate(m, 'phone')), 'Web ' + CXP.p1(rate(m, 'web'))]))) + '" data-spark-col="' + PH + '" style="width:100%;height:auto;display:block;margin-top:6px;cursor:crosshair;">' + band + grid +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" data-spark="' + CXP.esc(JSON.stringify(xs.map(m => [+xi(m).toFixed(1), +yi(rate(m, 'phone')).toFixed(1), CXP.lab(m), 'Phone ' + CXP.p1(rate(m, 'phone')), '', [[+yi(rate(m, 'web')).toFixed(1), WEB, 'Web ' + CXP.p1(rate(m, 'web'))]]]))) + '" data-spark-col="' + PH + '" style="width:100%;height:auto;display:block;margin-top:6px;cursor:crosshair;">' + band + grid +
     '<path d="' + line('web') + '" fill="none" stroke="' + WEB + '" stroke-width="2.5"/><path d="' + line('phone') + '" fill="none" stroke="#6B4770" stroke-width="2.5"/>' + dots('web') + dots('phone') + ticks + '</svg>' +
     '<div style="font:400 12px/1.4 Lato;color:var(--muted);">Phone months hold about 150–250 subscriptions, so a single month can swing a few points; compare several months together.</div></div>';
   const presets = [['last3', 'Last 3 months with 90-day data'], ['last6', 'Last 6 months (default)'], ['last12', 'Last 12 months'], ['all', 'All months since ' + CXP.lab(RET_FROM)]];
@@ -10619,7 +10619,9 @@ function renderPhoneSalesPage(force) {
         '<span style="font:400 11px Lato;color:' + MUTED + ';">' + mLab(t.ms[base]) + ' – ' + mLab(t.ms[n - 1]) + '</span></div>' +
         '<div style="margin:6px 0 2px;font:700 14px/1.2 Lato;color:' + J.col + ';">' + J.head + ' <span style="font-weight:400;font-size:12px;">' + J.gapTxt + '</span></div>' +
         '<div style="font:700 11px/1.35 Lato;color:' + J.trend.c + ';">' + J.trend.t + '</div>' +
-        '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;margin-top:4px;" role="img" aria-label="' + title + ': phone ' + fmtV(Pv[lp]) + ', web ' + fmtV(Wv[lw]) + '">' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" data-spark="' + CXP.esc(JSON.stringify(t.ms.map((m, k) => k < base || (Pv[k] == null && Wv[k] == null) ? null :
+            [+X(k).toFixed(1), Pv[k] == null ? null : +Y(Pv[k]).toFixed(1), mLab(m), Pv[k] == null ? '' : 'Phone ' + fmtV(Pv[k]), '', Wv[k] == null ? [] : [[+Y(Wv[k]).toFixed(1), '#A39B8C', wName + ' ' + fmtV(Wv[k])]]]).filter(Boolean))) +
+          '" data-spark-col="' + PHD + '" style="width:100%;height:auto;display:block;margin-top:4px;cursor:crosshair;" role="img" aria-label="' + title + ': phone ' + fmtV(Pv[lp]) + ', web ' + fmtV(Wv[lw]) + '">' +
           ticks.map(v => '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#EFEAE0" stroke-width="1"/>' +
             '<text x="' + (L - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end" font-family="Lato" font-size="10" fill="#8C8578">' + fmtV(v) + '</text>').join('') +
           t.ms.map((m, k) => k < base ? '' : '<text x="' + X(k).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-family="Lato" font-size="10" fill="#8C8578">' + MN[+m.slice(5) - 1] + '</text>').join('') +
@@ -11769,17 +11771,19 @@ function renderStaffing(force) {
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 
-// Sparkline hover: any <svg data-spark='[[x, y, month, value, note], …]'> (viewBox coordinates) shows a dot on the
-// nearest month and a tooltip with its value. The dot and tooltip live outside <body> so the page's redraw observer
+// Sparkline hover: any <svg data-spark='[[x, y, month, value, note, extra], …]'> (viewBox coordinates) shows a dot on the
+// nearest month and a tooltip with its value. Optional extra = [[y, colour, text], …] adds a dot and a tooltip line for each
+// other line in the chart (e.g. web next to phone), so every line in a multi-line chart answers the hover. The dot and tooltip live outside <body> so the page's redraw observer
 // (which watches body) never fires on mouse moves, and nothing is added to the template-managed SVG.
 (function cxSparkHover() {
-  let dot = null, tip = null, cache = { s: '', v: [] };
+  let dot = null, tip = null, cache = { s: '', v: [] }; const extraDots = [];
+  const xdot = i => { if (!extraDots[i]) { const d = document.createElement('div'); d.style.cssText = dot.style.cssText; d.style.display = 'none'; document.documentElement.appendChild(d); extraDots[i] = d; } return extraDots[i]; };
   const ensure = () => { if (dot) return;
     dot = document.createElement('div'); tip = document.createElement('div');
     dot.style.cssText = 'position:fixed;z-index:99998;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none;display:none;';
     tip.style.cssText = 'position:fixed;z-index:99999;pointer-events:none;display:none;background:#2E2B26;color:#fff;border-radius:6px;padding:6px 9px;font:400 12px/1.35 Lato,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);';
     document.documentElement.appendChild(dot); document.documentElement.appendChild(tip); };
-  const hide = () => { if (dot) { dot.style.display = 'none'; tip.style.display = 'none'; } };
+  const hide = () => { if (dot) { dot.style.display = 'none'; tip.style.display = 'none'; } extraDots.forEach(d => { d.style.display = 'none'; }); };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const move = e => {
     const svg = e.target && e.target.closest ? e.target.closest('svg[data-spark]') : null;
@@ -11793,8 +11797,16 @@ function renderStaffing(force) {
     const sp = svg.createSVGPoint(); sp.x = best[0]; sp.y = best[1]; const scr = sp.matrixTransform(m);
     ensure();
     dot.style.background = best[4] && /^(Old|Before)/.test(best[4]) ? '#A39B8C' : (svg.getAttribute('data-spark-col') || '#2E2B26'); // grey on months before a definition change
-    dot.style.left = scr.x + 'px'; dot.style.top = scr.y + 'px'; dot.style.display = 'block';
-    tip.innerHTML = '<span style="opacity:.75;">' + esc(best[2]) + '</span> &nbsp;<b>' + esc(best[3]) + '</b>' + (best[4] ? '<div style="opacity:.75;font-size:11px;">' + esc(best[4]) + '</div>' : '');
+    dot.style.left = scr.x + 'px'; dot.style.top = scr.y + 'px'; dot.style.display = best[1] == null ? 'none' : 'block';
+    const ex = Array.isArray(best[5]) ? best[5] : [];
+    extraDots.forEach(d => { d.style.display = 'none'; });
+    ex.forEach((e, i) => { if (e[0] == null) return; const q = svg.createSVGPoint(); q.x = best[0]; q.y = e[0]; const sc = q.matrixTransform(m), d = xdot(i);
+      d.style.background = e[1] || '#A39B8C'; d.style.left = sc.x + 'px'; d.style.top = sc.y + 'px'; d.style.display = 'block'; });
+    const sw = c => '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + c + ';margin-right:6px;vertical-align:1px;"></span>';
+    tip.innerHTML = ex.length
+      ? '<div style="opacity:.75;">' + esc(best[2]) + '</div>' + (best[3] ? '<div>' + sw(dot.style.background) + '<b>' + esc(best[3]) + '</b></div>' : '') +
+        ex.map(e => e[2] ? '<div>' + sw(e[1] || '#A39B8C') + '<b>' + esc(e[2]) + '</b></div>' : '').join('') + (best[4] ? '<div style="opacity:.75;font-size:11px;">' + esc(best[4]) + '</div>' : '')
+      : '<span style="opacity:.75;">' + esc(best[2]) + '</span> &nbsp;<b>' + esc(best[3]) + '</b>' + (best[4] ? '<div style="opacity:.75;font-size:11px;">' + esc(best[4]) + '</div>' : '');
     tip.style.display = 'block';
     const tw = tip.offsetWidth, th = tip.offsetHeight;
     let x = scr.x - tw / 2, y = scr.y - th - 12;
@@ -15887,7 +15899,7 @@ class Component extends DCLogic {
       hasSubData, hasNoSubData: !hasSubData, hasSaveRate, subCardPeriodLabel, subStatFontSize,
       hasSubSpark, subSparkPoints, subSparkDots, subSparkMonthsLabel, sparkMonthY,
       hasSubDollarSpark, subDollarSparkPoints, subDollarSparkDots,
-      subSparkHoverWide: JSON.stringify(subSparkRows.map(p => { const d = subDollarSparkRows.find(q => q.month === p.month); return [+sparkXForWide(p.i).toFixed(1), +sparkYFor(p.pct).toFixed(1), p.month, p.pct.toFixed(1) + '% saved', d ? '$' + Math.round(d.dollars).toLocaleString('en-US') + ' in rebills kept (est.)' : '']; })),
+      subSparkHoverWide: JSON.stringify(subSparkRows.map(p => { const d = subDollarSparkRows.find(q => q.month === p.month); return [+sparkXForWide(p.i).toFixed(1), +sparkYFor(p.pct).toFixed(1), p.month, p.pct.toFixed(1) + '% saved', '', d ? [[+dollarYFor(d.dollars).toFixed(1), 'var(--revenue)', '$' + Math.round(d.dollars).toLocaleString('en-US') + ' in rebills kept (est.)']] : []]; })),
       subSparkPointsWide: subSparkRows.map(p => sparkXForWide(p.i).toFixed(1) + ',' + sparkYFor(p.pct).toFixed(1)).join(' '),
       subDollarSparkPointsWide: subDollarSparkRows.map(p => sparkXForWide(p.i).toFixed(1) + ',' + dollarYFor(p.dollars).toFixed(1)).join(' '),
       subSparkDotsWide: subSparkRows.map((p, idx) => { const x = sparkXForWide(p.i), y = sparkYFor(p.pct); const dollarY = dollarYByI.get(p.i); let labelY; if (dollarY !== undefined) { const ry = resolveLabelYs([{ key: 'pct', y: y - 16 }, { key: 'dollar', y: dollarY + 14 }], 20, 4, sparkMonthY - 12); labelY = Math.round(ry.pct); } else { labelY = Math.round(y - 16); } return { x: x.toFixed(1), y: y.toFixed(1), xLabel: p.month.split(' ')[0], pctLabel: pct1(p.pct) + '%', labelY, showLabel: idx % sparkLabelStep === 0 || idx === subSparkRows.length - 1 }; }),
