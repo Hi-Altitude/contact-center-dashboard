@@ -6226,7 +6226,7 @@ a:hover{color:var(--ink-deep);}
 
       </div>
 
-      <div style="text-align:center;font:400 12px/1 'Lato';color:var(--muted);margin-top:2px;"><span style="color:#A0742B;font-style:italic;">&#9888;&#xFE0E; Amber</span> = the comparison spans a definition change (Mar 2025 Shopify launch, Sep 2026 Gorgias launch).</div><div data-howto-src="cc" hidden>Email = team emails sent&nbsp;·&nbsp;Phone = calls answered (agents + FlipCX) · Chat = Gorgias chat conversations&nbsp;·&nbsp;SMS = unique conversations&nbsp;·&nbsp;Monthly figures from the CX Metrics feed; returns update as new returns arrive · <span style="color:#A0742B;font-style:italic;">&#9888;&#xFE0E; amber italic</span> = comparison spans a data-definition change (e.g., the Mar 2025 Shopify launch for phone figures, or Gorgias replacing Chatty and Kustomer in Sep 2026), so it isn't like-for-like · Automation includes AI, flows and auto-responses, per Gorgias.</div>
+      <div data-howto-src="cc" hidden>Email = team emails sent&nbsp;·&nbsp;Phone = calls answered (agents + FlipCX) · Chat = Gorgias chat conversations&nbsp;·&nbsp;SMS = unique conversations&nbsp;·&nbsp;Monthly figures from the CX Metrics feed; returns update as new returns arrive · <span style="color:#A0742B;font-style:italic;">&#9888;&#xFE0E; amber italic</span> = comparison spans a data-definition change (e.g., the Mar 2025 Shopify launch for phone figures, or Gorgias replacing Chatty and Kustomer in Sep 2026), so it isn't like-for-like · Automation includes AI, flows and auto-responses, per Gorgias.</div>
     </section>
 
     <section data-report-section="" data-screen-label="Service Quality" style="flex-shrink:0;min-height:100vh;padding:14px 24px 20px;display:flex;flex-direction:column;box-sizing:border-box;border-top:1px solid var(--line);">
@@ -9373,26 +9373,92 @@ const SHOPIFY_BREAK = { ids: ['voice_calls_offered', 'voice_calls_answered', 'vo
   'phone_new_orders', 'phone_new_revenue', 'phone_aov', 'phone_conversion_rate', 'phone_rebills', 'phone_rebill_revenue',
   'revenue_per_call', 'phone_orders_share'], from: '2025-03', label: 'Shopify launch',
   note: 'Web orders moved from UltraCart to Shopify in Mar 2025 (first web orders Mar 11, full traffic by Mar 19; March is a mixed month). The switch changed the phone call mix, so phone figures before and after aren\u2019t like-for-like.' };
+// Breaks whose measured effect is smaller than normal month-to-month movement: listed under Methodology changes but never
+// flagged or used to hide a comparison (a real swing must stay visible). Feed.gs marks these with minor: true; this list
+// covers feeds built before that.
+const MINOR_BREAK_IDS = ['flip_calls_total'];
+// Short names and measured effect for the Methodology changes list (fallback when the feed doesn't carry them).
+const BREAK_INFO = [
+  { id: 'phone_new_revenue', from: '2025-03', label: 'Shopify launch', effect: 'Web orders left the phone platform; the phone call mix changed' },
+  { id: 'voice_sla_pct', from: '2025-05', label: 'Phone on-time recalculated', effect: 'Earlier months ran 2.5\u20137.6 points higher' },
+  { id: 'chat_created', from: '2026-09', label: 'Gorgias switch', effect: 'New platform: tickets created and messages sent replace Kustomer/Chatty counts' },
+  { id: 'flip_calls_total', from: '2026-10', label: 'FlipCX console counts', effect: 'Within 0.2% (Sep 2026 check)' },
+  { id: 'voice_true_abandon_rate', from: '2026-10', label: 'Abandon rate recalculated', effect: 'Not measured; treated as a real change in method' },
+  { id: 'chat_sales_revenue', from: '2026-10', label: 'Gorgias sales attribution', effect: 'Gorgias AI Sales Agent attribution replaces Chatty' },
+  { id: 'cost_per_contact_blended', from: '2026-10', label: 'Invoice-based contact costs', effect: 'Invoices spread by days replace reported costs' },
+  { id: 'automation_rate_omni', from: '2026-10', label: 'Verified workload counts', effect: 'Not measured; treated as a real change in method' }
+];
+function breakInfo(b) { return BREAK_INFO.find(i => i.from === b.from && (b.ids || [])[0] === i.id) || BREAK_INFO.find(i => i.from === b.from && (b.ids || []).indexOf(i.id) >= 0) || {}; }
 function feedWithDefaultBreaks(breaks) {
-  const b = (breaks || []).slice();
-  if (!b.some(x => x.from === SHOPIFY_BREAK.from && (x.ids || []).indexOf('phone_new_revenue') >= 0)) b.push(SHOPIFY_BREAK);
+  const b = (breaks || []).map(x => Object.assign({}, x));
+  if (!b.some(x => x.from === SHOPIFY_BREAK.from && (x.ids || []).indexOf('phone_new_revenue') >= 0)) b.push(Object.assign({}, SHOPIFY_BREAK));
+  b.forEach(x => { const inf = breakInfo(x); if (!x.label && inf.label) x.label = inf.label; if (!x.effect && inf.effect) x.effect = inf.effect;
+    if ((x.ids || []).length && x.ids.every(id => MINOR_BREAK_IDS.indexOf(id) >= 0)) x.minor = true; });
   return b;
 }
+function breakName(b) { return (b && (b.label || breakInfo(b).label)) || 'definition change'; }
+function breakReturnLabel(b) { const y = +b.from.slice(0, 4) + 1; return formatMonthLabel(y + b.from.slice(4)); }
+function breakReturnPast(b) { const d = new Date(), ym = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); return (+b.from.slice(0, 4) + 1) + b.from.slice(4) <= ym; }
+// Severity of a comparison that spans a break: how much more of one side than the other was measured the new way
+// (0 = like-for-like, 1 = all old vs all new). At 0.5 or more the change mostly reflects the method change, so it is
+// shown in grey (not graded); below that it is mostly like-for-like, so it is graded as usual.
+// Months may be 'YYYY-MM' strings or month indexes, as long as the break month k uses the same form.
+const BREAK_SUPPRESS_AT = 0.5;
+function breakShift(k, msA, msB) {
+  const post = ms => (ms && ms.length ? ms.filter(m => m >= k).length / ms.length : null);
+  const a = post(msA), b = post(msB); return a == null || b == null ? 0 : Math.abs(a - b);
+}
+function breakSplit(ids, msA, msB) {
+  const sup = [], part = [];
+  (FEED_BREAKS_RUNTIME || []).forEach(br => { if (br.minor || !(br.ids || []).some(i => ids.indexOf(i) >= 0)) return;
+    const sh = breakShift(br.from, msA, msB); if (sh >= BREAK_SUPPRESS_AT) sup.push(br); else if (sh > 0) part.push(br); });
+  return { sup, part };
+}
+// Hidden tag that tells markDefinitionBreaks a comparison was left out (or partly spans a change), so the page note names it.
+function breakTag(brs, partial) { return (brs || []).map(b => { const i = FEED_BREAKS_RUNTIME.indexOf(b); return i < 0 ? '' : '<span data-brktag="">' + DEF_BREAK_MARK + String.fromCharCode((partial ? 0xE100 : 0xE000) + i) + '\u00a0</span>'; }).join(''); }
+function partialDaggerHtml(brs) { return ''; }   // mostly like-for-like: shown as normal (listed under Methodology changes)
+// What a left-out comparison shows instead: quiet, and one click from the Methodology changes list.
+const BREAK_GREY = '#8A8377';
+function breakWhy(brs) { const n = (brs || []).map(b => breakName(b) + ' (' + formatMonthLabel(b.from) + ')'); return 'Spans the ' + (n.length ? n.join(' and ') : 'a method or platform change') + ', so this change mostly reflects that, not performance.'; }
+// A change that mostly spans a method or platform change: still shown, in neutral grey (never graded good or bad),
+// with the reason on hover; the page note names the change.
+function greyChangeHtml(txt, brs, pill) { return '<span onclick="cxMethodology()" title="' + breakWhy(brs).replace(/"/g, '&quot;') + ' Click for Methodology changes." style="cursor:help;' + (pill ? 'display:inline-block;font:700 12px/1 Lato;color:#fff;background:#A39B8C;border-radius:999px;padding:5px 10px;' : 'font-weight:700;color:' + BREAK_GREY + ';') + '">' + txt + '<span style="margin-left:4px;font-weight:700;">*</span></span>' + breakTag(brs); }
+// Methodology changes: every break, with its date, what changed and how big the effect was.
+window.cxMethodology = function () {
+  const list = (FEED_BREAKS_RUNTIME || []).slice().sort((a, b) => (a.from < b.from ? 1 : -1));
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rows = list.map(b => '<tr><td style="padding:8px 10px;border-bottom:1px solid #EFEAE0;white-space:nowrap;font-weight:700;">' + esc(formatMonthLabel(b.from)) + '</td>' +
+    '<td style="padding:8px 10px;border-bottom:1px solid #EFEAE0;"><b>' + esc(breakName(b)) + '</b><div style="color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px;">' + esc(b.note || '') + '</div></td>' +
+    '<td style="padding:8px 10px;border-bottom:1px solid #EFEAE0;font-size:13px;">' + esc(b.effect || breakInfo(b).effect || '\u2014') + '</td>' +
+    '<td style="padding:8px 10px;border-bottom:1px solid #EFEAE0;font-size:13px;color:var(--muted);">' + (b.minor ? 'Too small to matter; never flagged' : 'Changes mostly across it are shown in grey with *, not graded better or worse.' + (breakReturnPast(b) ? '' : ' Same-month year-over-year is like-for-like again from ' + esc(breakReturnLabel(b)) + '.')) + '</td></tr>').join('');
+  const html = '<div style="font:400 14px/1.45 Lato;color:var(--ink);max-width:900px;"><p style="margin:0 0 10px;">When the way a number is measured, or the platform behind it, changes, a before-and-after comparison partly shows that change rather than real performance. Those changes are still shown, with their numbers, but in grey with * instead of green or red. A comparison with only a few months from before a change is graded as usual. Trend charts show every month and mark each change. Changes too small to matter are listed here but never flagged.</p>' +
+    '<table style="border-collapse:collapse;width:100%;font:400 14px Lato;"><thead><tr style="text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;"><th style="padding:6px 10px;">From</th><th style="padding:6px 10px;">What changed</th><th style="padding:6px 10px;">Effect</th><th style="padding:6px 10px;">On the dashboard</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  if (window.cxDrill) window.cxDrill.open({ title: 'Methodology changes', html });
+};
 // A metric can have more than one definition change (e.g. the Shopify launch and a later tool switch).
 function feedBreakIdxs(field) {
   const id = FEED_FIELD_IDS[field]; if (!id) return [];
-  return FEED_BREAKS_RUNTIME.filter(x => (x.ids || []).indexOf(id) >= 0).map(b => monthIdx(formatMonthLabel(b.from)));
+  return FEED_BREAKS_RUNTIME.filter(x => !x.minor && (x.ids || []).indexOf(id) >= 0).map(b => monthIdx(formatMonthLabel(b.from)));
 }
 function feedBreakIdx(field) { const a = feedBreakIdxs(field); return a.length ? a[0] : null; }
+// 1 + index of a break the comparison mostly spans (shown in grey), or -(1 + index) of one it partly spans (graded as usual),
+// or 0. Only method/platform changes count: a comparison that doesn't span one is always shown, however large the change.
 function feedCrosses(field, rowsA, rowsB) {
-  return feedBreakIdxs(field).some(k => {
-    const side = rs => { const ms = (rs || []).filter(Boolean).map(r => monthIdx(r.month)); return { pre: ms.some(m => m < k), post: ms.some(m => m >= k) }; };
-    const a = side(rowsA), b = side(rowsB);
-    return (a.post && b.pre) || (a.pre && b.post);
-  });
+  const id = FEED_FIELD_IDS[field]; if (!id) return 0;
+  const ms = rs => (rs || []).filter(Boolean).map(r => monthIdx(r.month));
+  const a = ms(rowsA), b = ms(rowsB); let part = 0;
+  for (let i = 0; i < FEED_BREAKS_RUNTIME.length; i++) {
+    const br = FEED_BREAKS_RUNTIME[i]; if (br.minor || (br.ids || []).indexOf(id) < 0) continue;
+    const sh = breakShift(monthIdx(formatMonthLabel(br.from)), a, b);
+    if (sh >= BREAK_SUPPRESS_AT) return i + 1;
+    if (sh > 0 && !part) part = -(i + 1);
+  }
+  return part;
 }
 const DEF_BREAK_MARK = '\u2063';
-function feedDagger(label, crosses) { return label && crosses ? DEF_BREAK_MARK + '\u26A0\uFE0E ' + label : label; }
+// A comparison that crosses a break is tagged (invisible marker + break number) and then hidden by markDefinitionBreaks;
+// the page's description line says which change it was and when the comparison returns.
+function feedDagger(label, crosses) { return label && crosses ? DEF_BREAK_MARK + String.fromCharCode(crosses > 0 ? 0xE000 + crosses - 1 : 0xE100 - crosses - 1) + label : label; }
 
 // ---- Verified workload metrics (Dec 2026 audit) ----
 // From Oct 2026 (first full month with Gorgias and the FlipCX console) the contact metrics use matched source counts:
@@ -9655,13 +9721,13 @@ const CXP = {
       '<span style="font:700 13px/1 Lato;color:var(--ink);min-width:44px;text-align:right;">' + fmt(x.v) + '</span></div>';
     let chip = '';
     if (now && was && now.v != null && was.v != null) {
-      if (o.crossed && o.crossedQuiet) { const d = now.v - was.v; // the section's one warning line explains it; the chip just states the change, in grey
-        chip = '<span title="Not like-for-like: see the note above these cards" style="display:inline-block;font:700 12px/1 Lato;color:var(--ink);background:#EFEAE0;border-radius:999px;padding:5px 10px;">' +
-          (Math.abs(d) < (o.flatAt || 1e-9) ? 'no change' : (d > 0 ? '▲ up ' : '▼ down ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d)))) + '</span>'; }
-      else if (o.crossed) chip = '<span style="display:inline-block;font:700 12px/1 Lato;color:#8C6A3F;background:#F6EFE3;border-radius:999px;padding:5px 10px;">⚠ not like-for-like</span>';
+      // A change that mostly spans a method or platform change is shown in grey, not graded better or worse.
+      if (o.crossed) { const d = now.v - was.v, flat = Math.abs(d) < (o.flatAt || 1e-9);
+        chip = greyChangeHtml(flat ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))) + (d > 0 ? ' higher' : ' lower') + (o.chipSuffix || ''), o.crossedBreaks || (Array.isArray(o.crossed) ? o.crossed : []), true); }
       else { const d = now.v - was.v, flat = Math.abs(d) < (o.flatAt || 1e-9), good = o.lowerBetter ? d < 0 : d > 0;
         chip = '<span style="display:inline-block;font:700 12px/1 Lato;color:#fff;background:' + (flat ? '#A39B8C' : good ? 'var(--sage-deep)' : '#AF4848') + ';border-radius:999px;padding:5px 10px;">' +
-          (flat ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))) + (good ? ' better' : ' worse')) + (o.chipSuffix || '') + '</span>'; }
+          (flat ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))) + (good ? ' better' : ' worse')) + (o.chipSuffix || '') + '</span>' +
+          (o.crossedPartial && o.crossedPartial.length ? partialDaggerHtml(o.crossedPartial) : ''); }
     }
     const keys = (o.goal ? '<span><b style="display:inline-block;width:2px;height:10px;background:var(--ink);vertical-align:-1px;"></b> ' + CXP.esc(o.goal.short || 'goal') + '</span>' : '') +
       (o.bench ? '<span><b style="display:inline-block;height:10px;border-left:2px dashed #6B7F96;vertical-align:-1px;"></b> ' + CXP.esc(o.bench.short || 'benchmark') + '</span>' : '');
@@ -9978,16 +10044,18 @@ function renderQualityPage(force) {
   const trendMs = iLast >= 0 ? allM.slice(Math.max(0, iLast - 12), iLast + 1) : [];
   // A comparison that straddles a definition change (feed breaks, e.g. the Sep 2026 Gorgias launch) is shown in amber,
   // never as good or bad news. AI handoffs only compare full Gorgias AI months (from SQ_FIRST_FULL).
-  const brks = (typeof FEED_BREAKS_RUNTIME !== 'undefined' ? FEED_BREAKS_RUNTIME : []);
-  const crosses = ids => brks.some(br => (br.ids || []).some(i => ids.indexOf(i) >= 0) && prior.some(m => m < br.from) && sel.some(m => m >= br.from));
+  const brks = (typeof FEED_BREAKS_RUNTIME !== 'undefined' ? FEED_BREAKS_RUNTIME : []).filter(b => !b.minor);
+  const crosses = ids => { const l = breakSplit(ids, prior, sel).sup; return l.length ? l : false; };   // breaks it mostly spans (grey) or false
+  const partly = ids => breakSplit(ids, prior, sel).part;                                              // breaks it partly spans (graded as usual)
   const delta = (now, was, lowerBetter, kind, ids) => {
     if (now == null || was == null || !prior.length) return '';
-    if (ids && crosses(ids)) return '<span title="The two periods are on opposite sides of a definition change, so they aren\u2019t like-for-like." style="font:italic 700 12px Lato;color:#A0742B;">\u26A0\uFE0E not comparable with ' + CXP.span(prior) + ' (definition change)</span>';
     const d = now - was, unit = kind === 'pts' ? ' pts' : (kind === 'pp' ? ' pts' : '');
     const mag = kind === 'pp' ? Math.abs(d * 100).toFixed(1) : (kind === 'pts' ? Math.abs(d).toFixed(1) : Math.abs(d).toFixed(0));
     const flat = Number(mag) === 0, good = lowerBetter ? d < 0 : d > 0;
+    if (ids && crosses(ids)) return greyChangeHtml(flat ? '▶ flat' : (d > 0 ? '▲ +' : '▼ −') + mag + unit, crosses(ids)) + ' vs ' + CXP.span(prior);
     const col = flat ? CXP.MUTED : (good ? CXP.GREEN : CXP.RED);
-    return '<span style="font:700 12px Lato;color:' + col + ';">' + (flat ? '▶ flat' : (d > 0 ? '▲ +' : '▼ −') + mag + unit) + '</span> vs ' + CXP.span(prior);
+    const pt = ids ? partly(ids) : [];
+    return '<span style="font:700 12px Lato;color:' + col + ';">' + (flat ? '▶ flat' : (d > 0 ? '▲ +' : '▼ −') + mag + unit) + '</span> vs ' + CXP.span(prior) + (pt.length ? partialDaggerHtml(pt) : '');
   };
   const spark = (f, color, fmt) => {
     const pts = trendMs.map(m => ({ m, v: f([m]) })).filter(x => x.v != null);
@@ -10034,11 +10102,11 @@ function renderQualityPage(force) {
   const slaNow = slaOf(sel), slaPrior = slaOf(prior);
   const slaGoal = (() => { try { return goalForMonth(readGoalHistory(), 'sla', CXP.lab(sel[sel.length - 1])); } catch (e) { return null; } })() || 80;
   const slaGoalR = slaGoal / 100, slaCol = slaNow == null ? null : (slaNow >= slaGoalR ? CXP.GREEN : (slaNow >= slaGoalR - 0.02 ? '#B9852F' : CXP.RED));
-  const slaCrossed = crosses(['voice_sla_pct']) || (prior.some(m => m < '2026-09') && sel.some(m => m >= '2026-09'));
+  const slaCrossed = crosses(['voice_sla_pct', 'chat_created', 'email_sent', 'sms_conversations']);   // phone recalculation (May 2025) or the Gorgias switch (Sep 2026)
   const cards = [
     kpi('Answered on time', '<span title="Phone: answered by an agent within 60 seconds. Email, chat, SMS: first reply within target, including AI (Gorgias SLA; before Sep 2026, Kustomer and Chatty SLA). Weighted by each channel’s volume.">Phone in 60 sec · digital first reply</span>', slaNow == null ? '—' : CXP.p1(slaNow), slaCol,
       slaNow == null ? icon('•', 'var(--muted)', 'No data') : icon(slaNow >= slaGoalR ? '✓' : '!', slaNow >= slaGoalR ? 'var(--sage-deep)' : (slaNow >= slaGoalR - 0.02 ? '#B9852F' : '#AF4848'), 'Goal ' + slaGoal + '%'),
-      [vsBars(slaNow, slaPrior, { min: 0.5, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: '#5F7D5E', crossed: slaCrossed,
+      [vsBars(slaNow, slaPrior, { min: 0.5, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: '#5F7D5E', crossed: slaCrossed, crossedPartial: partly(['voice_sla_pct', 'chat_created', 'email_sent', 'sms_conversations']),
          goal: { v: slaGoalR, label: 'Goal ' + slaGoal + '%', short: 'goal ' + slaGoal + '%' } }),
        SLA_CH.map(([l, k, wk]) => { const v = slaCh(sel, k, wk); return v == null ? '' : l + ' ' + b(CXP.p1(v)); }).filter(Boolean).join(' · ')],
       spark(slaOf, '#5F7D5E', v => CXP.p1(v))),
@@ -10050,7 +10118,7 @@ function renderQualityPage(force) {
       spark(csatOf, '#5F7D5E', v => v.toFixed(1))),
     kpi('Contacts automated', 'FlipCX calls + Gorgias workload', autoNow == null ? 'Not available' : CXP.p1(autoNow), null,
       trendIcon(autoNow, autoOf(prior), false, 'Higher is better'),
-      [vsBars(autoNow, autoOf(prior), { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: 'var(--ai)', crossed: crosses(['automation_rate_omni']) }),
+      [vsBars(autoNow, autoOf(prior), { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: 'var(--ai)', crossed: crosses(['automation_rate_omni']), crossedPartial: partly(['automation_rate_omni']) }),
        (() => { const vd = splitOf(sel); return chAuto.map(([l, v]) => l + ' ' + (l === 'Phone' && vd ? '<b title="Voice ' + CXP.p1(vd.voice) + ' (' + CXP.n0(vd.va) + ' of ' + CXP.n0(vd.vw) + ')" style="color:var(--ink);">' + CXP.p1(v) + '</b>' : b(v == null ? '—' : CXP.p1(v)))).join(' · '); })(),
        (() => { const vd = splitOf(sel); return (vd ? 'All digital <b title="Digital ' + CXP.p1(vd.digital) + ' (' + CXP.n0(vd.da) + ' of ' + CXP.n0(vd.dw) + ')" style="color:var(--ink);">' + CXP.p1(vd.digital) + '</b> · ' : '') + '<span title="Counts Shopping Assistant interactions; this is not support containment.">incl. Shopping Assistant</span>'; })()],
       spark(autoOf, 'var(--ai)', v => CXP.p1(v))),
@@ -10060,7 +10128,7 @@ function renderQualityPage(force) {
       spark(ms => ms.every(m => m >= SQ_FIRST_FULL) ? hoOf(ms) : null, 'var(--ai)', v => CXP.p1(v)) || '<div style="font:italic 400 12px Lato;color:var(--muted);">Trend starts once there are two full months with email AI live (from ' + CXP.lab(SQ_FIRST_FULL) + ').</div>'),
     kpi('Human workload', 'Contacts a person handled per 100 orders', wl == null ? '—' : String(Math.round(wl)), null,
       trendIcon(wl, wlPrior, true, 'Lower is better'),
-      [vsBars(wl, wlPrior, { min: 0, fmt: v => v.toFixed(1), dfmt: v => v.toFixed(1), flatAt: 0.05, color: 'var(--human)', lowerBetter: true, crossed: crosses(['contacts_human', 'contacts_total', 'contacts_per_order']) }), 'Excludes Amazon · lower is better'],
+      [vsBars(wl, wlPrior, { min: 0, fmt: v => v.toFixed(1), dfmt: v => v.toFixed(1), flatAt: 0.05, color: 'var(--human)', lowerBetter: true, crossed: crosses(['contacts_human', 'contacts_total', 'contacts_per_order']), crossedPartial: partly(['contacts_human', 'contacts_total', 'contacts_per_order']) }), 'Excludes Amazon · lower is better'],
       spark(wlOf, 'var(--human)', v => Math.round(v) + ' per 100')),
   ];
   // ---- CSAT: AI-involved vs people only (only channels with surveys) ----
@@ -10292,12 +10360,14 @@ function renderPhoneSalesPage(force) {
   // Definition breaks for phone figures (the Shopify launch, Mar 2025): a comparison whose two sides fall on opposite
   // sides of a break is shown in amber italic with a warning mark, never as green/red good or bad news.
   const brks = (typeof FEED_BREAKS_RUNTIME !== 'undefined' ? FEED_BREAKS_RUNTIME : []).filter(b => (b.ids || []).indexOf('phone_new_revenue') >= 0);
-  const crossYm = (a, b) => brks.some(br => { const k = br.from, side = l => ({ pre: l.some(m => m < k), post: l.some(m => m >= k) });
-    const x = side(a), y = side(b); return (x.pre && y.post) || (x.post && y.pre); });
+  // Mostly across a break: shown in grey. Partly (a few months on the old side): graded as usual.
+  const crossYm = (a, b) => brks.some(br => breakShift(br.from, a, b) >= BREAK_SUPPRESS_AT);
+  const partYm = (a, b) => brks.filter(br => { const sh = breakShift(br.from, a, b); return sh > 0 && sh < BREAK_SUPPRESS_AT; });
   let usedBreak = false;
   const brkNote = brks.length ? brks.map(b => b.note).join(' ') : '';
   const yoyCross = hasPrev && crossYm(monthsCur, prev.map(p => p.ym));
-  const amber = txt => { usedBreak = true; return '<span title="' + esc(brkNote) + '" style="display:inline-block;font:italic 700 13px/1 Lato;color:#A0742B;background:#F6EFE3;border-radius:12px;padding:5px 10px;">\u26A0\uFE0E ' + txt + '</span>'; };
+  const yoyPart = hasPrev && !yoyCross ? partYm(monthsCur, prev.map(p => p.ym)) : [];
+  const amber = (txt, pill) => { usedBreak = true; return greyChangeHtml(txt, brks, pill); };
   const prevLabel = hasPrev ? (monthsCur.length < 12 ? span(monthsCur) + ' ' + PY : PY) : '';
 
   // ---- pieces ----
@@ -10307,8 +10377,8 @@ function renderPhoneSalesPage(force) {
     if (now == null || base == null || !base) return '';
     const ch = now / base - 1, flat = Math.abs(ch) < 0.005;
     const txt = (flat ? '\u2248 same' : (ch > 0 ? '\u25B2 +' : '\u25BC ') + (ch * 100).toFixed(1) + '%') + ' vs ' + prevLabel;
-    if (yoyCross) return amber(txt.replace(/^[\u25B2\u25BC] /, ''));
-    return pill(txt, flat ? MUTED : (ch > 0 ? GREEN : RED), flat ? '#F0EDE7' : (ch > 0 ? '#E8EFE6' : '#F6E4E1'));
+    if (yoyCross) return amber(txt, true);
+    return pill(txt, flat ? MUTED : (ch > 0 ? GREEN : RED), flat ? '#F0EDE7' : (ch > 0 ? '#E8EFE6' : '#F6E4E1')) + (yoyPart.length ? partialDaggerHtml(yoyPart) : '');
   };
   const card = (title, big, sub, extra) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;min-width:0;">' +
     '<div style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">' + title + '</div>' +
@@ -10707,10 +10777,10 @@ function renderPhoneSalesPage(force) {
   // ---- KPI strip ----
   // Each card: this year (phone colour) vs the same months last year (grey), one chip for better / worse / not comparable.
   const vsPs = (now, was, fmt, dfmt) => CXP.vs({ now: now == null ? null : { label: Y, v: now }, was: !B || was == null ? null : { label: PY, v: was },
-    fmt, dfmt: d => (was ? (d / was * 100).toFixed(1) + '%' : dfmt(d)), color: PHD, crossed: false, chipSuffix: ' than ' + PY, labelW: 40, flatAt: Math.abs(was || 0) * 0.005 });
+    fmt, dfmt: d => (was ? (d / was * 100).toFixed(1) + '%' : dfmt(d)), color: PHD, crossed: yoyCross, crossedBreaks: brks, crossedPartial: yoyPart, chipSuffix: ' than ' + PY, labelW: 40, flatAt: Math.abs(was || 0) * 0.005 });
   if (yoyCross) usedBreak = true;
   // One not-like-for-like line for the whole strip (style rule: once per section, never on every card).
-  const kpiFlag = yoyCross ? '<div data-section-flag="" style="font:400 12px/1.35 Lato;color:#8C6A3F;background:#F6EFE3;border-radius:8px;padding:6px 10px;margin-bottom:6px;"><b>\u26A0\uFE0E Not like-for-like:</b> ' + CXP.esc(yearLabel + ' vs ' + (prevLabel || 'prior year')) + ' spans the ' + brks.map(b => (b.label || 'definition change') + ' (' + MN[+b.from.slice(5) - 1] + ' ' + b.from.slice(0, 4) + ')').join(', ') + ', so read the changes below with that in mind.</div>' : '';
+  const kpiFlag = '';   // a change across a break shows in grey; the page note names the change
   const kpis = kpiFlag + '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-bottom:6px;"><span style="color:' + PHD + ';">■ ' + yearLabel + '</span> &nbsp;vs&nbsp; <span style="color:#A39B8C;">■ ' + (prevLabel || 'prior year') + '</span></div>' +
     '<div style="display:grid;grid-template-columns:repeat(' + (root.clientWidth > 1100 ? 5 : root.clientWidth > 700 ? 2 : 1) + ',minmax(0,1fr));gap:12px;" data-ps-kpis="">' +
     card('Phone revenue', usdK(A.rev), 'new orders taken by phone agents', vsPs(A.rev, B && B.rev, usdK)) +
@@ -10785,8 +10855,8 @@ function renderPhoneSalesPage(force) {
     bars += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="11" fill="#8A8273">' + MN[m] + '</text>';
   }
   brks.forEach(br => { if (br.from.slice(0, 4) !== Y) return; const m = +br.from.slice(5) - 1, x = (padL + m * bw).toFixed(1);
-    bars += '<line x1="' + x + '" x2="' + x + '" y1="' + padT + '" y2="' + (H - padB) + '" stroke="#A0742B" stroke-width="1.5" stroke-dasharray="4 4"><title>' + esc(br.note) + '</title></line>' +
-      '<text x="' + (+x + 4) + '" y="' + (padT + 10) + '" font-size="11" font-style="italic" fill="#A0742B">\u26A0\uFE0E ' + esc(br.label || 'Definition change') + '</text>'; });
+    bars += '<line x1="' + x + '" x2="' + x + '" y1="' + padT + '" y2="' + (H - padB) + '" stroke="#A39B8C" stroke-width="1.5" stroke-dasharray="4 4"><title>' + esc(br.note) + '</title></line>' +
+      '<text x="' + (+x + 4) + '" y="' + (padT + 10) + '" font-size="11" font-style="italic" fill="#8A8377">' + esc(breakName(br)) + '</text>'; });
   const chart = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0;">' +
     '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;"><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Phone revenue by month · ' + Y + '</div>' +
     '<div style="font:400 12px Lato;color:' + MUTED + ';display:flex;gap:12px;align-items:center;"><span><span style="display:inline-block;width:10px;height:10px;background:' + SALE + ';border-radius:2px;"></span> On sale</span><span><span style="display:inline-block;width:10px;height:10px;background:' + REG + ';border-radius:2px;"></span> Regular</span>' +
@@ -10809,7 +10879,7 @@ function renderPhoneSalesPage(force) {
       td(M.days + (saleDays ? ' <span style="color:' + SALE + ';font-weight:700;">(' + saleDays + ' sale)</span>' : '')) +
       td('<b>' + usd0(M.rev) + '</b>') +
       td(yoy == null ? '<span style="color:' + MUTED + ';">no ' + MN[+ym.slice(5) - 1] + ' ' + PY + '</span>' : (crossYm([ym], [PY + ym.slice(4)])
-        ? (usedBreak = true, '<span title="' + esc(brkNote) + '" style="font-weight:700;font-style:italic;color:#A0742B;">\u26A0\uFE0E ' + (yoy >= 0 ? '+' : '\u2212') + Math.abs(yoy * 100).toFixed(0) + '%</span>')
+        ? amber((yoy >= 0 ? '+' : '\u2212') + Math.abs(yoy * 100).toFixed(0) + '%')
         : '<span style="font-weight:700;color:' + (yoy >= 0 ? GREEN : RED) + ';">' + (yoy >= 0 ? '+' : '\u2212') + Math.abs(yoy * 100).toFixed(0) + '%</span>') + ' <span style="font:400 11px Lato;color:' + MUTED + ';">vs ' + MN[+ym.slice(5) - 1] + ' ' + PY + '</span>') +
       td(usd0(M.revDay)) + td(usd2(M.aov || 0)) + td(pc(M.conv, 2)) + td(n0(M.ord)) + td((M.ordDay || 0).toFixed(1)) + '<td style="border-bottom:1px solid #F0EBE2;"></td></tr>';
     if (open) ps_.forEach(p => {
@@ -10823,7 +10893,7 @@ function renderPhoneSalesPage(force) {
   });
   rowsHtml += '<tr style="background:#EFEBE4;font-weight:700;">' +
     '<td style="padding:9px 8px;">' + Y + ' total' + (monthsCur.length < 12 ? ' (' + span(monthsCur) + ')' : '') + '</td>' + td(A.days + (sl.days ? ' <span style="color:' + SALE + ';">(' + sl.days + ' sale)</span>' : '')) + td(usd0(A.rev)) +
-    td(B ? (yoyCross ? '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' : '<span style="color:' + (A.rev >= B.rev ? GREEN : RED) + ';">') + (A.rev >= B.rev ? '+' : '\u2212') + Math.abs((A.rev / B.rev - 1) * 100).toFixed(0) + '%</span> <span style="font:400 11px Lato;color:' + MUTED + ';">vs ' + (prevLabel || PY) + '</span>' : '') +
+    td(B ? ((yoyCross ? amber((A.rev >= B.rev ? '+' : '\u2212') + Math.abs((A.rev / B.rev - 1) * 100).toFixed(0) + '%') : '<span style="color:' + (A.rev >= B.rev ? GREEN : RED) + ';">' + (A.rev >= B.rev ? '+' : '\u2212') + Math.abs((A.rev / B.rev - 1) * 100).toFixed(0) + '%</span>') + ' <span style="font:400 11px Lato;color:' + MUTED + ';">vs ' + (prevLabel || PY) + '</span>') : '') +
     td(usd0(A.revDay || 0)) + td(usd2(A.aov || 0)) + td(pc(A.conv, 2)) + td(n0(A.ord)) + td((A.ordDay || 0).toFixed(1)) + '<td></td></tr>';
   const allOpen = !!S.expandAll;
   const table = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;">' +
@@ -10868,7 +10938,7 @@ function renderPhoneSalesPage(force) {
       td(md(c.start) + (c.end !== c.start ? '–' + md(c.end) : ''), 'text-align:left;') + td(c.a.days) + td(usd0(c.a.rev)) + td(usd0(c.a.revDay)) +
       td(c.lift == null ? '—' : '<span style="font-weight:700;color:' + (c.lift >= 0 ? GREEN : RED) + ';">' + (c.lift >= 0 ? '+' : '−') + Math.abs(c.lift * 100).toFixed(0) + '%' + c.baseNote + '</span> <span style="font:400 11px Lato;color:' + MUTED + ';">vs ' + usd0(c.base) + '</span>') +
       td(pc(c.a.conv, 1)) + td(usd2(c.a.aov || 0)) + td(n0(c.a.ord)) +
-      td(c.pa ? (c.paCross ? (usedBreak = true, '<span title="' + esc(brkNote) + '" style="font-style:italic;color:#A0742B;">\u26A0\uFE0E ' + usd0(c.pa.revDay) + '</span>') : usd0(c.pa.revDay)) + ' <span style="color:' + MUTED + ';">(' + c.paYear + ', ' + c.pa.days + 'd)</span>' : '<span style="color:' + MUTED + ';">no ' + PY + ' sale with this name</span>') + '</tr>';
+      td(c.pa ? (c.paCross ? amber(usd0(c.pa.revDay)) : usd0(c.pa.revDay)) + ' <span style="color:' + MUTED + ';">(' + c.paYear + ', ' + c.pa.days + 'd)</span>' : '<span style="color:' + MUTED + ';">no ' + PY + ' sale with this name</span>') + '</tr>';
   });
   const campTable = !campRows.length ? '' : '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;">' +
     '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Sale campaigns · ' + Y + ' (' + campRows.length + ')</div>' +
@@ -10888,7 +10958,7 @@ function renderPhoneSalesPage(force) {
       '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:12px;">' + liftCard + chart + '</div>' +
       table + campTable + '</div>' +
     '<div style="font:400 11px/1.4 Lato;color:' + MUTED + ';margin-top:10px;">Phone new orders from Power BI; conversion = orders ÷ inbound calls connected.</div><div data-howto-src="promo" hidden>' +
-      (usedBreak || brks.some(b => b.from.slice(0, 4) === Y) ? '<span style="color:#A0742B;font-style:italic;">\u26A0\uFE0E amber italic</span> = comparison spans the ' + brks.map(b => (b.label || 'definition change') + ' (' + MN[+b.from.slice(5) - 1] + ' ' + b.from.slice(0, 4) + ')').join(', ') + ', so it isn\u2019t like-for-like. ' + esc(brkNote) + ' ' : '') +
+      (usedBreak || brks.some(b => b.from.slice(0, 4) === Y) ? '* Grey changes span the ' + brks.map(b => breakName(b) + ' (' + MN[+b.from.slice(5) - 1] + ' ' + b.from.slice(0, 4) + ')').join(', ') + ', so they mostly reflect that change, not performance, and aren\u2019t graded better or worse. ' + esc(brkNote) + ' ' : '') +
       (hasPrev ? 'Year-over-year badges compare the same months (' + prevLabel + '). ' : '') +
       'Revenue and orders: phone new orders (Power BI, normal orders in Completed or Shipping). Conversion = phone new orders ÷ inbound calls connected. Totals are summed before dividing, so a month or year can differ slightly from a hand-entered total on the sheet. Sale periods come from the marketing calendar (Settings → Sales calendar).</div>';
   root.dataset.key = key;
@@ -11439,7 +11509,7 @@ document.addEventListener('click', e => {
   const SUF = [[/\s*YoY(\s*†?)\s*$/, ' vs last year$1'], [/\s*MoM(\s*†?)\s*$/, ' vs last month$1'], [/\s*vs Prior Period(\s*†?)\s*$/, ' vs prior period$1']];
   const fix = el => {
     if (!el || el.childElementCount > 3) return;
-    const t = (el.textContent || '').replace(/[\u2063\u26A0\uFE0E\uFE0F]/g, '').replace(/\s+/g, ' ').trim(); // ignore the not-comparable marker
+    const t = (el.textContent || '').replace(/[\u2063\u26A0\uFE0E\uFE0F\uE000-\uE1FF]/g, '').replace(/\s+/g, ' ').trim(); // ignore the not-comparable marker
     if (t.length > 40) return;
     const m = t.match(CHIP); if (!m) return;
     const nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) nodes.push(n);
@@ -11795,7 +11865,7 @@ function renderStaffing(force) {
     '<div style="font:400 11px/1.4 Lato;color:' + MUT + ';margin-top:4px;">Needed = phone agents to answer 80% of calls in 60 seconds at that month’s calls, handle time and open hours (method under “How it’s measured”). Calls and tickets are never added together.</div></div>';
 }
 (function () {
-  let t = null; const run = () => { clearTimeout(t); t = setTimeout(() => { fitSplitLabels(); try { renderStaffing(); } catch (e) { console.warn('staffing', e); } try { renderRevTrend(); } catch (e) { console.warn('revtrend', e); } try { renderRoiBars(); } catch (e) { console.warn('roibars', e); } try { renderCostMix(); } catch (e) { console.warn('costmix', e); } try { renderHours(); } catch (e) { console.warn('hours', e); } try { renderReturns(); } catch (e) { console.warn('returns page', e); } try { renderPhoneSalesPage(); } catch (e) { console.warn('phone sales page', e); } try { renderRetentionPage(); } catch (e) { console.warn('retention page', e); } try { renderQualityPage(); } catch (e) { console.warn('quality page', e); } try { renderDeckExtras(); } catch (e) { console.warn('deck extras', e); } }, 60); };
+  let t = null; const run = () => { clearTimeout(t); t = setTimeout(() => { fitSplitLabels(); try { renderStaffing(); } catch (e) { console.warn('staffing', e); } try { renderRevTrend(); } catch (e) { console.warn('revtrend', e); } try { renderRoiBars(); } catch (e) { console.warn('roibars', e); } try { renderCostMix(); } catch (e) { console.warn('costmix', e); } try { renderHours(); } catch (e) { console.warn('hours', e); } try { renderReturns(); } catch (e) { console.warn('returns page', e); } try { renderPhoneSalesPage(); } catch (e) { console.warn('phone sales page', e); } try { renderRetentionPage(); } catch (e) { console.warn('retention page', e); } try { renderQualityPage(); } catch (e) { console.warn('quality page', e); } try { renderDeckExtras(); } catch (e) { console.warn('deck extras', e); } try { if (window.__cxMarkBreaks) window.__cxMarkBreaks(); } catch (e) { console.warn('breaks', e); } }, 60); };
   window.addEventListener('resize', run); window.addEventListener('load', run);
   // Charts drawn at their card's size bail out while the page is hidden (passphrase gate, hidden tab). A size change
   // isn't a DOM mutation, so watch the body and every chart root for size changes and redraw when they get room.
@@ -12544,7 +12614,7 @@ class Component extends DCLogic {
         const o = {};
         Object.keys(D).forEach(k => {
           o['execDef_' + k] = () => cxDrill.open({ title: D[k][0], period: periodLabel, html: '<div style="font:400 14px/1.5 Lato;color:var(--ink);max-width:680px;">' + D[k][1] +
-            '<p style="color:var(--muted);font-size:13px;">Monthly figures from the CX Metrics feed. Automation includes AI, flows and auto-responses, per Gorgias. <span style="color:#A0742B;font-style:italic;">Amber italic</span> marks a comparison that spans a change in how the data is defined, so it isn\u2019t like-for-like. Detailed View shows the per-channel breakdown behind each number.</p></div>' });
+            '<p style="color:var(--muted);font-size:13px;">Monthly figures from the CX Metrics feed. Automation includes AI, flows and auto-responses, per Gorgias. A change shown in grey with * spans a method or platform change, so it isn\u2019t graded better or worse; trend charts show every month. <a href="javascript:void(0)" onclick="cxMethodology()" style="color:var(--sage-deep);font-weight:700;">Methodology changes</a>. Detailed View shows the per-channel breakdown behind each number.</p></div>' });
           o['execGo_' + k] = () => { this.setState({ showExecSummary: false }); setTimeout(() => { this.goToSectionFromHash(go[k]); this.navPush(go[k]); }, 60); };
         });
         // "Details behind this number" and "Also in the dashboard" tiles: straight to that page.
@@ -13110,14 +13180,47 @@ class Component extends DCLogic {
   markDefinitionBreaks() {
     if (!document.getElementById('cx-defbreak-style')) {
       const st = document.createElement('style'); st.id = 'cx-defbreak-style';
-      st.textContent = '.cx-defbreak, .cx-defbreak * { color: #A0742B !important; font-style: italic !important; }';
+      st.textContent = '.cx-defhide { display: none !important; } .cx-defgrey, .cx-defgrey * { color: ' + BREAK_GREY + ' !important; } .cx-defgrey { cursor: help; } .cx-defgrey::after { content: "*"; margin-left: 4px; font-weight: 700; }';
       document.head.appendChild(st);
+      document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('.cx-defgrey'); if (g && window.cxMethodology) { e.stopPropagation(); window.cxMethodology(); } }, true);
     }
-    const marked = new Set();
+    const add = (el, c) => { if (!el.classList.contains(c)) el.classList.add(c); }, drop = (el, c) => { if (el.classList.contains(c)) el.classList.remove(c); };
+    const hide = new Set(), grey = new Map(), notes = new Map();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.indexOf(DEF_BREAK_MARK) >= 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP });
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) { if (n.parentElement) marked.add(n.parentElement); }
-    document.querySelectorAll('.cx-defbreak').forEach(el => { if (!marked.has(el)) el.classList.remove('cx-defbreak'); });
-    marked.forEach(el => { el.classList.add('cx-defbreak'); el.title = 'This comparison spans a change in how the metric is defined (e.g., the Mar 2025 Shopify launch for phone figures, or Gorgias replacing Chatty and Kustomer in Sep 2026), so it is not like-for-like.'; });
+    const tagged = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) tagged.push(n);
+    tagged.forEach(n => {
+      const el = n.parentElement; if (!el) return;
+      const pos = n.nodeValue.indexOf(DEF_BREAK_MARK);
+      let code = n.nodeValue.charCodeAt(pos + 1);
+      if (code >= 0xE000 && code < 0xE200) {   // read the break number, then drop it so no stray glyph can show; the element keeps it
+        el.setAttribute('data-brk', String(code)); n.nodeValue = n.nodeValue.slice(0, pos + 1) + n.nodeValue.slice(pos + 2);
+      } else code = +(el.getAttribute('data-brk') || 0);
+      if (!code) return;
+      if (el.hasAttribute('data-brktag')) hide.add(el);   // a page's own invisible tag
+      if (code >= 0xE100) return;                         // only partly spans a change: mostly like-for-like, shown as normal
+      const br = FEED_BREAKS_RUNTIME[code - 0xE000]; if (!br) return;
+      const sec = el.closest('[data-report-section]') || el.closest('section');
+      if (sec) { if (!notes.has(sec)) notes.set(sec, new Set()); notes.get(sec).add(br); }
+      if (el.hasAttribute('data-brktag')) return;         // that page already drew its change in grey
+      // Mostly spans a change: keep the number, drop the good/bad colour (grey), reason on hover. Grey the whole segment
+      // (label plus its arrow) when the segment holds nothing else.
+      const par = el.parentElement, rest = par ? par.textContent.replace(el.textContent, '').replace(/[\s\u25B2\u25BC\u2191\u2193]/g, '') : 'x';
+      grey.set(par && rest.length === 0 && par !== document.body ? par : el, br);
+    });
+    document.querySelectorAll('.cx-defhide').forEach(el => { if (!hide.has(el)) drop(el, 'cx-defhide'); });
+    document.querySelectorAll('.cx-defgrey').forEach(el => { if (!grey.has(el)) { drop(el, 'cx-defgrey'); if (el.hasAttribute('data-brk-title')) { el.removeAttribute('title'); el.removeAttribute('data-brk-title'); } } });
+    hide.forEach(el => add(el, 'cx-defhide'));
+    grey.forEach((br, el) => { add(el, 'cx-defgrey'); const t = breakWhy([br]) + ' Click for Methodology changes.'; if (el.getAttribute('title') !== t) { el.setAttribute('title', t); el.setAttribute('data-brk-title', ''); } });
+    // One quiet line per page: which change the grey numbers span.
+    document.querySelectorAll('[data-defbreak-note]').forEach(sp => { const sec = sp.closest('[data-report-section]') || sp.closest('section'); if (!notes.has(sec)) sp.remove(); });
+    notes.forEach((set, sec) => {
+      const bs = [...set].sort((a, b) => (a.from < b.from ? -1 : 1)), n = bs.map(b => breakName(b) + ' (' + formatMonthLabel(b.from) + ')');
+      const html = '* Changes in grey span the ' + (n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]) + ', so they mostly reflect that change, not performance. <a href="javascript:void(0)" onclick="cxMethodology()" style="color:var(--sage-deep);font-weight:700;">Methodology changes</a>';
+      let sp = sec.querySelector(':scope > [data-defbreak-note]');
+      if (!sp) { sp = document.createElement('div'); sp.setAttribute('data-defbreak-note', ''); sp.style.cssText = 'text-align:center;font:400 12px/1.3 Lato;color:var(--muted);margin-top:4px;'; sec.appendChild(sp); }
+      if (sp.innerHTML !== html) sp.innerHTML = html;
+    });
   }
   // Runs after each render commit (before paint). A needle animates whenever it is new or its value
   // changed: from the far left, quick at first and slowing smoothly to a stop (ease-out quint, 1.8s).
@@ -13152,6 +13255,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    window.__cxMarkBreaks = () => this.markDefinitionBreaks();
     // A #exec-summary (or #contact-center, #revenue, #cost-per-contact, #roi, #promotions, old aliases,
     // #returns) link opens straight into that section once unlocked, instead of landing on
     // the full dashboard and requiring a click. Wait for the initial fetch to finish first —
