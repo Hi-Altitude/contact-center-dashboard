@@ -10238,12 +10238,12 @@ function psFunnelDetail() {
             per90 && perUp ? '×' + (per90 / perUp).toFixed(2) : '—'];
   });
   const th = (t, l) => '<th style="text-align:' + (l ? 'left' : 'right') + ';font:700 11px/1.2 Lato;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;">' + t + '</th>';
-  const head = ['Month', 'Calls w/ reason', 'Purchase intent', 'Pre-purchase', 'Flip resolved', 'Passed on by Flip', 'Reached a rep', 'Agent-connected calls', 'Orders', 'Conversion (all connected)', 'Upfront AOV', 'Add-on rate', 'Add-on rev', '90-day value / order', '\u00d7 upfront'];
+  const head = ['Month', 'Calls w/ reason', 'Purchase intent', 'Pre-purchase', 'Flip resolved', 'Passed on by Flip', 'Reached a rep', 'Agent-connected calls', 'Orders', 'Conversion (all connected)', 'Upfront AOV', 'Post-purchase upsell rate', 'Post-purchase upsell rev', '90-day value / order', '\u00d7 upfront'];
   const html = '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font:400 13px Lato;color:var(--ink);"><thead><tr>' +
     head.map((h, i) => th(h, i === 0)).join('') + '</tr></thead><tbody>' +
     rows.map(r => '<tr>' + r.map((c, i) => '<td style="text-align:' + (i ? 'right' : 'left') + ';padding:6px 8px;border-bottom:1px solid #EFEAE0;white-space:nowrap;">' + c + '</td>').join('') + '</tr>').join('') +
     '</tbody></table></div>' +
-    '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:10px;">Purchase and pre-purchase calls start Sep 2026 (FlipCX reasons by month; Feb 2026 once the FlipCX backfill lands). Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale; pre-purchase = product questions, promo codes, gift cards, points. Passed on = not resolved by Flip. Reached a rep = passed on minus callers who hung up on Flip or while waiting for a rep (FlipCX console, Intent filter set to the purchase intents). Conversion = phone new orders ÷ inbound calls connected (Power BI). Add-ons = UltraCart “Add” items on phone orders, from ' + MN[+(FN.addons_from || '2026-08').slice(5) - 1] + ' ' + (FN.addons_from || '2026-08').slice(0, 4) + '. 90-day value = everything the customer bought in the 90 days from their first phone order that month (rebills and repeat orders included; a customer with several orders that month is counted once), divided by orders, shown once the month has had 90 days; \u00d7 upfront compares it with the same orders\u2019 own upfront value. $0 orders, replacements and test orders are excluded throughout.</div>';
+    '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:10px;">Purchase and pre-purchase calls start Sep 2026 (FlipCX reasons by month; Feb 2026 once the FlipCX backfill lands). Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale; pre-purchase = product questions, promo codes, gift cards, points. Passed on = not resolved by Flip. Reached a rep = passed on minus callers who hung up on Flip or while waiting for a rep (FlipCX console, Intent filter set to the purchase intents). Conversion = phone new orders ÷ inbound calls connected (Power BI). Post-purchase upsells = UltraCart “Add” items on phone orders, from ' + MN[+(FN.addons_from || '2026-08').slice(5) - 1] + ' ' + (FN.addons_from || '2026-08').slice(0, 4) + '. 90-day value = everything the customer bought in the 90 days from their first phone order that month (rebills and repeat orders included; a customer with several orders that month is counted once), divided by orders, shown once the month has had 90 days; \u00d7 upfront compares it with the same orders\u2019 own upfront value. $0 orders, replacements and test orders are excluded throughout.</div>';
   cxDrill.open({ title: 'Phone sales by month: routing and outcomes', subtitle: 'Newest first. — = not tracked for that month; pending = FlipCX reading not in yet. Routing counts are purchase-intent calls only; conversion uses every agent-connected call.', html: html });
 }
 function psToggleAll() { const s = psState_(); s.expandAll = !s.expandAll; s.exp = {}; renderPhoneSalesPage(true); }
@@ -10454,8 +10454,8 @@ function renderPhoneSalesPage(force) {
       step('B1', 'Conversion', conv == null ? '—' : pc(conv), prv.conv == null ? '' : dPts(conv, prv.conv, true), orders == null ? ['orders for ' + periodLab + ' aren’t closed yet'] : [
         n0(orders) + ' orders ÷ ' + n0(connected) + ' agent-connected calls (any reason)']),
       step('B2', 'Phone upfront AOV', aov == null ? '—' : usd2(aov), prv.aov == null ? '' : dPct(aov, prv.aov, true), ['per new phone order, at checkout (UltraCart)']),
-      step('B3', 'Add-on rate', attach != null ? pc(attach) : '—', attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true), !cur.adM.length ? [
-        'tracked from ' + mLab(FN.addons_from || '2026-08')] : [n0(cur.adBaseOrders) + ' orders with an agent-added item · ' + usd0(cur.adRev)]),
+      step('B3', 'Post-purchase upsell rate', attach != null ? pc(attach) : '—', attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true), !cur.adM.length ? [
+        'tracked from ' + mLab(FN.addons_from || '2026-08')] : [n0(cur.adBaseOrders) + ' orders with a post-purchase upsell · ' + usd0(cur.adRev)]),
       step('B4', '90-day value per order', per90 == null ? '—' : usd0(per90), per90p == null ? '' : dPct(per90, per90p, true), V ? [
         mLab(v90m) + ' orders: ' + usd0(perUp) + ' upfront → ' + ink(usd0(per90)) + ' with rebills and repeats',
         '<span style="color:#8C6A3F;">' + mLab(v90m) + ' is the latest month with 90 days; ' + periodLab + ' still maturing</span>'] : ['needs 90 days after month end']),
@@ -10522,7 +10522,7 @@ function renderPhoneSalesPage(force) {
       { n: 'B1', lab: 'Conversion', now: pc(conv), prev: prv.conv == null ? null : C(pc(prv.conv), tPts(conv, prv.conv, true)), why: 'No web equivalent¹' },
       { n: 'B2', lab: 'Phone upfront AOV', now: aov == null ? '—' : usd2(aov), prev: prv.aov == null ? null : C(usd2(prv.aov), tPct(aov, prv.aov, true), cur.webAov != null && prv.webAov != null ? tPct(cur.webAov, prv.webAov, true) : ''),
         web: cur.webAov == null ? null : C(usd2(cur.webAov), vPct(aov, cur.webAov, true)), mix: cur.webAov == null ? null : C(usd2(cur.webAovMix), vPct(aov, cur.webAovMix, true)) },
-      { n: 'B3', lab: 'Add-on rate²', now: attach == null ? '—' : pc(attach), prev: attach == null || prv.attach == null ? null : C(pc(prv.attach), tPts(attach, prv.attach, true), cur.webAttach != null && prv.webAttach != null ? tPts(cur.webAttach, prv.webAttach, true) : ''),
+      { n: 'B3', lab: 'Post-purchase upsell rate²', now: attach == null ? '—' : pc(attach), prev: attach == null || prv.attach == null ? null : C(pc(prv.attach), tPts(attach, prv.attach, true), cur.webAttach != null && prv.webAttach != null ? tPts(cur.webAttach, prv.webAttach, true) : ''),
         web: cur.webAttach == null ? null : C(pc(cur.webAttach), vPts(attach, cur.webAttach, true)), mix: cur.webAttachMix == null ? (cur.webAttach == null ? null : C('—', '')) : C(pc(cur.webAttachMix), vPts(attach, cur.webAttachMix, true)) },
       { n: 'B4', lab: '90-day value / order³', now: per90 == null ? '—' : usd0(per90), prev: per90p == null ? null : C(usd0(per90p), tPct(per90, per90p, true), v90s && webPrevB4 != null ? tPct(v90s.web, webPrevB4, true) : ''),
         web: v90s ? C(usd0(v90s.web), vPct(per90, v90s.web, true)) : null, mix: v90s ? C(usd0(v90s.webMix), vPct(per90, v90s.webMix, true)) : null,
@@ -10562,7 +10562,7 @@ function renderPhoneSalesPage(force) {
             : cell(r.web, r.nowTag, 'border-left:1px solid var(--line);') + cell(r.mix, r.nowTag)) +
           '<td style="' + TD + 'text-align:right;vertical-align:top;border-left:1px solid var(--line);padding-top:6px;padding-bottom:4px;">' + spark(TR[r.n], TF[r.n]) + '</td></tr>').join('') + '</tbody></table></div>') +
       '<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px 0;font:400 11px/1.4 Lato;color:' + MUTED + ';">' +
-        '<div>¹ Web conversion counts site visitors, not callers. ² Web uses an automatic post-checkout offer; phone relies on the agent. Bigger bundles sold before checkout don’t count as add-ons (see Order size below). ³ Latest month with 90 days of data' + (v90m ? ' (' + mLab(v90m) + ')' : '') + '.</div></div></div>';
+        '<div>¹ Web conversion counts site visitors, not callers. ² Web shows the post-purchase upsell automatically; on phone the agent offers it. Bigger bundles sold before checkout aren’t counted (see Order size below). ³ Latest month with 90 days of data' + (v90m ? ' (' + mLab(v90m) + ')' : '') + '.</div></div></div>';
     // ---- Phone vs the whole business: how much each moved since the first month, on one scale ----
     // Phone vs web, by month. The comparison line is web at phone's customer mix when it exists (a fair fight:
     // phone sells mostly to repeat customers, who spend more), otherwise raw web.
@@ -10645,17 +10645,17 @@ function renderPhoneSalesPage(force) {
       const per = (x, k) => x.orders ? Math.round(x[k] / x.orders * 100) / 100 : 0; // rounded first so the parts shown add up to the totals shown
       const pC = per(P, 'checkout_bottles'), pA = per(P, 'addon_bottles'), wC = per(Wb, 'checkout_bottles'), wA = per(Wb, 'addon_bottles');
       const gap = (pC + pA) - (wC + wA), gapC = pC - wC, sg = v => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2);
-      const effect = Math.abs(gap) < 0.005 && Math.abs(gapC) < 0.005 ? '' : sg(gapC) + ' at checkout; add-ons ' + (Math.abs(gap) <= Math.abs(gapC) ? 'narrow' : 'widen') + ' it';
+      const effect = Math.abs(gap) < 0.005 && Math.abs(gapC) < 0.005 ? '' : sg(gapC) + ' at checkout; upsells ' + (Math.abs(gap) <= Math.abs(gapC) ? 'narrow' : 'widen') + ' it';
       const mx = Math.max(pC + pA, wC + wA) * 1.12 || 1;
       const PHL = '#CDB5D3', WBD = '#8C8578', WBL = '#D8D1C4', S1 = '#E6EDE4', S2 = '#A9BFA6', S3 = '#5F7D5E';
       const pc0 = (n, d) => d ? Math.round(n / d * 100) : 0;
       const bpo = (name, col, lite, c, a, x) => '<div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;">' +
         '<span style="font:700 11px Lato;color:' + col + ';">' + name + '</span>' +
-        '<div style="display:flex;align-items:center;gap:6px;min-width:0;"><div title="' + name + ': ' + c.toFixed(2) + ' bottles at checkout + ' + a.toFixed(2) + ' from add-ons (' + CXP.n0(x.orders) + ' orders)" style="display:flex;height:20px;width:' + ((c + a) / mx * 100).toFixed(1) + '%;border-radius:4px;overflow:hidden;">' +
+        '<div style="display:flex;align-items:center;gap:6px;min-width:0;"><div title="' + name + ': ' + c.toFixed(2) + ' bottles at checkout + ' + a.toFixed(2) + ' from post-purchase upsells (' + CXP.n0(x.orders) + ' orders)" style="display:flex;height:20px;width:' + ((c + a) / mx * 100).toFixed(1) + '%;border-radius:4px;overflow:hidden;">' +
           '<div style="flex:' + c + ' 1 0;background:' + col + ';color:#fff;font:700 10.5px Lato;display:flex;align-items:center;padding-left:6px;white-space:nowrap;overflow:hidden;">' + c.toFixed(2) + ' at checkout</div>' +
           '<div style="flex:' + Math.max(a, 0.0001) + ' 1 0;min-width:34px;background:' + lite + ';color:#3D3A35;font:700 10.5px Lato;display:flex;align-items:center;justify-content:center;">+' + a.toFixed(2) + '</div></div>' +
         '<span style="font:700 13px Lato;color:var(--ink);white-space:nowrap;">' + (c + a).toFixed(2) + '</span></div></div>' +
-        '<div style="margin:-2px 0 2px 56px;font:400 10.5px Lato;color:' + MUTED + ';">add-ons on ' + pc0(x.addon_orders, x.orders) + '% of orders</div>';
+        '<div style="margin:-2px 0 2px 56px;font:400 10.5px Lato;color:' + MUTED + ';">post-purchase upsells on ' + pc0(x.addon_orders, x.orders) + '% of orders</div>';
       const mixRow = (name, col, x) => { const segs = [[x.size_1, S1, '#3D3A35', '1 bottle'], [x.size_2_3, S2, '#3D3A35', '2\u20133 bottles'], [x.size_4_plus, S3, '#fff', '4+ bottles']], n = x.size_1 + x.size_2_3 + x.size_4_plus || 1;
         return '<div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;"><span style="font:700 11px Lato;color:' + col + ';">' + name + '</span><div style="display:flex;height:16px;border-radius:4px;overflow:hidden;">' +
           segs.map(([v, bg, fg, lab]) => v ? '<div title="' + name + ', ' + lab + ': ' + pc0(v, n) + '% of orders (' + CXP.n0(v) + ')" style="width:' + (v / n * 100).toFixed(1) + '%;background:' + bg + ';color:' + fg + ';font:700 10px Lato;display:flex;align-items:center;justify-content:center;overflow:hidden;">' + (v / n >= 0.06 ? pc0(v, n) + '%' : '') + '</div>' : '').join('') + '</div></div>'; };
@@ -10670,7 +10670,7 @@ function renderPhoneSalesPage(force) {
         '<div style="display:flex;flex-direction:column;gap:4px;">' + mixRow('Phone', PHD, P) + mixRow('Web', WBD, Wb) + '</div>' +
         '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:5px 0 0 56px;font:400 10.5px Lato;color:' + MUTED + ';"><span>' + sw(S1) + '1 bottle</span><span>' + sw(S2) + '2\u20133</span><span>' + sw(S3) + '4+ bottles</span></div></div>';
     };
-    const bizCharts = [bizChart(TR.B2, 'Upfront AOV', usd0f, false, usd0f), orderSizeCard() || bizChart(TR.B3, 'Add-on rate', pcf, true, ptsf), bizChart(TR.B4, '90-day value per order', usd0f, false, usd0f)].filter(Boolean);
+    const bizCharts = [bizChart(TR.B2, 'Upfront AOV', usd0f, false, usd0f), orderSizeCard() || bizChart(TR.B3, 'Post-purchase upsell rate', pcf, true, ptsf), bizChart(TR.B4, '90-day value per order', usd0f, false, usd0f)].filter(Boolean);
     const bizPanel = bizCharts.length ? '<div data-ps-biz="" style="display:flex;flex-direction:column;gap:6px;">' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">Phone or the whole business? <span style="font-weight:400;text-transform:none;letter-spacing:0;"><span style="color:' + PHD + ';font-weight:700;">━ Phone</span> vs <span style="color:#8C8578;font-weight:700;">┅ Web*</span> by month. Lines moving together = the whole business; a gap = phone. <span style="opacity:.8;">*adjusted to phone’s customer mix</span></span></div>' +
       '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'repeat(' + bizCharts.length + ',minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;">' + bizCharts.join('') + '</div></div>' : '';
