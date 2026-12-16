@@ -5411,7 +5411,7 @@ a:hover{color:var(--ink-deep);}
 [data-sidebar-nav] [role="button"] { padding-top: clamp(5px, 1.05vh, 11px) !important; padding-bottom: clamp(5px, 1.05vh, 11px) !important; }
 [data-sidebar-footer] { gap: clamp(3px, .9vh, 10px) !important; padding-top: clamp(8px, 1.8vh, 18px) !important; }
 @media (max-height: 940px) { [data-sb-build], [data-sb-srclabel] { display: none !important; } }
-@media (max-height: 760px) { [data-sb-reset], [data-sb-checked] { display: none !important; } }
+@media (max-height: 760px) { [data-sb-checked] { display: none !important; } }
 @media (max-height: 680px) { [data-sb-feed] { display: none !important; } [data-sidebar-nav] [role="button"] { font-size: 14px !important; } }
 /* One-screen sections: on short windows the page grows instead of showing scrollbars inside a section. */
 @media (max-height: 860px) and (min-width: 861px) {
@@ -5466,16 +5466,15 @@ a:hover{color:var(--ink-deep);}
 
 <sc-if value="{{ locked }}" hint-placeholder-val="{{ true }}">
   <div data-passphrase-gate="" style="height:100vh;background:var(--ink-deep);display:flex;align-items:center;justify-content:center;font-family:'Lato',sans-serif;">
-    <form sc-camel-on-submit="{{ tryUnlock }}" style="display:flex;flex-direction:column;align-items:center;gap:18px;width:280px;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:300px;text-align:center;">
       <img src="data:image/png;base64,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" style="width:32px;height:32px;">
       <div style="font:700 13px/1;letter-spacing:.12em;text-transform:uppercase;color:#B9B2A4;">Sign In</div>
-      <input type="email" placeholder="Email" value="{{ emailInput }}" sc-camel-on-change="{{ onEmailInput }}" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1.5px solid {{ passInputBorder }};border-radius:8px;padding:12px 14px;font:400 15px/1 'Lato';color:#fff;text-align:center;">
-      <input type="password" value="{{ passInput }}" sc-camel-on-change="{{ onPassInput }}" placeholder="Passphrase" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1.5px solid {{ passInputBorder }};border-radius:8px;padding:12px 14px;font:400 15px/1 'Lato';color:#fff;text-align:center;">
-      <sc-if value="{{ passError }}" hint-placeholder-val="{{ false }}">
-        <div style="font:700 12px/1.3 'Lato';color:#D98C7A;">Incorrect passphrase.</div>
+      <div style="font:400 13px/1.4 'Lato';color:#B9B2A4;">Use your hialtitudebrands.com Google account.</div>
+      <div data-gsi-btn="" style="min-height:44px;display:flex;justify-content:center;"></div>
+      <sc-if value="{{ ssoError }}" hint-placeholder-val="{{ false }}">
+        <div style="font:700 12px/1.4 'Lato';color:#D98C7A;">{{ ssoErrorText }}</div>
       </sc-if>
-      <button type="submit" style="width:100%;background:var(--sage);color:var(--ink-deep);border:none;border-radius:8px;padding:11px;font:700 13px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;cursor:pointer;">Unlock</button>
-    </form>
+    </div>
   </div>
 </sc-if>
 <sc-if value="{{ unlocked }}" hint-placeholder-val="{{ false }}">
@@ -5597,7 +5596,7 @@ a:hover{color:var(--ink-deep);}
 
     </div>
     <div data-sidebar-spacer="" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;">
-      <button data-sb-reset="" sc-camel-on-click="{{ clearSession }}" style="width:100%;background:transparent;color:#6B6559;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;">Reset Login (Test)</button>
+      <button data-sb-reset="" sc-camel-on-click="{{ clearSession }}" style="width:100%;background:transparent;color:#6B6559;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;">Sign out</button>
       <sc-if value="{{ isChrisB }}" hint-placeholder-val="{{ false }}">
         <div>
           <button sc-camel-on-click="{{ toggleReportingTools }}" style="width:100%;background:transparent;color:#B9B2A4;border:1px dashed #4A453B;border-radius:6px;padding:8px 10px;font:700 11px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -9104,22 +9103,42 @@ const REV_MOCK_ROWS = (() => {
   return months.map((m,i) => ({ month: m, phoneOrders: phone[i], rebill: rebill[i], chatOrders: chat[i], aov: aov[i], revenuePerCall: revPerCall[i], ccTotalRevenue: phone[i]+rebill[i]+chat[i], totalActiveSubs: 0, canceledSubs: 0, savedSubsSTS: 0 }));
 })();
 
-// Successful logins are remembered locally for 30 days (localStorage, since cookies aren't
-// reliably writable in every hosting context) holding the decrypted sheet URL, so returning
-// visitors on this machine skip the passphrase gate until it expires.
-function readAuthCookie() {
-  try {
-    const raw = localStorage.getItem('sh_auth_feed');
-    if (!raw) return null;
-    const obj = JSON.parse(raw);
-    if (obj.exp && Date.now() < obj.exp) return obj;
-    localStorage.removeItem('sh_auth_feed');
-  } catch (e) {}
+// Sign-in: Google ("Sign in with Google", company accounts only). The page holds Google's signed ID token and sends it
+// with every feed request; the feed (Feed.gs) checks it with Google — right app, verified hialtitudebrands.com
+// address, not expired — before returning any data, so the page itself holds no secret. Tokens last about an hour;
+// Google signs returning users back in automatically. The token and email are kept in localStorage until expiry.
+const SSO_CLIENT_ID = '403998943262-039og9s945p5rnvhlr7025f1je3b952b.apps.googleusercontent.com';
+const SSO_DOMAIN = 'hialtitudebrands.com';
+const FEED_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx362-AMsBW7IuEVVw9qgrekGa5x1YIfsNyhVW-KeKh8yHm_fER2xm-cqg992POAVMdOw/exec'; // the Feed web app's /exec address
+function ssoDecode(cred) {
+  try { const p = cred.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(p + '==='.slice((p.length + 3) % 4))))); }
+  catch (e) { return null; }
+}
+function readSso() {
+  try { localStorage.removeItem('sh_auth_feed'); } catch (e) {} // retired passphrase login
+  try { const o = JSON.parse(localStorage.getItem('sh_sso') || 'null'); if (o && o.cred && o.exp * 1000 > Date.now() + 60000) return o; localStorage.removeItem('sh_sso'); } catch (e) {}
   return null;
 }
-function writeAuthCookie(url, email) {
-  const exp = Date.now() + 30 * 24 * 60 * 60 * 1000;
-  try { localStorage.setItem('sh_auth_feed', JSON.stringify({ url, email, exp })); } catch (e) {}
+function writeSso(o) { try { localStorage.setItem('sh_sso', JSON.stringify(o)); } catch (e) {} }
+function clearSso() { try { localStorage.removeItem('sh_sso'); } catch (e) {} }
+// Loads Google's sign-in script once and draws the button wherever the gate shows [data-gsi-btn].
+function cxSsoMount() {
+  const el = document.querySelector('[data-gsi-btn]');
+  if (!el || el.dataset.mounted) return;
+  const go = () => {
+    if (!window.google || !google.accounts || !google.accounts.id) return;
+    el.dataset.mounted = '1';
+    if (!window.__CX_SSO_INIT) {
+      window.__CX_SSO_INIT = true;
+      google.accounts.id.initialize({ client_id: SSO_CLIENT_ID, hd: SSO_DOMAIN, auto_select: true, use_fedcm_for_prompt: true, itp_support: true,
+        callback: r => { if (window.__CX_SSO_CB) window.__CX_SSO_CB(r && r.credential); } });
+    }
+    google.accounts.id.renderButton(el, { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', width: 280 });
+    google.accounts.id.prompt();
+  };
+  if (window.google && window.google.accounts) return go();
+  if (!document.getElementById('cx-gsi')) { const sc = document.createElement('script'); sc.id = 'cx-gsi'; sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = go; document.head.appendChild(sc); }
+  else document.getElementById('cx-gsi').addEventListener('load', go);
 }
 
 // AI Automation Detail / Chargeback Reporting numbers aren't on the ops sheet and their exact
@@ -9218,7 +9237,6 @@ function scorecardCsvLine(line) {
 // Phone Sales Analysis — separate published sheet with one row per Sale/No-Sale sub-period per
 // month (Column F = campaign name for Sale rows), going back to 2024. Month/Year Totals rows and
 // blank not-yet-reached-months are skipped; only real period rows (with a Time Period Start) are kept.
-const PHONE_SALES_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTjFblfMIH4V5PBn889EnCNXcwsQ41noIYR4WfhFfFPlNRdAlG0yUgyB4hAubZ7ypOrT-ARFUPf5sku/pub?output=csv';
 function parsePhoneSalesCsv(text) {
   const lines = text.replace(/\r/g, '').split('\n').filter(l => l.length > 0);
   const money = (s) => parseFloat((s || '').replace(/[$,]/g, '')) || 0;
@@ -11472,15 +11490,17 @@ function renderHours(force) {
     { id: 'status_breaks_training_h', k: 'Breaks, training', c: '#CFC7B8', sub: 'incl. small other statuses', plus: 'status_other_h' }];
   const keys = feed.months.filter(m => m.values.cost_total > 0 && m.values.cost_labor != null).map(m => m.month).sort();
   const win = keys.length ? cxCostWindow(keys) : [];
-  const has = k => { const v = byM[k] || {}; return v.labor_hours > 0 && B.some(b => v[b.id] > 0); };
+  // Any month with Dialpad statuses. Invoice hours start Oct 2026; before that the corrected logged hours are the base.
+  const has = k => { const v = byM[k] || {}; return B.some(b => v[b.id] > 0); };
   const mk = win.filter(has).pop();
   const MUT = 'var(--muted)', ACC = 'var(--sage-deep)';
   if (!mk) { root.innerHTML = ''; return; }
   const v = byM[mk], y = +mk.slice(0, 4), mo = +mk.slice(5, 7), days = new Date(y, mo, 0).getDate();
   const inv = /(\d+) days invoiced/.exec(v.labor_coverage || ''), invDays = inv ? +inv[1] : days;
-  const paid = v.labor_hours * days / invDays, rate = v.cost_labor && v.labor_hours ? v.cost_labor / v.labor_hours : (typeof GRUPO_NOA_HOURLY_RATE !== 'undefined' ? GRUPO_NOA_HOURLY_RATE : 7.55);
-  const segs = B.filter(b => HOURS_SUPERVISOR_ON_INVOICE || b.id !== 'status_supervisor_h').map(b => ({ ...b, raw: (v[b.id] || 0) + (b.plus ? (v[b.plus] || 0) : 0) }));
+  const invoiced = v.labor_hours > 0, rate = v.cost_labor && v.labor_hours ? v.cost_labor / v.labor_hours : (typeof GRUPO_NOA_HOURLY_RATE !== 'undefined' ? GRUPO_NOA_HOURLY_RATE : 7.55);
+  const segs = B.filter(b => HOURS_SUPERVISOR_ON_INVOICE || b.id !== 'status_supervisor_h').map(b => ({ ...b, raw: (v[b.id] || 0) + (b.plus ? (v[b.plus] || 0) : 0) })).filter(s => s.raw > 0);
   const tot = segs.reduce((a, s) => a + s.raw, 0) || 1;
+  const paid = invoiced ? v.labor_hours * days / invDays : tot, noSup = !segs.some(s => s.id === 'status_supervisor_h');
   segs.forEach(s => { s.share = s.raw / tot; s.hrs = s.share * paid; });
   const r10 = x => '~' + (Math.round(x / 10) * 10).toLocaleString('en-US');
   // Tie "available" to the staffing model: how much waiting time answering 80% in 60s needs.
@@ -11497,14 +11517,14 @@ function renderHours(force) {
   const keyRow = narrow ? '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;">' + segs.map((x, i) => cell(x, i)).join('') + '</div>'
     : '<div style="display:flex;width:100%;">' + segs.map((x, i) => cell(x, i)).join('') + '</div>';
   const work = segs.filter(s => /calls_h|digital|other_work|supervisor/.test(s.id)).reduce((a, s) => a + s.share, 0);
-  const head = 'About ' + Math.round(work * 100) + '% of paid time goes to calls, tickets and assigned work, and ' + Math.round((avail ? avail.share : 0) * 100) + '% to waiting for calls' +
+  const head = 'About ' + Math.round(work * 100) + '% of ' + (invoiced ? 'paid' : 'logged') + ' time goes to calls, tickets and assigned work, and ' + Math.round((avail ? avail.share : 0) * 100) + '% to waiting for calls' +
     (need != null && avail ? (Math.abs(avail.hrs - need) <= 0.2 * need ? ', close to what answering on time requires.' : avail.hrs > need ? ', more than answering on time requires.' : ', less than answering on time requires.') : '.');
   let ownerLine = '';
-  if (owner) { const m = x => x != null ? '$' + (rate * x / 3600).toFixed(2) : '—';
+  if (owner && invoiced) { const m = x => x != null ? '$' + (rate * x / 3600).toFixed(2) : '—';
     ownerLine = '<div style="margin-top:6px;padding:5px 8px;background:#F5F2EE;border-radius:6px;font:400 11.5px/1.4 Lato;color:var(--ink);"><b>Only you see this · marginal cost per contact</b> at $' + rate.toFixed(2) + '/h × handle time: phone ' + m(aht * 60) + ', email ' + m(v.email_handle_sec) + ', chat ' + m(v.chat_handle_sec) + ', SMS ' + m(v.sms_handle_sec) + '. One more contact in agent time alone, for rate talks; leaves out waiting time and breaks.</div>'; }
   root.innerHTML = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px 8px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Where agents’ time goes · ' + CXP.esc(CXP.lab(mk)) + '</span>' +
-    '<span style="font:700 12px Lato;color:var(--ink);">' + r10(paid) + ' paid hours <span style="font-weight:400;color:' + MUT + ';">\u00b7 estimate from Dialpad statuses, whole team only</span></span></div>' +
+    '<span style="font:700 12px Lato;color:var(--ink);">' + r10(paid) + (invoiced ? ' paid hours' : ' logged hours') + ' <span style="font-weight:400;color:' + MUT + ';">\u00b7 ' + (invoiced ? 'estimate from Dialpad statuses, whole team only' : 'Dialpad statuses, whole team only; invoice hours start Oct 2026') + (noSup ? '; no separate supervision status before Nov 2025' : '') + '</span></span></div>' +
     '<div style="font:400 13px/1.4 Lato;color:var(--ink);margin-top:3px;">' + CXP.esc(head) + '</div>' + bar + keyRow +
     '' + ownerLine + '</div>';
 }
@@ -11816,49 +11836,39 @@ async function fetchScorecardRows(url) {
 
 class Component extends DCLogic {
   state = (() => {
-    const stored = readAuthCookie();
-    if (stored) this._decryptedSheetUrl = stored.url;
+    const stored = readSso();
+    if (stored) this._ssoCred = stored.cred;
     return { rows: null, loading: true, error: null, lastFetched: null, activeSection: 'contact-center', sankeyDropdownOpen: false,
       ccFilterMonths: null, ccFilterPrev: undefined, ccFilterOpen: false, revFilterMonths: null, revFilterPrev: undefined, revFilterOpen: false,
       showExecSummary: false, execSubMode: 'executive', execPeriodMode: 'month',
-      unlocked: !!stored, passInput: '', passError: false, emailInput: '', loggedInEmail: stored ? stored.email : null, reportingToolsOpen: false,
+      unlocked: !!stored, ssoError: '', loggedInEmail: stored ? stored.email : null, reportingToolsOpen: false,
       showReportDeck: false, scorecards: null, scorecardsError: null, scorecardsLoading: false, reportNumbersOpen: false, reportNumbers: readReportNumbers(), presentMode: false, expandedCard: null,
       phoneSales: null, phoneSalesError: null, phoneSalesLoading: false,
       goalHistory: readGoalHistory(), goalEditorOpen: null, goalDraftValue: '', goalDraftMonth: '', goalHoverMetric: null, goalPinnedMetric: null };
   })();
 
-  // Sheet URL kept AES-GCM encrypted at rest; only decrypted client-side after the correct
-  // passphrase is entered, so the page starts blank and never fetches until unlocked.
-  static ENC_SALT = 'QXHmMA+CKw5gNkzupBapvQ==';
-  static ENC_IV = '6CxwwvXaqWmzAkgg';
-  static ENC_CT = 'vs7m1xrFBO+9I8AA1+9I8dlKXJQtBREmie12E36xVrFyFWVlsKe5nwK1YYdi/zsKqJK0kuHYLaLBrj+sd1uXmtVFay13lIQpGe9yqCM/3Jlz3iBQQSu1kD9aKbkQSVoZgh61sY1e9zKoZ0Cx41huI77iRG518znLY33EzSigxoTgH56phw0bMaDkwsJL4hCl73tXeGRRTuYl84jytFbRaPYTAQl78975EJQBxX8gF6GHu9boqn/qikvH/RY63/MA7PAgvja52LHU';
+  // Google sign-in callback: keep the token only for company accounts; the feed re-checks it with Google.
+  onCredential = (cred) => {
+    const c = cred && ssoDecode(cred);
+    if (!c || !c.email) { this.setState({ ssoError: 'Sign-in did not complete. Try again.' }); return; }
+    if (c.hd !== SSO_DOMAIN) { this.setState({ ssoError: 'Use your hialtitudebrands.com account (' + c.email + ' can’t open this dashboard).' }); try { google.accounts.id.disableAutoSelect(); } catch (e) {} return; }
+    const email = String(c.email).toLowerCase();
+    this._ssoCred = cred;
+    writeSso({ cred, email, exp: c.exp });
+    this.setState({ unlocked: true, ssoError: '', loggedInEmail: email });
+    this.loadData().then(() => this.goToInitialHash());
+  };
 
-  b64ToBuf(b64) { return Uint8Array.from(atob(b64), c => c.charCodeAt(0)); }
-
-  async decryptSheetUrl(passphrase) {
-    const enc = new TextEncoder();
-    const passKey = await crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
-    const key = await crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: this.b64ToBuf(Component.ENC_SALT), iterations: 150000, hash: 'SHA-256' },
-      passKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
-    );
-    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: this.b64ToBuf(Component.ENC_IV) }, key, this.b64ToBuf(Component.ENC_CT));
-    return new TextDecoder().decode(plainBuf);
-  }
-
-  onPassInput = (e) => this.setState({ passInput: e.target.value, passError: false });
-  onEmailInput = (e) => this.setState({ emailInput: e.target.value, passError: false });
-
-  clearSession = () => {
-    try { localStorage.removeItem('sh_auth_feed'); } catch (e) {}
-    this._decryptedSheetUrl = null;
-    this.setState({ unlocked: false, passInput: '', emailInput: '', passError: false, loggedInEmail: null, reportingToolsOpen: false });
+  clearSession = (msg) => {
+    clearSso(); this._ssoCred = null; this._feed = null;
+    try { if (window.google && google.accounts) google.accounts.id.disableAutoSelect(); } catch (e) {}
+    this.setState({ unlocked: false, ssoError: typeof msg === 'string' ? msg : '', loggedInEmail: null, reportingToolsOpen: false });
   };
 
   toggleReportingTools = () => this.setState(s => ({ reportingToolsOpen: !s.reportingToolsOpen }));
   toggleTierCalc = () => this.setState(s => ({ tierCalcOpen: !s.tierCalcOpen, reportingToolsOpen: false }));
-  // Owner-only tools: the page is public, so it compares a one-way SHA-256 hash of the signed-in
-  // email instead of carrying the address itself. Hides UI only; it is not access control.
+  // Owner-only tools: compares a one-way SHA-256 hash of the Google-verified email (the feed only answers a token Google
+  // issued to that account), so the address itself is never in the page.
   static OWNER_HASH = 'dc36b3c354e40d85273307540f7af696798ba0a59e08d00d3f84ea7767bb2bf0';
   ownerCheck = (email) => {
     const e = String(email || '').trim().toLowerCase();
@@ -12841,21 +12851,6 @@ class Component extends DCLogic {
     };
   }
 
-  tryUnlock = async (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    const email = (this.state.emailInput || '').trim().toLowerCase();
-    const domainOk = email.endsWith('@hialtitudebrands.com');
-    try {
-      const url = await this.decryptSheetUrl(this.state.passInput);
-      if (!domainOk) throw new Error('domain');
-      this._decryptedSheetUrl = url;
-      writeAuthCookie(url, email);
-      this.setState({ unlocked: true, passError: false, passInput: '', loggedInEmail: email });
-      this.loadData().then(() => this.goToInitialHash());
-    } catch (err) {
-      this.setState({ passError: true });
-    }
-  };
 
   // Generic "zoom into specific months" dropdown used above the trend charts on each report page.
   // `key` picks which state slot (ccFilter*/revFilter*) this instance reads/writes so multiple
@@ -13043,7 +13038,8 @@ class Component extends DCLogic {
     if (!document.getElementById('cx-a11y-style')) { const st = document.createElement('style'); st.id = 'cx-a11y-style';
       st.textContent = ':focus-visible{outline:3px solid #B9852F !important;outline-offset:2px;border-radius:6px}[role="dialog"]:focus{outline:none}button[aria-disabled="true"]{opacity:.35;cursor:default}';
       document.head.appendChild(st); }
-    // Data is not fetched until the passphrase gate decrypts the sheet URL (see tryUnlock).
+    // Data is not fetched until Google sign-in hands over an ID token (see onCredential).
+    window.__CX_SSO_CB = this.onCredential;
     // Sliders fire an event per pixel of drag; batching the resulting (fairly heavy) recompute to
     // once per animation frame instead of once per event keeps fast drags from outrunning React and
     // making the thumb feel like it "sticks" until an unrelated click forces a fresh render.
@@ -13072,12 +13068,14 @@ class Component extends DCLogic {
   // the dashboard stuck until someone notices and clicks "Re-load data" themselves.
   loadData = async (attempt = 0) => {
     this.setState({ loading: true, error: null });
-    const url = this._decryptedSheetUrl;
-    if (!url) { this.setState({ loading: false, rows: null, error: 'no sheet URL set' }); return; }
+    const s = readSso();
+    if (!s || !this._ssoCred) { this.clearSession('Your sign-in expired. Sign in again.'); return; }
+    const url = FEED_ENDPOINT + '?id_token=' + encodeURIComponent(this._ssoCred);
     try {
       const res = await fetchWithTimeout(url, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const text = await res.text();
+      if (/^\s*\{\s*"error"\s*:\s*"unauthorized"/.test(text)) { this.clearSession('This account isn’t allowed, or the sign-in expired. Sign in again.'); return; }
       let rows;
       if (feedIsJson(text)) { this._feed = applyVerifiedMetrics(feedParse(text)); window.__CX_FEED = this._feed; FEED_BREAKS_RUNTIME = feedWithDefaultBreaks(this._feed.breaks); rows = feedToRows(this._feed); } // CX Metrics JSON feed
       else { this._feed = null; FEED_BREAKS_RUNTIME = []; rows = parseCsvText(text); }                                  // legacy published CSV
@@ -13103,21 +13101,16 @@ class Component extends DCLogic {
     if (this.state.phoneSales || this.state.phoneSalesLoading) return;
     this.setState({ phoneSalesLoading: true, phoneSalesError: null });
     if (this._feed) { const ps = feedToPhoneSales(this._feed); this.setState({ phoneSales: ps.periods, phoneSalesMonthly: ps.monthly, phoneSalesLoading: false }); return; }
-    fetchWithTimeout(PHONE_SALES_CSV_URL, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .then(text => this.setState({ phoneSales: parsePhoneSalesCsv(text), phoneSalesMonthly: parsePhoneSalesMonthlyTotals(text), phoneSalesLoading: false }))
-      .catch(err => {
-        if (attempt < 2) { this.setState({ phoneSalesLoading: false }); setTimeout(() => this.ensurePhoneSalesLoaded(attempt + 1), 600 * (attempt + 1)); return; }
-        this.setState({ phoneSalesError: String(err && err.message || err), phoneSalesLoading: false });
-      });
+    this.setState({ phoneSalesLoading: false }); // Phone Sales comes only from the signed-in feed
   };
 
   // Scorecard columns (AHT etc.) used to fetch lazily only when the report deck was generated —
   // the live dashboard's own Human Cost by Channel breakdown needs them too, so this loads them
   // right alongside the main sheet instead of waiting on that separate trigger.
   ensureScorecardsLoaded = (attempt = 0) => {
-    if (this.state.scorecards || this.state.scorecardsLoading || !this._decryptedSheetUrl) return;
+    if (this.state.scorecards || this.state.scorecardsLoading || !this._feed) return;
     this.setState({ scorecardsLoading: true, scorecardsError: null });
-    (this._feed ? Promise.resolve(feedToScorecards(this._feed)) : fetchScorecardRows(this._decryptedSheetUrl)).then(rows => {
+    Promise.resolve(feedToScorecards(this._feed)).then(rows => {
       this.setState({ scorecards: { fullHistory: rows }, scorecardsLoading: false });
     }).catch(err => {
       if (attempt < 2) { this.setState({ scorecardsLoading: false }); setTimeout(() => this.ensureScorecardsLoaded(attempt + 1), 600 * (attempt + 1)); return; }
@@ -13541,8 +13534,8 @@ class Component extends DCLogic {
   renderVals() {
     const locked = !this.state.unlocked;
     const unlocked = this.state.unlocked;
-    const passInputBorder = this.state.passError ? '#D98C7A' : 'rgba(255,255,255,.25)';
-    const gateVals = { locked, unlocked, passInput: this.state.passInput, emailInput: this.state.emailInput, passError: this.state.passError, passInputBorder, onPassInput: this.onPassInput, onEmailInput: this.onEmailInput, tryUnlock: this.tryUnlock };
+    const gateVals = { locked, unlocked, ssoError: !!this.state.ssoError, ssoErrorText: this.state.ssoError || '' };
+    if (locked) setTimeout(cxSsoMount, 0);
     if (locked) {
       return gateVals;
     }
