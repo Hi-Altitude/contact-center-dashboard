@@ -10562,7 +10562,7 @@ function renderPhoneSalesPage(force) {
             : cell(r.web, r.nowTag, 'border-left:1px solid var(--line);') + cell(r.mix, r.nowTag)) +
           '<td style="' + TD + 'text-align:right;vertical-align:top;border-left:1px solid var(--line);padding-top:6px;padding-bottom:4px;">' + spark(TR[r.n], TF[r.n]) + '</td></tr>').join('') + '</tbody></table></div>') +
       '<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px 0;font:400 11px/1.4 Lato;color:' + MUTED + ';">' +
-        '<div>¹ Web conversion counts site visitors, not callers. ² Web uses an automatic post-checkout offer; phone relies on the agent. ³ Latest month with 90 days of data' + (v90m ? ' (' + mLab(v90m) + ')' : '') + '.</div></div></div>';
+        '<div>¹ Web conversion counts site visitors, not callers. ² Web uses an automatic post-checkout offer; phone relies on the agent. Bigger bundles sold before checkout don’t count as add-ons (see Order size below). ³ Latest month with 90 days of data' + (v90m ? ' (' + mLab(v90m) + ')' : '') + '.</div></div></div>';
     // ---- Phone vs the whole business: how much each moved since the first month, on one scale ----
     // Phone vs web, by month. The comparison line is web at phone's customer mix when it exists (a fair fight:
     // phone sells mostly to repeat customers, who spend more), otherwise raw web.
@@ -10633,7 +10633,44 @@ function renderPhoneSalesPage(force) {
         '</svg>' + (J.noisy ? '<div style="font:400 11px/1.35 Lato;color:#8C6A3F;margin-top:2px;">' + J.noisy + '</div>' : '') + '</div>';
     };
     const ptsf = v => (v * 100).toFixed(1) + ' pts';
-    const bizCharts = [bizChart(TR.B2, 'Upfront AOV', usd0f, false, usd0f), bizChart(TR.B3, 'Add-on rate', pcf, true, ptsf), bizChart(TR.B4, '90-day value per order', usd0f, false, usd0f)].filter(Boolean);
+    // Order size, phone vs web: bottles per new order at checkout plus add-ons after checkout, and the checkout bundle mix,
+    // summed over the row's months that have both channels (feed.phone_funnel months[].order_size; phone = UltraCart from
+    // Aug 2026, web = Shopify). Wording comes from the numbers, so it reads correctly whichever channel is ahead.
+    const orderSizeCard = () => {
+      const ms = tMs.filter(m => { const o = fnRow(m).order_size; return o && o.phone && o.web; });
+      if (!ms.length) return '';
+      const tot = ch => ms.reduce((a, m) => { const x = fnRow(m).order_size[ch]; Object.keys(a).forEach(k => a[k] += +x[k] || 0); return a; },
+        { orders: 0, checkout_bottles: 0, addon_orders: 0, addon_bottles: 0, size_1: 0, size_2_3: 0, size_4_plus: 0 });
+      const P = tot('phone'), Wb = tot('web');
+      const per = (x, k) => x.orders ? Math.round(x[k] / x.orders * 100) / 100 : 0; // rounded first so the parts shown add up to the totals shown
+      const pC = per(P, 'checkout_bottles'), pA = per(P, 'addon_bottles'), wC = per(Wb, 'checkout_bottles'), wA = per(Wb, 'addon_bottles');
+      const gap = (pC + pA) - (wC + wA), gapC = pC - wC, sg = v => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2);
+      const effect = Math.abs(gap) < 0.005 && Math.abs(gapC) < 0.005 ? '' : sg(gapC) + ' at checkout; add-ons ' + (Math.abs(gap) <= Math.abs(gapC) ? 'narrow' : 'widen') + ' it';
+      const mx = Math.max(pC + pA, wC + wA) * 1.12 || 1;
+      const PHL = '#CDB5D3', WBD = '#8C8578', WBL = '#D8D1C4', S1 = '#E6EDE4', S2 = '#A9BFA6', S3 = '#5F7D5E';
+      const pc0 = (n, d) => d ? Math.round(n / d * 100) : 0;
+      const bpo = (name, col, lite, c, a, x) => '<div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;">' +
+        '<span style="font:700 11px Lato;color:' + col + ';">' + name + '</span>' +
+        '<div style="display:flex;align-items:center;gap:6px;min-width:0;"><div title="' + name + ': ' + c.toFixed(2) + ' bottles at checkout + ' + a.toFixed(2) + ' from add-ons (' + CXP.n0(x.orders) + ' orders)" style="display:flex;height:20px;width:' + ((c + a) / mx * 100).toFixed(1) + '%;border-radius:4px;overflow:hidden;">' +
+          '<div style="flex:' + c + ' 1 0;background:' + col + ';color:#fff;font:700 10.5px Lato;display:flex;align-items:center;padding-left:6px;white-space:nowrap;overflow:hidden;">' + c.toFixed(2) + ' at checkout</div>' +
+          '<div style="flex:' + Math.max(a, 0.0001) + ' 1 0;min-width:34px;background:' + lite + ';color:#3D3A35;font:700 10.5px Lato;display:flex;align-items:center;justify-content:center;">+' + a.toFixed(2) + '</div></div>' +
+        '<span style="font:700 13px Lato;color:var(--ink);white-space:nowrap;">' + (c + a).toFixed(2) + '</span></div></div>' +
+        '<div style="margin:-2px 0 2px 56px;font:400 10.5px Lato;color:' + MUTED + ';">add-ons on ' + pc0(x.addon_orders, x.orders) + '% of orders</div>';
+      const mixRow = (name, col, x) => { const segs = [[x.size_1, S1, '#3D3A35', '1 bottle'], [x.size_2_3, S2, '#3D3A35', '2\u20133 bottles'], [x.size_4_plus, S3, '#fff', '4+ bottles']], n = x.size_1 + x.size_2_3 + x.size_4_plus || 1;
+        return '<div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;"><span style="font:700 11px Lato;color:' + col + ';">' + name + '</span><div style="display:flex;height:16px;border-radius:4px;overflow:hidden;">' +
+          segs.map(([v, bg, fg, lab]) => v ? '<div title="' + name + ', ' + lab + ': ' + pc0(v, n) + '% of orders (' + CXP.n0(v) + ')" style="width:' + (v / n * 100).toFixed(1) + '%;background:' + bg + ';color:' + fg + ';font:700 10px Lato;display:flex;align-items:center;justify-content:center;overflow:hidden;">' + (v / n >= 0.06 ? pc0(v, n) + '%' : '') + '</div>' : '').join('') + '</div></div>'; };
+      const sw = c => '<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:' + c + ';margin-right:4px;vertical-align:-1px;"></span>';
+      return '<div data-order-size="" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;min-width:0;display:flex;flex-direction:column;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">Order size, phone vs web</span>' +
+        '<span style="font:400 11px Lato;color:' + MUTED + ';">' + mLab(ms[0]) + (ms.length > 1 ? ' \u2013 ' + mLab(ms[ms.length - 1]) : '') + '</span></div>' +
+        '<div style="margin:6px 0 2px;font:700 14px/1.2 Lato;color:' + ACC + ';">Phone ' + sg(gap) + ' bottles per order <span style="font-weight:400;font-size:12px;color:' + MUTED + ';">' + effect + '</span></div>' +
+        '<div style="font:700 11px/1.35 Lato;color:' + MUTED + ';margin:4px 0 6px;">Bottles per new order</div>' +
+        '<div style="display:flex;flex-direction:column;gap:5px;">' + bpo('Phone', PHD, PHL, pC, pA, P) + bpo('Web', WBD, WBL, wC, wA, Wb) + '</div>' +
+        '<div style="font:700 11px/1.35 Lato;color:' + MUTED + ';margin:8px 0 5px;">Order size at checkout</div>' +
+        '<div style="display:flex;flex-direction:column;gap:4px;">' + mixRow('Phone', PHD, P) + mixRow('Web', WBD, Wb) + '</div>' +
+        '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:5px 0 0 56px;font:400 10.5px Lato;color:' + MUTED + ';"><span>' + sw(S1) + '1 bottle</span><span>' + sw(S2) + '2\u20133</span><span>' + sw(S3) + '4+ bottles</span></div></div>';
+    };
+    const bizCharts = [bizChart(TR.B2, 'Upfront AOV', usd0f, false, usd0f), orderSizeCard() || bizChart(TR.B3, 'Add-on rate', pcf, true, ptsf), bizChart(TR.B4, '90-day value per order', usd0f, false, usd0f)].filter(Boolean);
     const bizPanel = bizCharts.length ? '<div data-ps-biz="" style="display:flex;flex-direction:column;gap:6px;">' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:10px;">Phone or the whole business? <span style="font-weight:400;text-transform:none;letter-spacing:0;"><span style="color:' + PHD + ';font-weight:700;">━ Phone</span> vs <span style="color:#8C8578;font-weight:700;">┅ Web*</span> by month. Lines moving together = the whole business; a gap = phone. <span style="opacity:.8;">*adjusted to phone’s customer mix</span></span></div>' +
       '<div style="display:grid;grid-template-columns:' + (root.clientWidth > 1100 ? 'repeat(' + bizCharts.length + ',minmax(0,1fr))' : 'minmax(0,1fr)') + ';gap:10px;">' + bizCharts.join('') + '</div></div>' : '';
