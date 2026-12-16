@@ -12176,7 +12176,7 @@ class Component extends DCLogic {
     this.setState({ reportMonth: m, ccFilterMonths: [m], revFilterMonths: [m] });
   };
   goToExecSummary = () => { this.setState({ showExecSummary: true }); this.ensureScorecardsLoaded(); this.ensurePhoneSalesLoaded(); this.navPush('exec-summary'); };
-  backToDashboardFromExec = () => { this.setState({ showExecSummary: false }); this.navPush('contact-center'); };
+  backToDashboardFromExec = () => { this.setState({ showExecSummary: false, activeSection: 'contact-center' }, () => { this.navPush('contact-center'); this.goToInitialHash(); }); };
   setExecSubMode = (mode) => this.setState({ execSubMode: mode });
 
   // Executive Summary: same 4-card "at a glance" view for non-technical stakeholders. Blends
@@ -13099,7 +13099,12 @@ class Component extends DCLogic {
   projSectionRef = React.createRef();
   gorgiasSectionRef = React.createRef();
 
-  componentDidUpdate() { this.animateGauges(); this.markDefinitionBreaks(); }
+  componentDidUpdate(prevProps, prevState) {
+    this.animateGauges(); this.markDefinitionBreaks();
+    // Leaving the Executive Summary re-shows the dashboard without a scroll event, so the sidebar would keep
+    // highlighting whatever page was active before. Re-read the scroll position once the jump has settled.
+    if (prevState && prevState.showExecSummary && !this.state.showExecSummary) [60, 900, 1800].forEach(ms => setTimeout(() => this.handleScroll(), ms));
+  }
   // Restyle every comparison label that spans a definition change (see feedDagger). Runs after each render;
   // the class is removed again when a label no longer carries the marker (e.g. a different period is chosen).
   markDefinitionBreaks() {
