@@ -8546,7 +8546,7 @@ a:hover{color:var(--ink-deep);}
     </sc-if>
   </section>
 
-  <section data-label="Retention" data-speaker-notes="Phone vs web: still subscribed at 30/60/90 days, and whether the first bill was paid (cadence-matched)." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:48px 80px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:14px;">
+  <section data-label="Retention" data-speaker-notes="Phone vs web: still subscribed at 30/60/90 days, and whether the first rebill was paid (cadence-matched)." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:48px 80px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:14px;">
     <div data-deck-ret-root="" style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;"></div>
   </section>
 
@@ -9808,13 +9808,13 @@ function firstRebillTable(feed) {
     rows.map(r => '<tr>' + r.map(c => '<td style="vertical-align:top;padding:6px 8px;border-bottom:1px solid #EFEAE0;">' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
     '<div style="font:400 11px/1.45 Lato;color:var(--muted);margin-top:8px;">Cadence comes from the Recharge subscription (same original order, or same email created 7 days before to 45 days after the order). Unmatched subscriptions have no cadence and are left out of the rates; coverage shows how many that is. Rebills are matched by customer email, so a second subscription by the same customer can count. Each cadence column is a slice of that month’s new subscriptions (most phone subscriptions are 3- or 6-month plans), so its counts are smaller than the month’s total. Phone cells hold about 25–100 subscriptions; read several months together.</div></div>';
 }
-// The panel answers one question visually: of subscribers whose FIRST BILL has come due, what share paid it, phone vs web?
+// The panel answers one question visually: of subscribers whose FIRST REBILL has come due, what share paid it, phone vs web?
 // One row per billing plan; two bars on the same 0-100% scale (phone in the phone colour, web in grey), the gap in a chip.
 // Months are pooled where at least half the cohort is due; the 95% range is in the chip's hover text, so small phone
 // samples look uncertain without reading anything. The month-by-month table moves to Detail.
 // Phone vs web comparison block: one row per measure, two bars on one 0-100% scale (phone colour vs grey), the gap in a
-// chip that is coloured only when the 95% ranges don't overlap. x = { rate, n } (n = how many the rate is out of).
-function cxPairBlock(title, sub, rows, wide, rightHtml, foot) {
+// chip that is coloured only when the gap is bigger than its 95% margin. x = { rate, n } (n = how many the rate is out of).
+function cxPairBlock(title, sub, rows, wide, rightHtml, foot, unit) {
   const PH = 'var(--phone-deep)', WEB = '#8A8273', K = !!window.__CX_PAIR_COMPACT; // compact = two blocks side by side
   const ci = x => { const se = Math.sqrt(x.rate * (1 - x.rate) / x.n) * 1.96; return [Math.max(0, x.rate - se), Math.min(1, x.rate + se)]; };
   const bar = (x, col, who) => !x ? '<div style="height:30px;display:flex;align-items:center;font:400 14px Lato;color:var(--muted);">' + who + ': not due yet</div>' :
@@ -9826,13 +9826,17 @@ function cxPairBlock(title, sub, rows, wide, rightHtml, foot) {
       '</div><span style="font:700 ' + (K ? 18 : 22) + 'px/1 \'Playfair Display\';color:var(--ink);text-align:right;">' + Math.round(x.rate * 100) + '%</span></div>';
   const rowsHtml = rows.map(r => {
     const p = r.p, w = r.w, gap = p && w ? (p.rate - w.rate) * 100 : null;
-    const sure = p && w && (ci(p)[0] > ci(w)[1] || ci(p)[1] < ci(w)[0]);
+    // Real difference = the gap itself is bigger than its 95% margin (two-proportion test: the two margins combine as
+    // the square root of the sum of squares, not by adding the ranges end to end).
+    const se = x => Math.sqrt(x.rate * (1 - x.rate) / x.n);
+    const sure = p && w && Math.abs(p.rate - w.rate) > 1.96 * Math.sqrt(se(p) * se(p) + se(w) * se(w));
+    const few = p && w ? (p.n <= w.n ? 'phone' : 'web') : '';
     // Plain-language certainty: the chip says whether the gap is bigger than normal noise for this many subscriptions
-    // (95% ranges don't overlap). The ranges themselves are in the hover text, not drawn on the bars.
+    // (see sure, above). The ranges themselves are in the hover text, not drawn on the bars.
     const pm = x => Math.round((ci(x)[1] - ci(x)[0]) / 2 * 100);
     const tip = p && w ? 'Phone ' + Math.round(p.rate * 100) + '% ± ' + pm(p) + ' pts (' + CXP.n0(p.n) + ') vs web ' + Math.round(w.rate * 100) + '% ± ' + pm(w) + ' pts (' + CXP.n0(w.n) + '), 95% confidence' : '';
     const chip = gap == null ? '<div></div>' : '<div style="text-align:center;" title="' + tip + '"><div style="display:inline-block;border-radius:999px;padding:' + (K ? '6px 10px' : '8px 12px') + ';font:700 ' + (K ? 14 : 17) + 'px/1 Lato;color:#fff;background:' + (!sure ? '#A39B8C' : gap >= 0 ? 'var(--sage-deep)' : '#AF4848') + ';">' + (gap >= 0 ? '+' : '−') + Math.abs(gap).toFixed(0) + ' pts phone</div>' +
-      '<div style="font:700 11px/1.3 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + (!sure ? 'var(--muted)' : gap >= 0 ? 'var(--sage-deep)' : '#AF4848') + ';margin-top:6px;">' + (sure ? 'real difference' : 'too close to call') + '</div></div>';
+      '<div style="font:700 11px/1.3 Lato;letter-spacing:.04em;text-transform:uppercase;color:' + (!sure ? 'var(--muted)' : gap >= 0 ? 'var(--sage-deep)' : '#AF4848') + ';margin-top:6px;">' + (sure ? 'real difference' : 'too few ' + few + ' ' + (unit || 'subscriptions') + ' yet') + '</div></div>';
     const dim = !p && !w;
     return '<div style="display:grid;grid-template-columns:' + (wide ? (K ? '118px minmax(0,1fr) 124px' : '170px minmax(0,1fr) 150px') : 'minmax(0,1fr)') + ';gap:' + (K ? 10 : 14) + 'px;align-items:center;padding:' + (K ? 7 : 12) + 'px 0;border-top:1px solid var(--line);' + (dim ? 'opacity:.55;' : '') + '">' +
       '<div><div style="font:700 ' + (K ? 15 : 16) + 'px/1.2 Lato;color:var(--ink);">' + r.name + '</div>' + (r.sub ? '<div style="font:400 12px/1.3 Lato;color:var(--muted);margin-top:2px;">' + r.sub + '</div>' : '') + '</div>' +
@@ -9841,7 +9845,7 @@ function cxPairBlock(title, sub, rows, wide, rightHtml, foot) {
   const legend = K ? (foot ? '<div style="margin-top:6px;font:400 12px/1.4 Lato;color:var(--muted);">' + foot + '</div>' : '') :
     '<div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:8px;font:400 12px/1.4 Lato;color:var(--muted);">' +
       '<span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--sage-deep);color:#fff;font:700 11px/1.3 Lato;">Real difference</b> bigger than normal ups and downs for this many subscriptions</span>' +
-      '<span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:#A39B8C;color:#fff;font:700 11px/1.3 Lato;">Too close to call</b> could be chance; wait for more months</span>' +
+      '<span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:#A39B8C;color:#fff;font:700 11px/1.3 Lato;">Too few yet</b> not enough customers on the smaller side to tell a gap this size from chance; wait for more months</span>' +
       '<span>Hover a chip for the exact ranges.</span>' + (foot ? '<span>' + foot + '</span>' : '') + '</div>';
   return '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:' + (K ? '14px 18px' : '16px 20px') + ';' + (K ? 'height:100%;box-sizing:border-box;display:flex;flex-direction:column;' : '') + '">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">' +
@@ -9855,21 +9859,21 @@ function cxPairBlock(title, sub, rows, wide, rightHtml, foot) {
 }
 function firstRebillPanel(feed, wide, maxMonth, inDeck) {
   const FR = (((feed || {}).first_rebill || {}).months || []).filter(r => !maxMonth || r.month <= maxMonth);
-  if (!FR.length) return '<div style="margin-top:12px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;font:400 13px/1.4 Lato;color:var(--muted);"><b style="color:var(--ink);">Did the first bill get paid?</b> Not in the feed yet. It appears once Feed.gs reads the First Rebill Inbox tab.</div>';
+  if (!FR.length) return '<div style="margin-top:12px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;font:400 13px/1.4 Lato;color:var(--muted);"><b style="color:var(--ink);">Did the first rebill get paid?</b> Not in the feed yet. It appears once Feed.gs reads the First Rebill Inbox tab.</div>';
   // Months are pooled where at least half the cohort is due (earlier rates come from the fastest few).
   const pool = (cad, ch) => { let due = 0, paid = 0; const ms = [];
     FR.forEach(r => { const x = (r[ch] || {})[cad]; if (x && x.subs && x.due >= x.subs * 0.5) { due += x.due; paid += x.paid; ms.push(r.month); } });
     return due ? { rate: paid / due, n: due, ms } : null; };
-  const plans = [['monthly', 'Monthly plan', 'first bill ~30 days after the order'], ['quarterly', 'Quarterly plan', 'first bill ~90 days after'], ['longer', '6-month plan', 'first bill ~180 days after']];
+  const plans = [['monthly', 'Monthly plan', 'first rebill ~30 days after the order'], ['quarterly', 'Quarterly plan', 'first rebill ~90 days after'], ['longer', '6-month plan', 'first rebill ~180 days after']];
   const rows = plans.map(([k, name, sub]) => { const p = pool(k, 'phone'), w = pool(k, 'web');
-    return { name, sub: sub + (p || w ? '<br>' + CXP.n0((p || {}).n || 0) + ' phone · ' + CXP.n0((w || {}).n || 0) + ' web bills due' : ''), p, w, emptyText: 'Not due yet for any month' }; });
+    return { name, sub: sub + (p || w ? '<br>' + CXP.n0((p || {}).n || 0) + ' phone · ' + CXP.n0((w || {}).n || 0) + ' web rebills due' : ''), p, w, emptyText: 'Not due yet for any month' }; });
   // Phone months where fewer than 90% of subscriptions could be matched to Recharge (Sep 2026: UltraCart-to-Recharge
   // migrations paused after the owner left), named under the chart because those subscriptions are left out.
   const lowCov = FR.filter(r => { const o = r.phone || {}; let all = 0, un = 0; Object.keys(o).forEach(k => { all += o[k].subs || 0; if (k === 'unmatched') un += o[k].subs || 0; }); return all && (all - un) / all < 0.9; })
     .map(r => CXP.lab(r.month) + (r.month === '2026-09' ? ' (migrations paused after the person responsible left)' : ''));
   const msAll = Array.from(new Set(plans.flatMap(([k]) => [].concat((pool(k, 'phone') || {}).ms || [], (pool(k, 'web') || {}).ms || [])))).sort();
-  return '<div style="' + (window.__CX_PAIR_COMPACT ? '' : 'margin-top:12px;') + '">' + cxPairBlock('Did the first bill get paid?', '% of first bills paid' + (msAll.length ? ' · ' + CXP.span(msAll) + ' first orders' : ''), rows, wide,
-    inDeck ? '' : '<button type="button" onclick="firstRebillDetail()" style="background:transparent;border:1.5px solid #6B4770;border-radius:6px;padding:6px 9px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:#6B4770;cursor:pointer;">Detailed view ⤢</button>', lowCov.length ? '<b style="color:#8C6A3F;">Lower phone match coverage: ' + lowCov.join(', ') + '; unmatched subscriptions are left out of the rates.</b>' : '') + '</div>';
+  return '<div style="' + (window.__CX_PAIR_COMPACT ? '' : 'margin-top:12px;') + '">' + cxPairBlock('Did the first rebill get paid?', '% of first rebills paid' + (msAll.length ? ' · ' + CXP.span(msAll) + ' first orders' : ''), rows, wide,
+    inDeck ? '' : '<button type="button" onclick="firstRebillDetail()" style="background:transparent;border:1.5px solid #6B4770;border-radius:6px;padding:6px 9px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:#6B4770;cursor:pointer;">Detailed view ⤢</button>', lowCov.length ? '<b style="color:#8C6A3F;">Lower phone match coverage: ' + lowCov.join(', ') + '; unmatched subscriptions are left out of the rates.</b>' : '', 'rebills') + '</div>';
 }
 // Report slides that mirror the dashboard: the Executive Summary's four measures and the Retention page's two
 // phone-vs-web blocks, for the report month (window.__CX_REPORT_MONTH, set while the report is open).
@@ -9962,7 +9966,7 @@ function renderRetentionPage(force) {
   const curMode = picked.length ? '' : S.mode;
   const right = CXP.picker('cxRet', S, mature, presets, curMode, sel, ACC, 'Only months whose subscriptions have all reached 90 days are listed.');
   root.innerHTML = CXP.header('Retention', ACC, CXP.span(sel) + ' first orders',
-      'Phone vs web subscribers: still subscribed, and whether the first bill was paid. <button type="button" data-howto="ret" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button>', right, CXP.detailBtn('cxRet.detail()', ACC)) +
+      'Phone vs web subscribers: still subscribed, and whether the first rebill was paid. <button type="button" data-howto="ret" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button>', right, CXP.detailBtn('cxRet.detail()', ACC)) +
     (() => { // the two phone-vs-web blocks side by side on wide screens, so the page fits one screen
       const two = root.clientWidth > 1100;
       window.__CX_PAIR_COMPACT = two;
@@ -9970,7 +9974,7 @@ function renderRetentionPage(force) {
         const a = cxPairBlock('Still subscribed?', '% not cancelled · ' + CXP.span(sel) + ' first orders', stillRows, root.clientWidth > 900);
         const b = firstRebillPanel(feed, root.clientWidth > 900);
         return two ? '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch;">' + a + b + '</div>' +
-            '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px;font:400 12px/1.4 Lato;color:var(--muted);"><span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--sage-deep);color:#fff;font:700 11px/1.3 Lato;">Real difference</b> bigger than normal ups and downs for this many subscriptions</span><span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:#A39B8C;color:#fff;font:700 11px/1.3 Lato;">Too close to call</b> could be chance; wait for more months</span><span>Hover a chip for the exact ranges.</span></div>' +
+            '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px;font:400 12px/1.4 Lato;color:var(--muted);"><span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--sage-deep);color:#fff;font:700 11px/1.3 Lato;">Real difference</b> bigger than normal ups and downs for this many subscriptions</span><span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:#A39B8C;color:#fff;font:700 11px/1.3 Lato;">Too few yet</b> not enough customers on the smaller side to tell a gap this size from chance; wait for more months</span><span>Hover a chip for the exact ranges.</span></div>' +
             '<div style="margin-top:10px;">' + chart + '</div>'
           : a + '<div style="margin-top:12px;">' + chart + '</div>' + b;
       } finally { window.__CX_PAIR_COMPACT = false; }
