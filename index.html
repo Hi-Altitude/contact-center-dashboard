@@ -5993,7 +5993,7 @@ a:hover{color:var(--ink-deep);}
               <div style="font:700 10px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px;" title="{{ agentsBoxTip }}">{{ agentsBoxLabel }}</div>
             </div>
             <div style="flex:1;border-left:1px solid var(--line);padding-left:16px;">
-              <div style="display:flex;align-items:baseline;gap:10px;"><span style="font:500 20px/1 'Playfair Display';color:var(--ink);">{{ voiceAgents }}</span><span style="font:700 12px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);">Phone Agents</span></div>
+              <div style="display:flex;align-items:baseline;gap:10px;"><span style="font:500 20px/1 'Playfair Display';color:var(--ink);">{{ voiceAgents }}</span><span style="font:700 12px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);">Phone Agents</span><sc-if value="{{ hasHybridAgents }}" hint-placeholder-val="{{ false }}"><span style="font:400 12px/1 'Lato';color:var(--muted);" title="{{ agentsBoxTip }}">{{ hybridAgentsLabel }}</span></sc-if></div>
               <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;"><span style="font:500 20px/1 'Playfair Display';color:var(--ink);">{{ digitalAgents }}</span><span style="font:700 12px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:var(--sage-deep);">Digital Agents</span></div>
             </div>
           </div>
@@ -6469,7 +6469,7 @@ a:hover{color:var(--ink-deep);}
               </div>
               <sc-if value="{{ hasSubSpark }}" hint-placeholder-val="{{ false }}">
                 <div style="position:relative;width:100%;flex:1;min-height:0;margin-top:6px;">
-                  <svg sc-camel-view-box="0 0 900 200" sc-camel-preserve-aspect-ratio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%;">
+                  <svg sc-camel-view-box="0 0 900 200" sc-camel-preserve-aspect-ratio="xMidYMid meet" data-spark="{{ subSparkHoverWide }}" data-spark-col="var(--sage-deep)" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;cursor:crosshair;">
                   <polyline points="{{ subSparkPointsWide }}" fill="none" stroke="var(--sage-deep)" stroke-width="2.5"></polyline>
                   <polyline points="{{ subDollarSparkPointsWide }}" fill="none" stroke="var(--revenue)" stroke-width="2.5"></polyline>
                   <sc-for list="{{ subSparkDotsWide }}" as="d" hint-placeholder-count="3">
@@ -7443,7 +7443,7 @@ a:hover{color:var(--ink-deep);}
         </sc-if>
         </div>
         <div data-exec-row="footer">
-        <div data-compact="" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;"><button type="button" sc-camel-on-click="{{ execDef_sla }}" style="background:transparent;border:0;padding:4px 0;font:700 13px/1 'Lato';color:var(--muted);cursor:pointer;">ⓘ How it's measured</button><button type="button" sc-camel-on-click="{{ execGo_sla }}" style="background:transparent;border:1.5px solid var(--sage-deep);border-radius:8px;padding:7px 12px;font:700 13px/1 'Lato';color:var(--sage-deep);cursor:pointer;">Open Contact Center →</button></div>
+        <div data-compact="" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;"><button type="button" sc-camel-on-click="{{ execDef_sla }}" style="background:transparent;border:0;padding:4px 0;font:700 13px/1 'Lato';color:var(--muted);cursor:pointer;">ⓘ How it's measured</button><button type="button" sc-camel-on-click="{{ execGo_sla }}" style="background:transparent;border:1.5px solid var(--sage-deep);border-radius:8px;padding:7px 12px;font:700 13px/1 'Lato';color:var(--sage-deep);cursor:pointer;">Open Service Quality →</button></div>
         <sc-if value="{{ execIsDetailed2 }}" hint-placeholder-val="{{ false }}">
         <div style="height:16px;"></div>
         <div sc-camel-on-mouse-enter="{{ onSlaGoalHover }}" sc-camel-on-mouse-leave="{{ onSlaGoalUnhover }}" style="display:flex;align-items:center;justify-content:space-between;margin-top:0;gap:10px;padding-top:12px;border-top:1px solid var(--line);position:relative;">
@@ -7485,6 +7485,7 @@ a:hover{color:var(--ink-deep);}
           <span style="font:700 15px/1.3 'Lato';color:var(--ink);max-width:220px;">{{ costSpendCaption }}</span>
         </div>
         <sc-if value="{{ hasCostPerOrder }}" hint-placeholder-val="{{ true }}"><div style="font:700 14px/1.3 'Lato';color:var(--ink);margin-top:8px;">{{ costPerOrderLabel }} <span style="font-weight:400;color:var(--muted);">per order (web + phone)</span></div></sc-if>
+        <sc-if value="{{ hasCostPartial }}" hint-placeholder-val="{{ false }}"><div style="font:700 12px/1.3 'Lato';color:#8A6A1F;margin-top:4px;">{{ costPartialLabel }}</div></sc-if>
         <sc-if value="{{ costPartialBudget }}" hint-placeholder-val="{{ false }}"><div style="font:400 12px/1.3 'Lato';color:#8C6A3F;font-style:italic;margin-top:6px;">{{ costPartialNote }}</div></sc-if>
         </div>
         <div data-exec-row="gauge" style="display:flex;flex-direction:column;">
@@ -7545,7 +7546,7 @@ a:hover{color:var(--ink-deep);}
             <div><div style="font:700 11px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);">Telephony</div><div style="font:600 22px/1.4 'Playfair Display';color:var(--ink);">{{ costTelephonyLabel }}</div></div>
             <div><div style="font:700 11px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);">Budget</div><div style="font:600 22px/1.4 'Playfair Display';color:var(--ink);">{{ costBudgetLabel }}</div></div>
           </div>
-          <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">BPO labor = Grupo NOA invoices, bonuses included. Platforms = Gorgias + FlipCX (plus Chatty and Kustomer before Sep 2026). Telephony = Dialpad + PCI Pal. Budget = the same lines from the 2027 CX budget; other CX department lines (fraud, returns software, brand protection) are excluded. Per order = spend &divide; orders (CRM, excl. Amazon).</div>
+          <div style="font:400 12px/1.3 'Lato';color:var(--muted);margin-top:8px;">BPO labor = Grupo NOA invoices, bonuses included. Platforms = Gorgias + FlipCX (plus Chatty before Sep 2026 and the Kustomer helpdesk through Sep 2026). Telephony = Dialpad + PCI Pal. Budget = the same lines from the 2027 CX budget; other CX department lines (fraud, returns software, brand protection) are excluded. Per order = spend &divide; orders (CRM, excl. Amazon).</div>
         </sc-if>
         </div>
         <div data-exec-row="footer">
@@ -7603,7 +7604,7 @@ a:hover{color:var(--ink-deep);}
         </sc-if>
         </div>
         <div data-exec-row="footer">
-        <div data-compact="" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;"><button type="button" sc-camel-on-click="{{ execDef_workload }}" style="background:transparent;border:0;padding:4px 0;font:700 13px/1 'Lato';color:var(--muted);cursor:pointer;">ⓘ How it's measured</button><button type="button" sc-camel-on-click="{{ execGo_workload }}" style="background:transparent;border:1.5px solid var(--sage-deep);border-radius:8px;padding:7px 12px;font:700 13px/1 'Lato';color:var(--sage-deep);cursor:pointer;">Open Contact Center →</button></div>
+        <div data-compact="" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;"><button type="button" sc-camel-on-click="{{ execDef_workload }}" style="background:transparent;border:0;padding:4px 0;font:700 13px/1 'Lato';color:var(--muted);cursor:pointer;">ⓘ How it's measured</button><button type="button" sc-camel-on-click="{{ execGo_workload }}" style="background:transparent;border:1.5px solid var(--sage-deep);border-radius:8px;padding:7px 12px;font:700 13px/1 'Lato';color:var(--sage-deep);cursor:pointer;">Open Service Quality →</button></div>
         <div data-gauge-full="" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font:400 13px/1.35 'Lato';color:var(--muted);">No target set yet: tracked as a trend. Lower is better &mdash; fewer conversations need a person as automation and self-service improve.</div>
         </div>
       </div>
@@ -7669,7 +7670,7 @@ a:hover{color:var(--ink-deep);}
             <div style="display:flex;flex-direction:column;gap:6px;">
               <div style="font:700 14px/1 'Lato';letter-spacing:.05em;text-transform:uppercase;color:#7A756C;">{{ s.label }}</div>
               <div style="display:flex;justify-content:space-between;font:700 16px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.val }}</span></sc-for></div>
-              <svg width="100%" height="120" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="4" fill="{{ s.color }}"></circle></sc-for></svg>
+              <svg width="100%" height="120" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="4" fill="{{ s.color }}"></circle></sc-for></svg>
               <div style="display:flex;justify-content:space-between;font:700 12px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:#B9B2A4;"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.month }}</span></sc-for></div>
             </div>
           </sc-for>
@@ -7780,7 +7781,7 @@ a:hover{color:var(--ink-deep);}
           <sc-if value="{{ hasHumanCpcSpark }}" hint-placeholder-val="{{ false }}">
             <div style="margin-top:6px;">
               <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ humanCpcSparkColor }};margin-bottom:3px;"><sc-for list="{{ humanCpcSparkList }}" as="pt" hint-placeholder-count="6"><span>{{ pt.val }}</span></sc-for></div>
-              <svg width="100%" height="48" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ humanCpcSparkPoints }}" fill="none" stroke="{{ humanCpcSparkColor }}" stroke-width="2.5"></polyline><sc-for list="{{ humanCpcSparkList }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="3.5" fill="{{ humanCpcSparkColor }}"></circle></sc-for></svg>
+              <svg width="100%" height="48" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ humanCpcSparkHover }}" data-spark-col="{{ humanCpcSparkColor }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ humanCpcSparkPoints }}" fill="none" stroke="{{ humanCpcSparkColor }}" stroke-width="2.5"></polyline><sc-for list="{{ humanCpcSparkList }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="3.5" fill="{{ humanCpcSparkColor }}"></circle></sc-for></svg>
               <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:#B9B2A4;margin-top:3px;"><sc-for list="{{ humanCpcSparkList }}" as="pt" hint-placeholder-count="6"><span>{{ pt.month }}</span></sc-for></div>
             </div>
           </sc-if>
@@ -7795,7 +7796,7 @@ a:hover{color:var(--ink-deep);}
           <sc-if value="{{ hasAiCpcSpark }}" hint-placeholder-val="{{ false }}">
             <div style="margin-top:6px;">
               <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ aiCpcSparkColor }};margin-bottom:3px;"><sc-for list="{{ aiCpcSparkList }}" as="pt" hint-placeholder-count="6"><span>{{ pt.val }}</span></sc-for></div>
-              <svg width="100%" height="48" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ aiCpcSparkPoints }}" fill="none" stroke="{{ aiCpcSparkColor }}" stroke-width="2.5"></polyline><sc-for list="{{ aiCpcSparkList }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="3.5" fill="{{ aiCpcSparkColor }}"></circle></sc-for></svg>
+              <svg width="100%" height="48" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ aiCpcSparkHover }}" data-spark-col="{{ aiCpcSparkColor }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ aiCpcSparkPoints }}" fill="none" stroke="{{ aiCpcSparkColor }}" stroke-width="2.5"></polyline><sc-for list="{{ aiCpcSparkList }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="3.5" fill="{{ aiCpcSparkColor }}"></circle></sc-for></svg>
               <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:#B9B2A4;margin-top:3px;"><sc-for list="{{ aiCpcSparkList }}" as="pt" hint-placeholder-count="6"><span>{{ pt.month }}</span></sc-for></div>
             </div>
           </sc-if>
@@ -7810,7 +7811,7 @@ a:hover{color:var(--ink-deep);}
           <sc-if value="{{ hasAllInCpcSpark }}" hint-placeholder-val="{{ false }}">
             <div style="margin-top:6px;">
               <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:var(--blended);margin-bottom:3px;"><sc-for list="{{ allInCpcSparkList }}" as="pt" hint-placeholder-count="6"><span>{{ pt.val }}</span></sc-for></div>
-              <svg width="100%" height="48" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ allInCpcSparkPoints }}" fill="none" stroke="{{ allInCpcSparkColor }}" stroke-width="2.5"></polyline><sc-for list="{{ allInCpcSparkList }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="3.5" fill="{{ allInCpcSparkColor }}"></circle></sc-for></svg>
+              <svg width="100%" height="48" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ allInCpcSparkHover }}" data-spark-col="{{ allInCpcSparkColor }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ allInCpcSparkPoints }}" fill="none" stroke="{{ allInCpcSparkColor }}" stroke-width="2.5"></polyline><sc-for list="{{ allInCpcSparkList }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="3.5" fill="{{ allInCpcSparkColor }}"></circle></sc-for></svg>
               <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;color:#B9B2A4;margin-top:3px;"><sc-for list="{{ allInCpcSparkList }}" as="pt" hint-placeholder-count="6"><span>{{ pt.month }}</span></sc-for></div>
             </div>
           </sc-if>
@@ -8000,7 +8001,7 @@ a:hover{color:var(--ink-deep);}
     <div style="flex:0 0 auto;background:#fff;border:1px solid #E1DACE;border-radius:14px;padding:14px 24px 8px;">
       <div style="font:700 14px/1 'Lato';letter-spacing:.06em;text-transform:uppercase;color:#5F7D5E;margin-bottom:4px;">Total Revenue Trend <span style="color:#7A756C;font-weight:400;text-transform:none;">({{ revTrendLabel }})</span></div>
       <div style="display:flex;justify-content:space-between;font:700 27px/1 'Playfair Display';color:var(--revenue-deep);margin-bottom:6px;"><sc-for list="{{ revTrendList }}" as="pt" hint-placeholder-count="6"><span>{{ pt.val }}</span></sc-for></div>
-      <svg width="100%" height="90" sc-camel-view-box="0 0 900 90" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ revTrendPoints }}" fill="none" stroke="var(--revenue-deep)" stroke-width="3"></polyline><sc-for list="{{ revTrendList }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="4.5" fill="#E8B84B"></circle></sc-for></svg>
+      <svg width="100%" height="90" sc-camel-view-box="0 0 900 90" sc-camel-preserve-aspect-ratio="none" data-spark="{{ revTrendHover }}" data-spark-col="var(--revenue-deep)" style="overflow:visible;cursor:crosshair;"><polyline points="{{ revTrendPoints }}" fill="none" stroke="var(--revenue-deep)" stroke-width="3"></polyline><sc-for list="{{ revTrendList }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="4.5" fill="#E8B84B"></circle></sc-for></svg>
       <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#7A756C;">
         <sc-for list="{{ revTrendList }}" as="pt" hint-placeholder-count="6"><span>{{ pt.month }}</span></sc-for>
       </div>
@@ -8136,7 +8137,7 @@ a:hover{color:var(--ink-deep);}
               <div style="min-width:0;display:flex;flex-direction:column;gap:2px;{{ s.dividerStyle }}">
                 <div style="font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#8C8578;">{{ s.label }}</div>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.valDisplay }}</span></sc-for></div>
-                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
+                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.02em;text-transform:uppercase;color:#B9B2A4;"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.monthDisplay }}</span></sc-for></div>
               </div>
             </sc-for>
@@ -8166,7 +8167,7 @@ a:hover{color:var(--ink-deep);}
               <div style="min-width:0;display:flex;flex-direction:column;gap:2px;{{ s.dividerStyle }}">
                 <div style="font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#8C8578;">{{ s.label }}</div>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.valDisplay }}</span></sc-for></div>
-                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
+                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.02em;text-transform:uppercase;color:#B9B2A4;"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.monthDisplay }}</span></sc-for></div>
               </div>
             </sc-for>
@@ -8195,7 +8196,7 @@ a:hover{color:var(--ink-deep);}
               <div style="min-width:0;display:flex;flex-direction:column;gap:2px;{{ s.dividerStyle }}">
                 <div style="font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#8C8578;">{{ s.label }}</div>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.valDisplay }}</span></sc-for></div>
-                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
+                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.02em;text-transform:uppercase;color:#B9B2A4;"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.monthDisplay }}</span></sc-for></div>
               </div>
             </sc-for>
@@ -8226,7 +8227,7 @@ a:hover{color:var(--ink-deep);}
               <div style="min-width:0;display:flex;flex-direction:column;gap:2px;{{ s.dividerStyle }}">
                 <div style="font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#8C8578;">{{ s.label }}</div>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.valDisplay }}</span></sc-for></div>
-                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
+                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.02em;text-transform:uppercase;color:#B9B2A4;"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.monthDisplay }}</span></sc-for></div>
               </div>
             </sc-for>
@@ -8261,7 +8262,7 @@ a:hover{color:var(--ink-deep);}
               <div style="min-width:0;display:flex;flex-direction:column;gap:2px;{{ s.dividerStyle }}">
                 <div style="font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#8C8578;">{{ s.label }}</div>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.valDisplay }}</span></sc-for></div>
-                <svg width="100%" height="64" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
+                <svg width="100%" height="64" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.02em;text-transform:uppercase;color:var(--muted);"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.monthDisplay }}</span></sc-for></div>
               </div>
             </sc-for>
@@ -8281,7 +8282,7 @@ a:hover{color:var(--ink-deep);}
               <div style="min-width:0;display:flex;flex-direction:column;gap:2px;{{ s.dividerStyle }}">
                 <div style="font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#8C8578;">{{ s.label }}</div>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.valDisplay }}</span></sc-for></div>
-                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
+                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.02em;text-transform:uppercase;color:#B9B2A4;"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.monthDisplay }}</span></sc-for></div>
               </div>
             </sc-for>
@@ -8301,7 +8302,7 @@ a:hover{color:var(--ink-deep);}
               <div style="min-width:0;display:flex;flex-direction:column;gap:2px;{{ s.dividerStyle }}">
                 <div style="font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#8C8578;">{{ s.label }}</div>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.valDisplay }}</span></sc-for></div>
-                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
+                <svg width="100%" height="72" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.02em;text-transform:uppercase;color:#B9B2A4;"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.monthDisplay }}</span></sc-for></div>
               </div>
             </sc-for>
@@ -8320,7 +8321,7 @@ a:hover{color:var(--ink-deep);}
               <div style="min-width:0;display:flex;flex-direction:column;gap:2px;{{ s.dividerStyle }}">
                 <div style="font:700 14px/1 'Lato';letter-spacing:.04em;text-transform:uppercase;color:#8C8578;">{{ s.label }}</div>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Playfair Display';color:{{ s.color }};"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.valDisplay }}</span></sc-for></div>
-                <svg width="100%" height="64" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
+                <svg width="100%" height="64" sc-camel-view-box="0 0 300 64" sc-camel-preserve-aspect-ratio="none" data-spark="{{ s.hover }}" data-spark-col="{{ s.color }}" style="overflow:visible;cursor:crosshair;"><polyline points="{{ s.points }}" fill="none" stroke="{{ s.color }}" stroke-width="2.5"></polyline><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="{{ pt.dotR }}" fill="{{ s.color }}"></circle></sc-for></svg>
                 <div style="display:flex;justify-content:space-between;font:700 14px/1 'Lato';letter-spacing:.02em;text-transform:uppercase;color:var(--muted);"><sc-for list="{{ s.list }}" as="pt" hint-placeholder-count="6"><span>{{ pt.monthDisplay }}</span></sc-for></div>
               </div>
             </sc-for>
@@ -9044,16 +9045,30 @@ const REBILL_AOV_BY_MONTH = {
   'Sep 2025': 91.92, 'Oct 2025': 91.55, 'Nov 2025': 95.5, 'Dec 2025': 91.27, 'Jan 2026': 93.43, 'Feb 2026': 94.91,
   'Mar 2026': 94.55, 'Apr 2026': 95.75, 'May 2026': 96.64, 'Jun 2026': 96.76,
 };
-// Kustomer's real invoices are messy (failed AI-implementation credits, etc.) — this is the current
-// steady-state annual seat cost shown in the account; Kustomer's last billed month is Aug 2026.
+// Steady-state annual Kustomer seat cost. Only used (a) as a stand-in for feeds built before the sheet carried
+// cost_kustomer (real invoices, from the Cost Schedule tab) and (b) in the "before Gorgias" tool comparison.
 const KUSTOMER_ANNUAL_COST = 20666.40;
-// All-in monthly contact center cost, shared by Total Cost vs. Revenue and the Executive Summary
-// cost card: platforms (FlipCX + Chatty + the full Gorgias bill) + Grupo NOA labor (bonuses
-// included) + Dialpad + PCI Pal + Kustomer seats through Aug 2026. Twilio and Comment Guard stay
-// out (not contact center costs).
+// One definition of total contact center cost everywhere (Dec 2026): the feed's cost_total = labor + agent bonuses
+// + every tool, including the Kustomer helpdesk through Sep 2026 (refunded Kustomer AI charges excluded).
+// A feed built before MonthlySummary added cost_kustomer / cost_bonus gets them filled in here, once.
+function applyCostDefinition(feed) {
+  if (!feed || !feed.months) return feed;
+  feed.months.forEach(m => {
+    const v = m.values || (m.values = {});
+    if (v.cost_kustomer === undefined) {
+      v.cost_kustomer = m.month >= '2024-02' && m.month < '2026-09' ? KUSTOMER_ANNUAL_COST / 12 : 0;
+      if (v.cost_total > 0) v.cost_total = Number(v.cost_total) + v.cost_kustomer;
+    }
+    if (v.cost_bonus === undefined) v.cost_bonus = m.month < '2026-10' ? (Number(v.bonus_payout_total) || 0) : (Number(v.cost_bonus_invoiced) || 0);
+  });
+  return feed;
+}
+// All-in monthly contact center cost, shared by the Executive Summary, ROI and the Cost page: the feed's total
+// (BPO labor + agent bonuses + FlipCX + Chatty + the full Gorgias bill + Dialpad + PCI Pal + Kustomer through Sep 2026).
+// Twilio and Comment Guard stay out (not contact center costs).
 function allInMonthlyCost(r) {
-  return (r.aiPlatformCostTotal || 0) + (r.grupoNoaLaborCostTotal || 0) + (r.dialpadExpense || 0) + (r.pciPalExpense || 0)
-    + (monthIdx(r.month) < monthIdx('Sep 2026') ? KUSTOMER_ANNUAL_COST / 12 : 0);
+  if (r.costTotal > 0) return r.costTotal;
+  return (r.aiPlatformCostTotal || 0) + (r.grupoNoaLaborCostTotal || 0) + (r.bonusCost || 0) + (r.dialpadExpense || 0) + (r.pciPalExpense || 0) + (r.kustomerExpense || 0);
 }
 // Additional tools Gorgias also replaces, not captured in the sheet's per-contact cost columns —
 // flat annual subscriptions rolled into "Today." (Kustomer's own hypothetical full-year AI cost is
@@ -9484,6 +9499,7 @@ function feedToRows(feed) {
       ccBudgetMonthly: budgetBy[m.month] != null ? budgetBy[m.month] : null, // contact center budget lines for the month, null before Jan 2027
       gorgiasHumanShare: gTotal ? Math.max(0, gTotal - (aiCh + aiEm + aiSm)) : 0,
       grupoNoaLaborCostTotal: z(v.cost_labor),
+      bonusCost: z(v.cost_bonus), kustomerExpense: z(v.cost_kustomer), costTotal: nul(v.cost_total), laborCoverage: v.labor_coverage || null,
       flipCxCostActual: z(v.cost_flipcx), chattyCostActual: z(v.cost_chatty), // 0, not null: the dashboard treats null as 'estimate the split' gorgiasCostActual: gTotal,
       gorgiasAiContactsAll: cCh + cEm + cSm, totalBonusPayout: z(v.bonus_payout_total),
       chattyCostPerAiChat: z(v.cost_per_ai_chat_chatty_legacy), flipCostPerAutomatedCall: z(v.cost_per_automated_call_flipcx),
@@ -9875,7 +9891,7 @@ function renderRetentionPage(force) {
   const chart = '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Still subscribed at 90 days, by month of first order</div>' +
     '<div style="font:700 12px Lato;"><span style="color:' + PH + ';">● Phone</span> &nbsp; <span style="color:' + WEB + ';">● Web</span> &nbsp; <span style="color:#8A8273;font-weight:400;">shaded = months shown above</span></div></div>' +
-    '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;margin-top:6px;">' + band + grid +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" data-spark="' + CXP.esc(JSON.stringify(xs.map(m => [+xi(m).toFixed(1), +yi(rate(m, 'phone')).toFixed(1), CXP.lab(m), 'Phone ' + CXP.p1(rate(m, 'phone')), 'Web ' + CXP.p1(rate(m, 'web'))]))) + '" data-spark-col="' + PH + '" style="width:100%;height:auto;display:block;margin-top:6px;cursor:crosshair;">' + band + grid +
     '<path d="' + line('web') + '" fill="none" stroke="' + WEB + '" stroke-width="2.5"/><path d="' + line('phone') + '" fill="none" stroke="#6B4770" stroke-width="2.5"/>' + dots('web') + dots('phone') + ticks + '</svg>' +
     '<div style="font:400 12px/1.4 Lato;color:var(--muted);">Phone months hold about 150–250 subscriptions, so a single month can swing a few points; compare several months together.</div></div>';
   const presets = [['last3', 'Last 3 months with 90-day data'], ['last6', 'Last 6 months (default)'], ['last12', 'Last 12 months'], ['all', 'All months since ' + CXP.lab(RET_FROM)]];
@@ -9981,7 +9997,8 @@ function renderQualityPage(force) {
     const W = 220, H = 40, vs = pts.map(x => x.v), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), rg = hi - lo || 1;
     const X = i => 4 + i * (W - 8) / (pts.length - 1), Y = v => 4 + (hi - v) / rg * (H - 8);
     const d = pts.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x.v).toFixed(1)).join(' ');
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:40px;display:block;margin-top:4px;"><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2"/>' +
+    const hov = JSON.stringify(pts.map((x, i) => [+X(i).toFixed(1), +Y(x.v).toFixed(1), CXP.lab(x.m), fmt(x.v)]));
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" data-spark="' + hov.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" data-spark-col="' + color + '" style="width:100%;height:32px;display:block;margin-top:4px;overflow:visible;cursor:crosshair;"><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2"/>' +
       pts.map((x, i) => '<circle cx="' + X(i) + '" cy="' + Y(x.v) + '" r="' + (sel.indexOf(x.m) >= 0 ? 3.5 : 2) + '" fill="' + color + '"><title>' + CXP.lab(x.m) + ': ' + fmt(x.v) + '</title></circle>').join('') + '</svg>' +
       '<div style="display:flex;justify-content:space-between;font:400 10px Lato;color:var(--muted);"><span>' + CXP.lab(pts[0].m) + '</span><span>' + CXP.lab(pts[pts.length - 1].m) + '</span></div>';
   };
@@ -9997,11 +10014,11 @@ function renderQualityPage(force) {
   const wide = root.clientWidth > 1100, mid = root.clientWidth > 760;
   const H14 = t => '<div style="font:700 14px/1.25 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">' + t + '</div>';
   const icon = (sym, bg, tip) => '<div title="' + CXP.esc(tip) + '" style="width:30px;height:30px;border-radius:50%;background:' + bg + ';color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 Lato;flex-shrink:0;">' + sym + '</div>';
-  const kpi = (title, sub, big, bigColor, ic, lines, foot) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px 12px;display:flex;flex-direction:column;gap:4px;min-width:0;">' +
+  const kpi = (title, sub, big, bigColor, ic, lines, foot) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 10px;display:flex;flex-direction:column;gap:3px;min-width:0;">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="min-width:0;">' + H14(title) +
     '<div style="font:400 13px/1.3 Lato;color:var(--muted);margin-top:3px;">' + sub + '</div></div>' + ic + '</div>' +
-    '<div style="font:600 44px/1 \'Playfair Display\';color:' + (bigColor || 'var(--ink)') + ';margin-top:6px;">' + big + '</div>' +
-    lines.filter(Boolean).map(l => '<div style="font:400 13px/1.35 Lato;color:var(--muted);">' + l + '</div>').join('') +
+    '<div style="font:600 40px/1 \'Playfair Display\';color:' + (bigColor || 'var(--ink)') + ';margin-top:4px;">' + big + '</div>' +
+    lines.filter(Boolean).map(l => '<div style="font:400 12.5px/1.3 Lato;color:var(--muted);">' + l + '</div>').join('') +
     '<div style="margin-top:auto;padding-top:2px;">' + (foot || '') + '</div></div>';
   const csatCol = blended == null ? null : (blended >= goal ? CXP.GREEN : (blended >= goal - 2 ? '#B9852F' : CXP.RED));
   const hoPrior = prior.length && prior.every(m => m >= SQ_FIRST_FULL) ? hoOf(prior) : null, wlPrior = wlOf(prior);
@@ -10010,8 +10027,24 @@ function renderQualityPage(force) {
   const eAuto = chAuto[1][1];
   // Now (coloured, labelled with the selected period) vs the same number of months just before (grey).
   const vsBars = (now, was, o) => CXP.vs(Object.assign({ now: now == null ? null : { label: CXP.span(sel), v: now }, was: was == null || !prior.length ? null : { label: CXP.span(prior), v: was }, labelW: 90 }, o));
+  // ---- answered on time: phone within 60 seconds + the helpdesk's first-reply SLA (Gorgias from Sep 2026), weighted by
+  // each channel's volume. Same measure as the Executive Summary card. ----
+  const SLA_CH = [['Phone', 'voice_sla_pct', 'voice_calls_offered'], ['Email', 'email_sla_pct', 'email_sent'], ['Chat', 'chat_sla_pct', 'chat_created'], ['SMS', 'sms_sla_pct', 'sms_conversations']];
+  const slaW = (x, wk) => num(x[wk]) != null ? num(x[wk]) : (wk === 'voice_calls_offered' ? num(x.voice_calls_answered_total) : null);
+  const slaCh = (ms, k, wk) => { let s2 = 0, w = 0; ms.forEach(m => { const x = mv[m] || {}, v = num(x[k]), ww = slaW(x, wk); if (v != null && ww) { s2 += v * ww; w += ww; } }); return w ? s2 / w : null; };
+  const slaOf = ms => { let s2 = 0, w = 0; SLA_CH.forEach(([l, k, wk]) => ms.forEach(m => { const x = mv[m] || {}, v = num(x[k]), ww = slaW(x, wk); if (v != null && ww) { s2 += v * ww; w += ww; } })); return w ? s2 / w : null; };
+  const slaNow = slaOf(sel), slaPrior = slaOf(prior);
+  const slaGoal = (() => { try { return goalForMonth(readGoalHistory(), 'sla', CXP.lab(sel[sel.length - 1])); } catch (e) { return null; } })() || 80;
+  const slaGoalR = slaGoal / 100, slaCol = slaNow == null ? null : (slaNow >= slaGoalR ? CXP.GREEN : (slaNow >= slaGoalR - 0.02 ? '#B9852F' : CXP.RED));
+  const slaCrossed = crosses(['voice_sla_pct']) || (prior.some(m => m < '2026-09') && sel.some(m => m >= '2026-09'));
   const cards = [
-    kpi('Customer satisfaction', 'Score out of 100 (stars × 20), all channels', blended == null ? '—' : blended.toFixed(1), csatCol,
+    kpi('Answered on time', '<span title="Phone: answered by an agent within 60 seconds. Email, chat, SMS: first reply within target, including AI (Gorgias SLA; before Sep 2026, Kustomer and Chatty SLA). Weighted by each channel’s volume.">Phone in 60 sec · digital first reply</span>', slaNow == null ? '—' : CXP.p1(slaNow), slaCol,
+      slaNow == null ? icon('•', 'var(--muted)', 'No data') : icon(slaNow >= slaGoalR ? '✓' : '!', slaNow >= slaGoalR ? 'var(--sage-deep)' : (slaNow >= slaGoalR - 0.02 ? '#B9852F' : '#AF4848'), 'Goal ' + slaGoal + '%'),
+      [vsBars(slaNow, slaPrior, { min: 0.5, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: '#5F7D5E', crossed: slaCrossed,
+         goal: { v: slaGoalR, label: 'Goal ' + slaGoal + '%', short: 'goal ' + slaGoal + '%' } }),
+       SLA_CH.map(([l, k, wk]) => { const v = slaCh(sel, k, wk); return v == null ? '' : l + ' ' + b(CXP.p1(v)); }).filter(Boolean).join(' · ')],
+      spark(slaOf, '#5F7D5E', v => CXP.p1(v))),
+    kpi('Customer satisfaction', 'Out of 100 (stars × 20)', blended == null ? '—' : blended.toFixed(1), csatCol,
       blended == null ? icon('•', 'var(--muted)', 'No survey data') : icon(blended >= goal ? '✓' : '!', blended >= goal ? 'var(--sage-deep)' : (blended >= goal - 2 ? '#B9852F' : '#AF4848'), 'Goal ' + goal),
       [vsBars(blended, csatOf(prior), { min: 60, max: 100, fmt: v => v.toFixed(1), dfmt: v => v.toFixed(1) + ' pts', flatAt: 0.05, color: '#5F7D5E',
          goal: { v: goal, label: 'Goal ' + goal, short: 'goal ' + goal }, bench: bench != null ? { v: bench, label: 'Industry median ' + bench, short: 'industry ' + bench } : null }),
@@ -10110,9 +10143,9 @@ function renderQualityPage(force) {
     '<div style="display:flex;align-items:center;gap:10px;">' + CXP.tpBox(pickerHtml) + CXP.detailBtn('cxSq.detail()', ACC) + '</div></div>';
   root.style.cssText = 'display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;';
   root.innerHTML = header +
-    '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(4,minmax(0,1fr))' : (mid ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)')) + ';gap:12px;align-items:stretch;">' + cards.join('') + '</div>' +
+    '<div style="display:grid;grid-template-columns:' + (wide ? 'repeat(5,minmax(0,1fr))' : (mid ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)')) + ';gap:12px;align-items:stretch;">' + cards.join('') + '</div>' +
     '<div style="display:grid;grid-template-columns:' + (wide ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)') + ';gap:12px;align-items:stretch;flex:1;min-height:0;">' + csatPanel + autoPanel + '</div>' +
-    '<div style="text-align:center;font:400 12px/1.4 Lato;color:var(--muted);">Industry figure: Gorgias Ecom Lab, Health &amp; Beauty median CSAT 90.6 (Mar 2026).</div><div data-howto-src="sq" hidden>CSAT = average survey score (1–5) × 20, the same scale as the Executive Summary; several months are weighted by surveys or volume. Handoffs = share of tickets the AI worked on that went to a person (Gorgias, from ' + CXP.lab(months[0]) + '). First reply after handoff counts real handoffs only (not tickets the AI snoozed or closed) and shows the typical (median) ticket. Arrows compare with the same number of months just before. ' +
+    '<div style="text-align:center;font:400 12px/1.4 Lato;color:var(--muted);">Industry figure: Gorgias Ecom Lab, Health &amp; Beauty median CSAT 90.6 (Mar 2026).</div><div data-howto-src="sq" hidden>Answered on time = phone calls an agent answered within 60 seconds plus email, chat and SMS first replies within target (Gorgias SLA, includes AI replies; Kustomer and Chatty SLA before Sep 2026), weighted by each channel’s volume; the same measure as the Executive Summary. CSAT = average survey score (1–5) × 20, the same scale as the Executive Summary; several months are weighted by surveys or volume. Handoffs = share of tickets the AI worked on that went to a person (Gorgias, from ' + CXP.lab(months[0]) + '). First reply after handoff counts real handoffs only (not tickets the AI snoozed or closed) and shows the typical (median) ticket. Arrows compare with the same number of months just before. ' +
       (bench != null && typeof BENCHMARKS !== 'undefined' ? 'Industry median: ' + CXP.esc(BENCHMARKS.csat.source) + '.' : '') + '</div>';
   root.dataset.key = key;
 }
@@ -10420,7 +10453,7 @@ function renderPhoneSalesPage(force) {
     const outcomes = [
       step('B1', 'Conversion', conv == null ? '—' : pc(conv), prv.conv == null ? '' : dPts(conv, prv.conv, true), orders == null ? ['orders for ' + periodLab + ' aren’t closed yet'] : [
         n0(orders) + ' orders ÷ ' + n0(connected) + ' agent-connected calls (any reason)']),
-      step('B2', 'Phone upfront AOV', aov == null ? '—' : usd2(aov), prv.aov == null ? '' : dPct(aov, prv.aov, true), ['per new phone order, at checkout']),
+      step('B2', 'Phone upfront AOV', aov == null ? '—' : usd2(aov), prv.aov == null ? '' : dPct(aov, prv.aov, true), ['per new phone order, at checkout (UltraCart)']),
       step('B3', 'Add-on rate', attach != null ? pc(attach) : '—', attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true), !cur.adM.length ? [
         'tracked from ' + mLab(FN.addons_from || '2026-08')] : [n0(cur.adBaseOrders) + ' orders with an agent-added item · ' + usd0(cur.adRev)]),
       step('B4', '90-day value per order', per90 == null ? '—' : usd0(per90), per90p == null ? '' : dPct(per90, per90p, true), V ? [
@@ -10646,7 +10679,7 @@ function renderPhoneSalesPage(force) {
     card('Phone revenue', usdK(A.rev), 'new orders taken by phone agents', vsPs(A.rev, B && B.rev, usdK)) +
     card('Orders', n0(A.ord), n0(A.ordDay || 0) + ' per day', vsPs(A.ord, B && B.ord, n0)) +
     card('Revenue per day', usd0(A.revDay || 0), A.days + ' days', vsPs(A.revDay, B && B.revDay, usd0)) +
-    card('Phone AOV', usd2(A.aov || 0), 'revenue ÷ orders', vsPs(A.aov, B && B.aov, usd0)) +
+    card('Phone AOV', usd2(A.aov || 0), 'revenue ÷ orders (daily sales report; Phone Funnel uses UltraCart checkout, so cents differ)', vsPs(A.aov, B && B.aov, usd0)) +
     card('Phone conversion', pc(A.conv), 'orders ÷ inbound calls connected', vsPs(A.conv, B && B.conv, pc)) +
   '</div>';
 
@@ -10995,7 +11028,8 @@ function renderReturns(force) {
     const fo = ls.findIndex(m => !done(m));
     const solid = (fo < 0 ? pts : pts.slice(0, fo)).map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
     const dashed = fo < 0 ? '' : pts.slice(Math.max(0, fo - 1)).map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
-    let g = '<svg viewBox="0 0 ' + W2 + ' ' + H2 + '" style="width:100%;height:auto;display:block;overflow:visible;">';
+    const hov2 = JSON.stringify(ls.map((m, i) => [+pts[i][0].toFixed(1), +pts[i][1].toFixed(1), lbl(m.month), (+m.values.returns_physical_per_100).toFixed(2) + ' per 100 orders', !done(m) ? 'Still filling in' : (flagged(m) ? 'See note' : '')]));
+    let g = '<svg viewBox="0 0 ' + W2 + ' ' + H2 + '" data-spark="' + hov2.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" data-spark-col="' + TEAL + '" style="width:100%;height:auto;display:block;overflow:visible;cursor:crosshair;">';
     [0, 1, 2, 3].filter(t => t < mx).forEach(t => { g += '<line x1="' + pl + '" x2="' + (W2 - prr) + '" y1="' + Y2(t) + '" y2="' + Y2(t) + '" stroke="#E1DACE" stroke-dasharray="' + (t ? '3 4' : '0') + '"></line><text x="' + (pl - 6) + '" y="' + (Y2(t) + 4) + '" text-anchor="end" style="font:400 11px Lato;fill:#7A756C;">' + t + '</text>'; });
     ls.forEach((m, i) => { if (m.month.slice(5) === '01') g += '<line x1="' + X2(i) + '" x2="' + X2(i) + '" y1="' + pt + '" y2="' + (H2 - pb) + '" stroke="#EDE7DD"></line><text x="' + (X2(i) + 4) + '" y="' + (H2 - 14) + '" style="font:700 11px Lato;fill:#7A756C;">' + m.month.slice(0, 4) + '</text>'; });
     // Warehouse move (Saddle Creek -> ShipBob): shaded band over the transition months, Dec 2024 - Feb 2025.
@@ -11434,7 +11468,7 @@ function renderCostMix(force) {
   const allKeys = feed.months.filter(m => m.values.cost_total > 0 && m.values.cost_labor != null).map(m => m.month).sort();
   if (allKeys.length < 2) { root.innerHTML = ''; return; }
   const win = cxCostWindow(allKeys);
-  const row = k => { const v = byM[k] || {}, people = v.cost_labor || 0, ai = v.cost_ai_platform || 0, total = v.cost_total;
+  const row = k => { const v = byM[k] || {}, people = (v.cost_labor || 0) + (v.cost_bonus || 0), ai = v.cost_ai_platform || 0, total = v.cost_total; // people = BPO labor incl. agent bonuses
     return { m: k, total, people, ai, tools: Math.max(0, total - people - ai), orders: v.company_orders_ex_amazon, partial: /partial/.test(v.labor_coverage || '') ? v.labor_coverage : null,
       hum: v.cost_per_contact_human, aiC: v.cost_per_contact_ai, bl: v.cost_per_contact_blended }; };
   const rows = win.map(row), last = rows[rows.length - 1];
@@ -11494,7 +11528,7 @@ function renderCostMix(force) {
   root.innerHTML = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px 8px;">' +
     '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';margin-bottom:6px;">Where the money goes · ' + lab(rows[0].m) + (n > 1 ? ' – ' + lab(last.m) : '') + '</div>' +
     '<div style="display:grid;grid-template-columns:' + (wide ? 'minmax(0,64fr) minmax(0,36fr)' : 'minmax(0,1fr)') + ';gap:20px;">' + left + right + '</div>' +
-    '<div style="font:400 11px/1.4 Lato;color:' + MUT + ';margin-top:4px;">People = Grupo NOA invoice (excludes in-house salaries and bonuses). Agent tools = helpdesk, phone system and payment line. AI platforms = FlipCX and Gorgias AI.' + (launches.length ? ' Platform changes: ' + launches.map(o => o.nm + ' from ' + CXP.lab(o.k)).join(', ') + '.' : '') +
+    '<div style="font:400 11px/1.4 Lato;color:' + MUT + ';margin-top:4px;">People = Grupo NOA invoice, agent bonuses included (in-house salaries excluded). Agent tools = helpdesk (Kustomer through Sep 2026, then Gorgias), phone system and payment line. AI platforms = FlipCX and Gorgias AI.' + (launches.length ? ' Platform changes: ' + launches.map(o => o.nm + ' from ' + CXP.lab(o.k)).join(', ') + '.' : '') +
     (last.partial ? ' ' + CXP.esc(CXP.lab(last.m)) + ' labor covers ' + CXP.esc(last.partial.replace(/^partial \(|\)$/g, '')) + ' so far.' : '') + '</div></div>';
 }
 // Where agents' time goes: Dialpad agent statuses (corrected upstream: a day over 12 hours is replaced by that agent's
@@ -12192,7 +12226,10 @@ class Component extends DCLogic {
     if (contactsPer100 != null && selContactsHuman != null && selAutomated != null) {
       // Verified months: person + automated + not answered (abandoned / unmatched calls) = total workload.
       const hE = selContactsHuman / selOrders * 100, aE = selAutomated / selOrders * 100;
-      humanPer100 = Math.round(hE); aiPer100 = Math.round(aE); otherPer100 = Math.max(0, contactsPer100 - humanPer100 - aiPer100);
+      humanPer100 = Math.round(hE); aiPer100 = Math.round(aE);
+      // Not answered is shown as its own measured value (one decimal when small), not the rounding remainder of the others.
+      const selUnans = contactsOf(selMonths, 'contactsUnanswered'), oE = selUnans != null ? selUnans / selOrders * 100 : null;
+      otherPer100 = oE != null ? (oE < 0.05 ? null : (oE < 10 ? oE.toFixed(1) : String(Math.round(oE)))) : (Math.max(0, contactsPer100 - humanPer100 - aiPer100) || null);
     } else if (contactsPer100 != null && selContactsHuman != null) {
       const hExact = selContactsHuman / selOrders * 100, aExact = Math.max(0, contactsPer100Exact - hExact);
       humanPer100 = Math.floor(hExact); aiPer100 = Math.floor(aExact);
@@ -12299,7 +12336,7 @@ class Component extends DCLogic {
     const usd0 = (v) => '$' + Math.round(v).toLocaleString('en-US');
     const selCostRows = selMonths.map(m => rowsByMonth[m]).filter(Boolean);
     const costSpend = selCostRows.reduce((a, r) => a + allInMonthlyCost(r), 0);
-    const costLabor = selCostRows.reduce((a, r) => a + (r.grupoNoaLaborCostTotal || 0), 0);
+    const costLabor = selCostRows.reduce((a, r) => a + (r.grupoNoaLaborCostTotal || 0) + (r.bonusCost || 0), 0); // BPO labor incl. agent bonuses
     const costTelephony = selCostRows.reduce((a, r) => a + (r.dialpadExpense || 0) + (r.pciPalExpense || 0), 0);
     const budgetRows = selCostRows.filter(r => r.ccBudgetMonthly != null && r.ccBudgetMonthly > 0);
     const costBudget = budgetRows.reduce((a, r) => a + r.ccBudgetMonthly, 0);
@@ -12454,9 +12491,9 @@ class Component extends DCLogic {
       ...(() => { const D = {
           csat: ['How the CSAT score is measured', '<p>Average survey star rating (1 to 5) multiplied by 20, so 5 stars = 100. This summary rounds to a whole number; the Service Quality page shows one decimal (for example 88.3), so the two can differ by a fraction. Channels are combined weighted by contact volume (phone calls answered, emails sent, chats, SMS conversations).</p><p><b>It is a score, not the share of surveys that were positive.</b> The goal and the industry median are on the same 0 to 100 scale.</p><p>Industry median: ' + CXP.esc(BENCHMARKS.csat.source) + '</p><p>Survey source changed in Sep 2026 (Kustomer to Gorgias), so earlier months are not like-for-like.</p>'],
           sla: ['How "answered on time" is measured', '<p><b>Phone:</b> calls answered by an agent within 1 minute of entering Dialpad, out of calls offered (hang-ups under 10 seconds excluded). Recalculated from Dialpad call records from May 2025.</p><p><b>Email, chat and SMS:</b> first reply, including AI: the share of tickets that met the helpdesk\u2019s first-response SLA, exactly as Gorgias reports it (Kustomer and Chatty before Sep 2026). An AI reply counts, so this measures how fast customers hear back, not how fast a person helps them. The stricter measure, a reply from a person within target, is under Service Quality \u2192 Detailed view.</p><p>Channels are combined weighted by calls offered (phone) and tickets (email, chat, SMS). The dashed line is the common industry target of 80% within target (Call Centre Helper; Nextiva): a target convention, not a measured industry average. Channels below goal are listed under the total.</p>'],
-          cost: ['How spend vs budget is measured', '<p>Tracked contact center spend for the month: BPO labor, AI platforms (FlipCX, Gorgias), Dialpad and PCI Pal (plus Kustomer before Sep 2026). In-house salaries are not included.</p><p>Compared with the budgeted lines for the same items. Budget lines start Jan 2027; before that no budget comparison is shown.</p>'],
+          cost: ['How spend vs budget is measured', '<p>Tracked contact center spend for the month: BPO labor including agent bonuses, AI platforms (FlipCX, Gorgias), Dialpad and PCI Pal (plus Chatty before Sep 2026 and the Kustomer helpdesk through Sep 2026, from its invoices; refunded Kustomer AI charges are not counted). In-house salaries are not included. The Cost and ROI pages use this same total.</p><p>Compared with the budgeted lines for the same items. Budget lines start Jan 2027; before that no budget comparison is shown.</p>'],
           workload: ['How human workload is measured', '<p>Contacts a person handled for every 100 company orders (excluding Amazon). Lower is better; there is no target.</p><p>From Oct 2026: Dialpad calls answered by an agent plus Gorgias tickets a person handled (Gorgias billable workload minus automated interactions). Earlier months use the recorded legacy count and are not like-for-like, so year-ago comparisons are replaced by the prior period until Oct 2027.</p>'] };
-        const go = { csat: 'service-quality', sla: 'contact-center', cost: 'cost-per-contact', workload: 'contact-center' };
+        const go = { csat: 'service-quality', sla: 'service-quality', cost: 'cost-per-contact', workload: 'service-quality' };
         const o = {};
         Object.keys(D).forEach(k => {
           o['execDef_' + k] = () => cxDrill.open({ title: D[k][0], period: periodLabel, html: '<div style="font:400 14px/1.5 Lato;color:var(--ink);max-width:680px;">' + D[k][1] + '</div>' });
@@ -12485,6 +12522,8 @@ class Component extends DCLogic {
       ],
       ...reasonsVals,
       costGauge, costNoBudget: !hasCostBudget,
+      ...(() => { const pr = selCostRows.filter(r => /(\d+) days invoiced/.test(r.laborCoverage || '')).map(r => r.month.slice(0, 3) + ' labor covers ' + /(\d+) days invoiced/.exec(r.laborCoverage)[1] + ' days so far');
+        return { hasCostPartial: pr.length > 0, costPartialLabel: pr.join(' · ') + (pr.length ? ' (more invoices to come)' : '') }; })(),
       costSpendLabel: costSpend > 0 ? usd0(costSpend) : em, costValueSize: costSpend > 0 ? '42px' : '32px',
       costSpendCaption: hasCostBudget && budgetRows.length === selCostRows.length ? 'spent of ' + usd0(costBudget) + ' budgeted' : 'contact center spend',
       hasCostPerOrder: costPerOrder != null, costPerOrderLabel: costPerOrder == null ? '' : '$' + costPerOrder.toFixed(2),
@@ -12797,7 +12836,7 @@ class Component extends DCLogic {
         const isLabeled = labeled.has(i);
         return { x: c[0].toFixed(1), y: c[1].toFixed(1), val: f(vals[i]), month: months[i], monthDisplay: isLabeled ? months[i] : '', valDisplay: isLabeled ? f(vals[i]) : '', dotR: isLabeled ? 3.5 : 1.75 };
       });
-      return { has: true, points: coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' '), list, color, w, h };
+      return { has: true, points: coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' '), list, color, w, h, hover: JSON.stringify(list.map(q => [+q.x, +q.y, q.month, q.val])) };
     };
     const pctFmt = (v) => v.toFixed(1) + '%';
     const moneyFmt = (v) => '$' + Math.round(v).toLocaleString('en-US');
@@ -12838,7 +12877,7 @@ class Component extends DCLogic {
     // Small multiples for each card's trend strip: every stat shown on the card gets its own tiny
     // self-scaled sparkline (own min/max, no shared axis) instead of picking just one metric to
     // trend and leaving the rest untrended — avoids a crowded multi-axis chart entirely.
-    const miniSpark = (field, color, fmt, label) => { const s = spark(field, color, fmt); return { label, has: s.has, points: s.points, color: s.color, list: s.list }; };
+    const miniSpark = (field, color, fmt, label) => { const s = spark(field, color, fmt); return { label, has: s.has, points: s.points, color: s.color, list: s.list, hover: s.hover || '[]' }; };
     // Divides mini-charts within a card from each other, skipping the first so the row doesn't
     // start with a floating line.
     const withDividers = (arr) => arr.map((s, i) => ({ ...s, dividerStyle: i > 0 ? 'padding-left:16px;border-left:1px solid #E1DACE;' : '' }));
@@ -13140,7 +13179,7 @@ class Component extends DCLogic {
       if (/^\s*\{\s*"error"\s*:\s*"locked"/.test(text)) { this.clearSession('The dashboard is temporarily locked by its owner. Try again later, or contact the dashboard owner.'); return; }
       if (/^\s*\{\s*"error"\s*:\s*"unauthorized"/.test(text)) { this.clearSession('This account isn’t allowed, or the sign-in expired. Sign in again.'); return; }
       let rows;
-      if (feedIsJson(text)) { this._feed = applyVerifiedMetrics(feedParse(text)); window.__CX_FEED = this._feed; FEED_BREAKS_RUNTIME = feedWithDefaultBreaks(this._feed.breaks); rows = feedToRows(this._feed); } // CX Metrics JSON feed
+      if (feedIsJson(text)) { this._feed = applyCostDefinition(applyVerifiedMetrics(feedParse(text))); window.__CX_FEED = this._feed; FEED_BREAKS_RUNTIME = feedWithDefaultBreaks(this._feed.breaks); rows = feedToRows(this._feed); } // CX Metrics JSON feed
       else { this._feed = null; FEED_BREAKS_RUNTIME = []; rows = parseCsvText(text); }                                  // legacy published CSV
       if (!rows) throw new Error('columns not recognized');
       clearTimeout(this._bgRetryTimer);
@@ -14078,6 +14117,7 @@ class Component extends DCLogic {
       agentsBoxLabel: staffLatest ? 'Agents handling contacts \u00b7 ' + formatMonthLabel(staffLatest.month) : 'Dedicated FT Agents',
       agentsBoxTip: staffLatest ? 'Agents with 5+ days of inbound calls or 100+ digital conversations in ' + formatMonthLabel(staffLatest.month) + (staffLatest.hybrid_agents ? '. ' + staffLatest.hybrid_agents + ' phone agent' + (staffLatest.hybrid_agents === 1 ? '' : 's') + ' also handled digital tickets (counted once, under phone).' : '.') + ' Can run about 1 below payroll headcount (non-contact roles such as QA).' : '',
       voiceAgents: voiceAgentsCount, digitalAgents: digitalAgentsCount,
+      hasHybridAgents: !!(staffLatest && staffLatest.hybrid_agents > 0), hybridAgentsLabel: staffLatest && staffLatest.hybrid_agents > 0 ? '(' + staffLatest.hybrid_agents + ' hybrid)' : '',
 
       chartPoints,
       chatPoints: ptsStr('chatAuto'),
@@ -14127,7 +14167,7 @@ class Component extends DCLogic {
       const w = 300, h = 64, pad = 8;
       const coords = pts.map((r, i) => [ (i / (pts.length - 1)) * w, pad + (h - pad * 2) - ((r[field] - min) / range) * (h - pad * 2) ]);
       const list = coords.map((c, i) => ({ x: c[0].toFixed(1), y: c[1].toFixed(1), val: '$' + vals[i].toFixed(2), month: pts[i].month.slice(0, 3) }));
-      return { has: true, points: coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' '), list, color };
+      return { has: true, points: coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' '), list, color, hover: JSON.stringify(coords.map((c, i) => [+c[0].toFixed(1), +c[1].toFixed(1), pts[i].month, '$' + vals[i].toFixed(2) + ' a contact'])) };
     };
     const humanCpcSpark = cpcSpark('agentCostPerContact', 'var(--human)');
     const aiCpcSpark = cpcSpark('aiCostPerContact', 'var(--ai)');
@@ -14232,9 +14272,10 @@ class Component extends DCLogic {
     // platform cost divided by the contacts THAT platform actually automated.
     const chattyContacts = selRows.reduce((a, r) => a + (r.chatVol||0) * ((r.chatAuto||0)/100), 0);
     const flipContacts = selRows.reduce((a, r) => a + (r.voiceVol||0) * ((r.voiceAuto||0)/100), 0);
-    const roiGrupoNoaCost = selRows.reduce((a, r) => a + (r.grupoNoaLaborCostTotal || 0), 0);
-    // Kustomer seats are billed through Aug 2026; Gorgias replaced it Sep 1 — only count months it was live.
-    const roiKustomerCost = (KUSTOMER_ANNUAL_COST / 12) * selRows.filter(r => monthIdx(r.month) < monthIdx('Sep 2026')).length;
+    // BPO labor includes agent bonuses (same total as the Cost page).
+    const roiGrupoNoaCost = selRows.reduce((a, r) => a + (r.grupoNoaLaborCostTotal || 0) + (r.bonusCost || 0), 0);
+    // Kustomer helpdesk from its invoices (seats through Sep 2026; refunded AI charges excluded).
+    const roiKustomerCost = selRows.reduce((a, r) => a + (r.kustomerExpense || 0), 0);
     const roiFlipCost = hasActualAiSplit ? selFlipActual : flipShare, roiChattyCost = hasActualAiSplit ? selChattyActual : chattyShare;
     const roiGorgiasCost = hasActualAiSplit ? selRows.reduce((a, r) => a + (r.gorgiasCostActual || 0), 0) : 0;
     const roiTelephonyCost = selRows.reduce((a, r) => a + (r.dialpadExpense || 0) + (r.pciPalExpense || 0), 0);
@@ -14494,9 +14535,9 @@ class Component extends DCLogic {
         const ratio = selAiCpc > 0 && selHumanCpc > 0 ? selHumanCpc / selAiCpc : null;
         return { cpcHumanW: w(selHumanCpc), cpcAiW: w(selAiCpc), cpcBlendedW: w(selBlendedCpc),
           cpcRatioLabel: ratio ? 'A person-handled contact costs ' + ratio.toFixed(1) + '× an automated one' : '' }; })(),
-      hasHumanCpcSpark: humanCpcSpark.has, humanCpcSparkPoints: humanCpcSpark.points, humanCpcSparkColor: humanCpcSpark.color, humanCpcSparkList: humanCpcSpark.list,
-      hasAiCpcSpark: aiCpcSpark.has, aiCpcSparkPoints: aiCpcSpark.points, aiCpcSparkColor: aiCpcSpark.color, aiCpcSparkList: aiCpcSpark.list,
-      hasAllInCpcSpark: allInCpcSpark.has, allInCpcSparkPoints: allInCpcSpark.points, allInCpcSparkColor: allInCpcSpark.color, allInCpcSparkList: allInCpcSpark.list,
+      hasHumanCpcSpark: humanCpcSpark.has, humanCpcSparkPoints: humanCpcSpark.points, humanCpcSparkHover: humanCpcSpark.hover || '[]', humanCpcSparkColor: humanCpcSpark.color, humanCpcSparkList: humanCpcSpark.list,
+      hasAiCpcSpark: aiCpcSpark.has, aiCpcSparkPoints: aiCpcSpark.points, aiCpcSparkHover: aiCpcSpark.hover || '[]', aiCpcSparkColor: aiCpcSpark.color, aiCpcSparkList: aiCpcSpark.list,
+      hasAllInCpcSpark: allInCpcSpark.has, allInCpcSparkPoints: allInCpcSpark.points, allInCpcSparkHover: allInCpcSpark.hover || '[]', allInCpcSparkColor: allInCpcSpark.color, allInCpcSparkList: allInCpcSpark.list,
       hasHumanMoM: showMoM && !!prev, humanMoMLabel: feedDagger(prev && momLabel(latest.agentCostPerContact, prev.agentCostPerContact), feedCrosses('agentCostPerContact', [latest], [prev])), humanMoMColor: prev && momColorInverse(latest.agentCostPerContact, prev.agentCostPerContact),
       hasAiMoM: showMoM && !!prev, aiMoMLabel: feedDagger(prev && momLabel(latest.aiCostPerContact, prev.aiCostPerContact), feedCrosses('aiCostPerContact', [latest], [prev])), aiMoMColor: prev && momColorInverse(latest.aiCostPerContact, prev.aiCostPerContact),
       hasAllInMoM: showMoM && !!prev, allInMoMLabel: feedDagger(prev && momLabel(latest.blendedCostPerContact, prev.blendedCostPerContact), feedCrosses('blendedCostPerContact', [latest], [prev])), allInMoMColor: prev && momColorInverse(latest.blendedCostPerContact, prev.blendedCostPerContact),
@@ -14676,15 +14717,14 @@ class Component extends DCLogic {
     const subscriptionRevenue = sankeyRevBasisAll ? sum(r => (r.savedSubsSTS || 0) * (REBILL_AOV_BY_MONTH[r.month] ?? r.aov ?? 0)) : 0;
     const rebillRevenue = sankeyRevBasisAll ? sum(r => r.rebill || 0) : 0;
     const revenue = generatedRevenue + subscriptionRevenue + rebillRevenue;
-    // Kustomer seats (not on the sheet) count as platform cost for months through Aug 2026, matching
-    // the ROI bar's Kustomer segment.
-    const kustomerPortion = selected.filter(r => monthIdx(r.month) < monthIdx('Sep 2026')).length * (KUSTOMER_ANNUAL_COST / 12);
+    // Kustomer helpdesk (invoices, through Sep 2026) counts as platform cost, matching the ROI bar's Kustomer segment.
+    const kustomerPortion = sum(r => r.kustomerExpense || 0);
     const gorgiasHumanPortion = sum(r => r.gorgiasHumanShare || 0);
     // Agent tools = Gorgias human share + Dialpad + PCI Pal (same pieces as the sheet's Agent Cost per Contact).
     const agentToolsPortion = gorgiasHumanPortion + sum(r => (r.dialpadExpense || 0) + (r.pciPalExpense || 0));
-    const laborOnly = sum(r => r.grupoNoaLaborCostTotal);
+    const laborOnly = sum(r => (r.grupoNoaLaborCostTotal || 0) + (r.bonusCost || 0)); // BPO labor incl. agent bonuses
     const human = laborOnly + agentToolsPortion, ai = sum(r => r.aiPlatformCostTotal) + kustomerPortion - gorgiasHumanPortion;
-    const bonus = Math.min(sum(r => r.totalBonusPayout), laborOnly);
+    const bonus = Math.min(sum(r => r.bonusCost || 0), laborOnly);
     const margin = Math.max(0, revenue - human - ai);
     if (revenue <= 0) return { hasSankey: false, ...commonReturn };
     // All cost buckets (Human, AI) are attributed to Generated revenue only \u2014 Subscription Saved
@@ -14935,9 +14975,9 @@ class Component extends DCLogic {
       const flip = hasActualM ? (r.flipCxCostActual || 0) : ai - chatty;
       const gHuman = r.gorgiasHumanShare || 0;
       const gorgiasAi = hasActualM ? Math.max(0, ai - chatty - flip - gHuman) : 0;
-      const kustomer = monthIdx(r.month) < monthIdx('Sep 2026') ? KUSTOMER_ANNUAL_COST / 12 : 0;
+      const kustomer = r.kustomerExpense || 0;
       return [
-        { key: 'labor', name: 'BPO labor', v: r.grupoNoaLaborCostTotal || 0, fill: 'var(--human)', op: 1, text: 'var(--human-deep)' },
+        { key: 'labor', name: 'BPO labor', v: (r.grupoNoaLaborCostTotal || 0) + (r.bonusCost || 0), fill: 'var(--human)', op: 1, text: 'var(--human-deep)' },
         { key: 'tools', name: 'Agent tools', v: (r.dialpadExpense || 0) + (r.pciPalExpense || 0) + gHuman, fill: 'var(--human)', op: 0.45, text: 'var(--human-deep)' },
         { key: 'chatty', name: 'Chatty', v: chatty, fill: 'var(--ink-deep)', op: 1, text: 'var(--ink-deep)' },
         { key: 'gorgias', name: 'Gorgias AI', v: gorgiasAi, fill: 'var(--ai)', op: 1, text: 'var(--ai)' },
@@ -14995,7 +15035,7 @@ class Component extends DCLogic {
     });
     return {
       totalCostChartBars, hasTotalCostChart: totalCostRows.length > 0,
-      totalCostRevLabel: totalCostRevBasisAll ? 'All Contact Center Revenue' : 'New Phone Order Revenue',
+      totalCostRevLabel: totalCostRevBasisAll ? 'All Contact Center Revenue' : 'New Orders Revenue (Phone + Shopping Assistant)',
       totalCostAxisTop: moneyK(maxVal), totalCostAxisMid: moneyK(maxVal * 0.5),
       totalCostChartRangeLabel: (totalCostRows[0] ? totalCostRows[0].month : '') + ' – ' + (totalCostRows[totalCostRows.length-1] ? totalCostRows[totalCostRows.length-1].month : ''),
       totalCostChartBarsFull, totalCostExpanded: !!this.state.totalCostExpanded,
@@ -15249,7 +15289,7 @@ class Component extends DCLogic {
       const coords = revTrendVals.map((v, i) => [ (i / (revTrendVals.length - 1)) * w, pad + (h - pad * 2) - ((v - min) / range) * (h - pad * 2) ]);
       const revTrendMonths = revTrendRows.map(r => r.month);
       const list = coords.map((c, i) => ({ x: c[0].toFixed(1), y: c[1].toFixed(1), val: '$' + Math.round(revTrendVals[i]).toLocaleString('en-US'), month: revTrendMonths[i] }));
-      return { has: true, points: coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' '), list };
+      return { has: true, points: coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' '), list, hover: JSON.stringify(list.map(q => [+q.x, +q.y, q.month, q.val])) };
     })();
     const hasRevMoM = momAllowedRev && momMatchesSelectionRev && prevWindow.length > 0 && revPrevMonth > 0, hasAovMoM = momAllowedRev && momMatchesSelectionRev && prevWindow.length > 0 && aovPrevMonth > 0;
     const hasPhoneMoM = momAllowedRev && momMatchesSelectionRev && prevWindow.length > 0 && phonePrevMonth > 0, hasRebillMoM = momAllowedRev && momMatchesSelectionRev && prevWindow.length > 0 && rebillPrevMonth > 0, hasChatMoM = momAllowedRev && momMatchesSelectionRev && prevWindow.length > 0 && chatPrevMonth > 0;
@@ -15807,7 +15847,7 @@ class Component extends DCLogic {
       hasRebillMoM, rebillMoMLabel: feedDagger(momChip(rebillLatest, rebillPrevMonth, momIsPriorPeriodRev ? ' vs Prior Period' : ' MoM'), feedCrosses('rebill', trailing, prevWindow)), rebillMoMColor: yoyColor(rebillLatest, rebillPrevMonth),
       hasChatMoM, chatMoMLabel: feedDagger(momChip(chatLatest, chatPrevMonth, momIsPriorPeriodRev ? ' vs Prior Period' : ' MoM'), feedCrosses('chatOrders', trailing, prevWindow)), chatMoMColor: yoyColor(chatLatest, chatPrevMonth),
 
-      hasRevTrend: revTrend.has, revTrendPoints: revTrend.points, revTrendList: revTrend.list,
+      hasRevTrend: revTrend.has, revTrendPoints: revTrend.points, revTrendHover: revTrend.hover || '[]', revTrendList: revTrend.list,
       revTrendLabel: trailing.length >= 2 ? periodLabel(revFilter.isCustom, trailing) : (ytdRows.length >= 2 ? (trendYear + ' YTD') : 'Trailing 6 Months'),
 
       revAxisTop: moneyK(axisMax), revAxis80: moneyK(axisMax*0.8), revAxis60: moneyK(axisMax*0.6), revAxis40: moneyK(axisMax*0.4), revAxis20: moneyK(axisMax*0.2),
@@ -15847,6 +15887,7 @@ class Component extends DCLogic {
       hasSubData, hasNoSubData: !hasSubData, hasSaveRate, subCardPeriodLabel, subStatFontSize,
       hasSubSpark, subSparkPoints, subSparkDots, subSparkMonthsLabel, sparkMonthY,
       hasSubDollarSpark, subDollarSparkPoints, subDollarSparkDots,
+      subSparkHoverWide: JSON.stringify(subSparkRows.map(p => { const d = subDollarSparkRows.find(q => q.month === p.month); return [+sparkXForWide(p.i).toFixed(1), +sparkYFor(p.pct).toFixed(1), p.month, p.pct.toFixed(1) + '% saved', d ? '$' + Math.round(d.dollars).toLocaleString('en-US') + ' in rebills kept (est.)' : '']; })),
       subSparkPointsWide: subSparkRows.map(p => sparkXForWide(p.i).toFixed(1) + ',' + sparkYFor(p.pct).toFixed(1)).join(' '),
       subDollarSparkPointsWide: subDollarSparkRows.map(p => sparkXForWide(p.i).toFixed(1) + ',' + dollarYFor(p.dollars).toFixed(1)).join(' '),
       subSparkDotsWide: subSparkRows.map((p, idx) => { const x = sparkXForWide(p.i), y = sparkYFor(p.pct); const dollarY = dollarYByI.get(p.i); let labelY; if (dollarY !== undefined) { const ry = resolveLabelYs([{ key: 'pct', y: y - 16 }, { key: 'dollar', y: dollarY + 14 }], 20, 4, sparkMonthY - 12); labelY = Math.round(ry.pct); } else { labelY = Math.round(y - 16); } return { x: x.toFixed(1), y: y.toFixed(1), xLabel: p.month.split(' ')[0], pctLabel: pct1(p.pct) + '%', labelY, showLabel: idx % sparkLabelStep === 0 || idx === subSparkRows.length - 1 }; }),
