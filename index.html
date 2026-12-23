@@ -5901,7 +5901,7 @@ a:hover{color:var(--ink-deep);}
             </sc-if>
             <sc-if value="{{ hasAnyCcGrandBadge }}" hint-placeholder-val="{{ false }}">
               <div style="text-align:right;">
-                <span style="font:700 13px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:center;max-width:100%;white-space:nowrap;"><sc-if value="{{ hasCcGrandYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ ccGrandYoYColor }};">{{ ccGrandYoYArrow }} {{ ccGrandYoYRest }}</span></sc-if><sc-if value="{{ hasCcGrandMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ ccGrandMoMColor }};{{ ccGrandMoMDividerStyle }}">{{ ccGrandMoMArrow }} {{ ccGrandMoMRest }}</span></sc-if></span>
+                <span style="font:700 13px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:center;max-width:100%;white-space:nowrap;"><sc-if value="{{ hasCcGrandYoY }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ ccGrandYoYColor }};">{{ ccGrandYoYArrow }} {{ ccGrandYoYRest }}</span></sc-if><sc-if value="{{ hasCcGrandMoM }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ ccGrandMoMColor }};{{ ccGrandMoMDividerStyle }}">{{ ccGrandMoMArrow }} {{ ccGrandMoMRest }}</span></sc-if></span>
               </div>
             </sc-if>
           </div>
@@ -5961,7 +5961,7 @@ a:hover{color:var(--ink-deep);}
                     <span style="font:500 28px/1 'Playfair Display';">{{ emailPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
                     <span style="font:400 12px/1 'Lato';color:var(--muted);">{{ emailPerYearLabel }}/yr · <strong style="font-weight:700;color:var(--ink);">{{ digitalPlatformLabel }}</strong></span>
                   </div>
-                  <sc-if value="{{ hasAnyEmailBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasEmailYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ emailYoYColor }};">{{ emailYoYLabel }}</span></sc-if><sc-if value="{{ hasEmailMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ emailMoMColor }};{{ emailMoMDividerStyle }}">{{ emailMoMLabel }}</span></sc-if></span></sc-if>
+                  <sc-if value="{{ hasAnyEmailBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasEmailYoY }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ emailYoYColor }};">{{ emailYoYLabel }}</span></sc-if><sc-if value="{{ hasEmailMoM }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ emailMoMColor }};{{ emailMoMDividerStyle }}">{{ emailMoMLabel }}</span></sc-if></span></sc-if>
                 </div>
               </div>
 
@@ -5978,7 +5978,7 @@ a:hover{color:var(--ink-deep);}
                     <span style="font:500 28px/1 'Playfair Display';">{{ voicePerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
                     <span style="font:400 12px/1 'Lato';color:var(--muted);">{{ voicePerYearLabel }}/yr · <strong style="font-weight:700;color:var(--ink);">{{ voicePlatformLabel }}</strong></span>
                   </div>
-                  <sc-if value="{{ hasAnyVoiceBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasVoiceYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ voiceYoYColor }};">{{ voiceYoYLabel }}</span></sc-if><sc-if value="{{ hasVoiceMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ voiceMoMColor }};{{ voiceMoMDividerStyle }}">{{ voiceMoMLabel }}</span></sc-if></span></sc-if>
+                  <sc-if value="{{ hasAnyVoiceBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasVoiceYoY }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ voiceYoYColor }};">{{ voiceYoYLabel }}</span></sc-if><sc-if value="{{ hasVoiceMoM }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ voiceMoMColor }};{{ voiceMoMDividerStyle }}">{{ voiceMoMLabel }}</span></sc-if></span></sc-if>
                 </div>
               </div>
 
@@ -5995,7 +5995,7 @@ a:hover{color:var(--ink-deep);}
                     <span style="font:500 28px/1 'Playfair Display';">{{ chatPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
                     <span style="font:400 12px/1 'Lato';color:var(--muted);">{{ chatPerYearLabel }}/yr · <strong style="font-weight:700;color:var(--ink);">{{ chatChannelLabel }}</strong></span>
                   </div>
-                  <sc-if value="{{ hasAnyChatVolBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasChatVolYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ chatVolYoYColor }};">{{ chatVolYoYLabel }}</span></sc-if><sc-if value="{{ hasChatVolMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ chatVolMoMColor }};{{ chatVolMoMDividerStyle }}">{{ chatVolMoMLabel }}</span></sc-if></span></sc-if>
+                  <sc-if value="{{ hasAnyChatVolBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasChatVolYoY }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ chatVolYoYColor }};">{{ chatVolYoYLabel }}</span></sc-if><sc-if value="{{ hasChatVolMoM }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ chatVolMoMColor }};{{ chatVolMoMDividerStyle }}">{{ chatVolMoMLabel }}</span></sc-if></span></sc-if>
                 </div>
               </div>
 
@@ -6012,7 +6012,7 @@ a:hover{color:var(--ink-deep);}
                     <span style="font:500 28px/1 'Playfair Display';">{{ smsPerMonthLabel }}<span style="font:400 12px/1 'Lato';">/mo{{ ccAvgSuffix }}</span></span>
                     <span style="font:400 12px/1 'Lato';color:var(--muted);">{{ smsPerYearLabel }}/yr · <strong style="font-weight:700;color:var(--ink);">{{ digitalPlatformLabel }}</strong></span>
                   </div>
-                  <sc-if value="{{ hasAnySmsBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasSmsYoY }}" hint-placeholder-val="{{ false }}"><span style="color:{{ smsYoYColor }};">{{ smsYoYLabel }}</span></sc-if><sc-if value="{{ hasSmsMoM }}" hint-placeholder-val="{{ false }}"><span style="color:{{ smsMoMColor }};{{ smsMoMDividerStyle }}">{{ smsMoMLabel }}</span></sc-if></span></sc-if>
+                  <sc-if value="{{ hasAnySmsBadge }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Lato';background:#F5F2EE;border:1px solid var(--line);border-radius:14px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center;margin-top:2px;"><sc-if value="{{ hasSmsYoY }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ smsYoYColor }};">{{ smsYoYLabel }}</span></sc-if><sc-if value="{{ hasSmsMoM }}" hint-placeholder-val="{{ false }}"><span title="Shown for context. Not graded as better or worse." style="color:{{ smsMoMColor }};{{ smsMoMDividerStyle }}">{{ smsMoMLabel }}</span></sc-if></span></sc-if>
                 </div>
               </div>
 
@@ -7166,10 +7166,10 @@ a:hover{color:var(--ink-deep);}
           <div style="font:700 15px/1 'Lato';color:var(--muted);margin-top:6px;">/mo · {{ yearTotalLabel }}/yr</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           <sc-if value="{{ hasCcGrandYoY }}" hint-placeholder-val="{{ false }}">
-            <div style="font:700 15px/1.4 'Lato';color:var(--muted);background:#F5F2EE;border-radius:14px;padding:7px 14px;display:inline-block;"><span style="color:{{ ccGrandYoYColor }};">{{ ccGrandYoYArrow }} {{ ccGrandYoYRest }}</span></div>
+            <div style="font:700 15px/1.4 'Lato';color:var(--muted);background:#F5F2EE;border-radius:14px;padding:7px 14px;display:inline-block;"><span title="Shown for context. Not graded as better or worse." style="color:{{ ccGrandYoYColor }};">{{ ccGrandYoYArrow }} {{ ccGrandYoYRest }}</span></div>
           </sc-if>
           <sc-if value="{{ hasCcGrandMoM }}" hint-placeholder-val="{{ false }}">
-            <div style="font:700 15px/1.4 'Lato';color:var(--muted);background:#F5F2EE;border-radius:14px;padding:7px 14px;display:inline-block;"><span style="color:{{ ccGrandMoMColor }};">{{ ccGrandMoMArrow }} {{ ccGrandMoMRest }}</span></div>
+            <div style="font:700 15px/1.4 'Lato';color:var(--muted);background:#F5F2EE;border-radius:14px;padding:7px 14px;display:inline-block;"><span title="Shown for context. Not graded as better or worse." style="color:{{ ccGrandMoMColor }};">{{ ccGrandMoMArrow }} {{ ccGrandMoMRest }}</span></div>
           </sc-if>
           </div>
         </div>
@@ -8843,6 +8843,14 @@ function breakWhy(brs) { const n = (brs || []).map(b => breakName(b) + ' (' + fo
 // with the reason on hover; the page note names the change.
 // Colour rule, whole dashboard: green = better, red = worse, amber = just below goal, grey with * = mostly a method or platform
 // change. Anything with no verdict (flat, too few to tell, no goal yet) is plain ink text, or an outline where the others are filled.
+// Hover text for a black (ungraded) change: the actual reason. d = size in points; n = [this period, earlier period, what is counted].
+const CONTEXT_TIP = 'Shown for context. Not graded as better or worse.';
+function whyBlack(d, n) {
+  const unit = (n && n[2]) || 'records', big = Math.abs(d) >= 1.5;
+  if (n && big && n[0] && n[0] < 600) return 'Based on only ' + Math.round(n[0]).toLocaleString('en-US') + ' ' + unit + ', so it\u2019s too early to tell.';
+  if (n && big && n[1] && n[1] < 600) return 'Too few ' + unit + ' in the earlier period to tell.';
+  return 'Small change. This number often moves this much from one period to the next.';
+}
 const NO_VERDICT_PILL = 'background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #B8AF9F;';
 function greyChangeHtml(txt, brs, pill) { return '<span onclick="cxMethodology()" title="' + breakWhy(brs).replace(/"/g, '&quot;') + ' Click for Methodology changes." style="cursor:help;' + (pill ? 'display:inline-block;font:700 12px/1 Lato;color:#fff;background:#A39B8C;border-radius:999px;padding:5px 10px;' : 'font-weight:700;color:' + BREAK_GREY + ';') + '">' + txt + '<span style="margin-left:4px;font-weight:700;">*</span></span>' + breakTag(brs); }
 // Methodology changes: every break, with its date, what changed and how big the effect was.
@@ -9147,7 +9155,7 @@ const CXP = {
       if (o.crossed) { const d = now.v - was.v, flat = Math.abs(d) < (o.flatAt || 1e-9);
         chip = greyChangeHtml(flat ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))) + (d > 0 ? ' higher' : ' lower') + (o.chipSuffix || ''), o.crossedBreaks || (Array.isArray(o.crossed) ? o.crossed : []), true); }
       else if (o.real === false && Math.abs(now.v - was.v) >= (o.flatAt || 1e-9)) { const d = now.v - was.v;   // same test as the Executive Summary
-        chip = '<span title="The difference is within normal month-to-month variation" style="display:inline-block;font:700 12px/1 Lato;' + NO_VERDICT_PILL + 'border-radius:999px;padding:5px 10px;">no clear change (' + (d > 0 ? '+' : '−') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))).replace(' pts', '') + ')</span>'; }
+        chip = '<span title="' + whyBlack(o.dPts != null ? o.dPts : d * (Math.abs(now.v) <= 1 ? 100 : 1), o.n) + '" style="display:inline-block;font:700 12px/1 Lato;' + NO_VERDICT_PILL + 'border-radius:999px;padding:5px 10px;">' + (d > 0 ? '▲ ' : '▼ ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))) + (d > 0 ? ' higher' : ' lower') + '</span>'; }
       else { const d = now.v - was.v, flat = Math.abs(d) < (o.flatAt || 1e-9), good = o.lowerBetter ? d < 0 : d > 0;
         chip = '<span style="display:inline-block;font:700 12px/1 Lato;' + (flat ? NO_VERDICT_PILL : 'color:#fff;background:' + (good ? 'var(--sage-deep)' : '#AF4848') + ';') + 'border-radius:999px;padding:5px 10px;">' +
           (flat ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + (o.dfmt ? o.dfmt(Math.abs(d)) : fmt(Math.abs(d))) + (good ? ' better' : ' worse')) + (o.chipSuffix || '') + '</span>' +
@@ -9487,10 +9495,10 @@ function renderQualityPage(force) {
     const d = now - was, unit = kind === 'pts' ? ' pts' : (kind === 'pp' ? ' pts' : '');
     const mag = kind === 'pp' ? Math.abs(d * 100).toFixed(1) : (kind === 'pts' ? Math.abs(d).toFixed(1) : Math.abs(d).toFixed(0));
     const flat = Number(mag) === 0, good = lowerBetter ? d < 0 : d > 0;
-    if (ids && crosses(ids)) return greyChangeHtml(flat ? '▶ flat' : (d > 0 ? '▲ +' : '▼ −') + mag + unit, crosses(ids)) + ' vs ' + CXP.span(prior);
+    if (ids && crosses(ids)) return greyChangeHtml(flat ? 'no change' : (d > 0 ? '▲ +' : '▼ −') + mag + unit, crosses(ids)) + ' vs ' + CXP.span(prior);
     const col = flat ? 'var(--ink)' : (good ? CXP.GREEN : CXP.RED);
     const pt = ids ? partly(ids) : [];
-    return '<span style="font:700 12px Lato;color:' + col + ';">' + (flat ? '▶ flat' : (d > 0 ? '▲ +' : '▼ −') + mag + unit) + '</span> vs ' + CXP.span(prior) + (pt.length ? partialDaggerHtml(pt) : '');
+    return '<span style="font:700 12px Lato;color:' + col + ';">' + (flat ? 'no change' : (d > 0 ? '▲ +' : '▼ −') + mag + unit) + '</span> vs ' + CXP.span(prior) + (pt.length ? partialDaggerHtml(pt) : '');
   };
   const spark = (f, color, fmt) => {
     const pts = trendMs.map(m => ({ m, v: f([m]) })).filter(x => x.v != null);
@@ -9524,7 +9532,7 @@ function renderQualityPage(force) {
   const csatCol = blended == null ? null : (blended >= goal ? CXP.GREEN : (blended >= goal - 2 ? '#B9852F' : CXP.RED));
   const hoPrior = prior.length && prior.every(m => m >= SQ_FIRST_FULL) ? hoOf(prior) : null, wlPrior = wlOf(prior);
   const trendIcon = (now, was, lowerBetter, tip, real) => (now == null || was == null) ? icon('•', 'var(--muted)', tip) :
-    real === false ? icon('=', 'var(--muted)', 'No clear change. ' + tip) :
+    real === false ? icon(now <= was ? '↓' : '↑', 'var(--muted)', 'Not enough of a change to call either way. ' + tip) :
     icon(now <= was ? '↓' : '↑', (lowerBetter ? now <= was : now >= was) ? 'var(--sage-deep)' : '#AF4848', tip);
   // Counts behind each rate, so a change is only coloured when it is bigger than normal variation (as on the Executive Summary).
   // Months before Sep 2026 have no reply or survey counts: contacts stand in for replies; surveys are estimated from this period's
@@ -9551,25 +9559,25 @@ function renderQualityPage(force) {
   const cards = [
     kpi('Answered on time', '<span title="Phone: answered by an agent within 60 seconds. Email, chat, SMS: first reply within target, including AI (Gorgias SLA; before Sep 2026, Kustomer and Chatty SLA). Weighted by each channel’s volume.">Phone in 60 sec · digital first reply</span>', slaNow == null ? '—' : CXP.p1(slaNow), slaCol,
       slaNow == null ? icon('•', 'var(--muted)', 'No data') : icon(slaNow >= slaGoalR ? '✓' : '!', slaNow >= slaGoalR ? 'var(--sage-deep)' : (slaNow >= slaGoalR - 0.02 ? '#B9852F' : '#AF4848'), 'Goal ' + slaGoal + '%'),
-      [vsBars(slaNow, slaPrior, { min: 0.5, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: '#5F7D5E', real: realRate(slaNow, slaPrior, slaCount(sel), slaCount(prior)), crossed: slaCrossed, crossedPartial: partly(['voice_sla_pct', 'chat_created', 'email_sent', 'sms_conversations']),
+      [vsBars(slaNow, slaPrior, { min: 0.5, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: '#5F7D5E', real: realRate(slaNow, slaPrior, slaCount(sel), slaCount(prior)), n: [slaCount(sel), slaCount(prior), 'contacts'], crossed: slaCrossed, crossedPartial: partly(['voice_sla_pct', 'chat_created', 'email_sent', 'sms_conversations']),
          goal: { v: slaGoalR, label: 'Goal ' + slaGoal + '%', short: 'goal ' + slaGoal + '%' } }),
        SLA_CH.map(([l, k, wk]) => { const v = slaCh(sel, k, wk); return v == null ? '' : l + ' ' + b(CXP.p1(v)); }).filter(Boolean).join(' · ')],
       spark(slaOf, '#5F7D5E', v => CXP.p1(v))),
     kpi('Customer satisfaction', 'Out of 100 (stars × 20)', blended == null ? '—' : blended.toFixed(1), csatCol,
       blended == null ? icon('•', 'var(--muted)', 'No survey data') : icon(blended >= goal ? '✓' : '!', blended >= goal ? 'var(--sage-deep)' : (blended >= goal - 2 ? '#B9852F' : '#AF4848'), 'Goal ' + goal),
-      [vsBars(blended, csatOf(prior), { min: 60, max: 100, fmt: v => v.toFixed(1), dfmt: v => v.toFixed(1) + ' pts', flatAt: 0.05, color: '#5F7D5E', real: blended == null || csatOf(prior) == null ? null : cxDetail.realScore(blended, csatOf(prior), csatCount(sel), csatCount(prior)),
+      [vsBars(blended, csatOf(prior), { min: 60, max: 100, fmt: v => v.toFixed(1), dfmt: v => v.toFixed(1) + ' pts', flatAt: 0.05, color: '#5F7D5E', real: blended == null || csatOf(prior) == null ? null : cxDetail.realScore(blended, csatOf(prior), csatCount(sel), csatCount(prior)), n: [csatCount(sel), csatCount(prior), 'surveys'],
          goal: { v: goal, label: 'Goal ' + goal, short: 'goal ' + goal }, bench: bench != null ? { v: bench, label: 'Industry median ' + bench, short: 'industry ' + bench } : null }),
        chCsat.map(([l, v]) => l + ' ' + b(v == null ? '—' : v.toFixed(1))).join(' · ')],
       spark(csatOf, '#5F7D5E', v => v.toFixed(1))),
     kpi('Contacts automated', 'FlipCX calls + Gorgias workload', autoNow == null ? 'Not available' : CXP.p1(autoNow), null,
       trendIcon(autoNow, autoOf(prior), false, 'Higher is better', realRate(autoNow, autoOf(prior), sumF('contacts_total', sel), sumF('contacts_total', prior))),
-      [vsBars(autoNow, autoOf(prior), { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: 'var(--ai)', real: realRate(autoNow, autoOf(prior), sumF('contacts_total', sel), sumF('contacts_total', prior)), crossed: crosses(['automation_rate_omni']), crossedPartial: partly(['automation_rate_omni']) }),
+      [vsBars(autoNow, autoOf(prior), { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: 'var(--ai)', real: realRate(autoNow, autoOf(prior), sumF('contacts_total', sel), sumF('contacts_total', prior)), n: [sumF('contacts_total', sel), sumF('contacts_total', prior), 'contacts'], crossed: crosses(['automation_rate_omni']), crossedPartial: partly(['automation_rate_omni']) }),
        (() => { const vd = splitOf(sel); return chAuto.map(([l, v]) => l + ' ' + (l === 'Phone' && vd ? '<b title="Voice ' + CXP.p1(vd.voice) + ' (' + CXP.n0(vd.va) + ' of ' + CXP.n0(vd.vw) + ')" style="color:var(--ink);">' + CXP.p1(v) + '</b>' : b(v == null ? '—' : CXP.p1(v)))).join(' · '); })(),
        (() => { const vd = splitOf(sel); return (vd ? 'All digital <b title="Digital ' + CXP.p1(vd.digital) + ' (' + CXP.n0(vd.da) + ' of ' + CXP.n0(vd.dw) + ')" style="color:var(--ink);">' + CXP.p1(vd.digital) + '</b> · ' : '') + '<span title="Counts Shopping Assistant interactions; this is not support containment.">incl. Shopping Assistant</span>'; })()],
       spark(autoOf, 'var(--ai)', v => CXP.p1(v))),
     kpi('AI handoffs', 'Digital tickets the AI passed to a person', hoNow == null ? '—' : CXP.p1(hoNow), null,
       trendIcon(hoNow, hoPrior, true, 'Lower is better', realRate(hoNow, hoPrior, hoCount(sel), hoCount(prior))),
-      [vsBars(hoNow, hoPrior, { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: 'var(--ai)', real: realRate(hoNow, hoPrior, hoCount(sel), hoCount(prior)), lowerBetter: true }), 'Email, chat and SMS combined; by channel below'],
+      [vsBars(hoNow, hoPrior, { min: 0, max: 1, fmt: v => CXP.p1(v), dfmt: v => (v * 100).toFixed(1) + ' pts', flatAt: 0.0005, color: 'var(--ai)', real: realRate(hoNow, hoPrior, hoCount(sel), hoCount(prior)), n: [hoCount(sel), hoCount(prior), 'AI tickets'], lowerBetter: true }), 'Email, chat and SMS combined; by channel below'],
       spark(ms => ms.every(m => m >= SQ_FIRST_FULL) ? hoOf(ms) : null, 'var(--ai)', v => CXP.p1(v)) || '<div style="font:italic 400 12px Lato;color:var(--muted);">Trend starts once there are two full months with email AI live (from ' + CXP.lab(SQ_FIRST_FULL) + ').</div>'),
     kpi('Human workload', 'Contacts a person handled per 100 orders', wl == null ? '—' : String(Math.round(wl)), null,
       trendIcon(wl, wlPrior, true, 'Lower is better'),
@@ -9622,7 +9630,7 @@ function renderQualityPage(force) {
   const handoverMs = (ch, ms) => { let c = 0, h = 0; ms.forEach(m => { const x = (qby[m] || {})[ch] || {}; c += num(x.ai_covered) || 0; h += num(x.ai_handovers) || 0; }); return c ? { v: h / c, c, h } : null; };
   // typical (median) wait from the AI's last message to a person's first reply; several months = handoff-weighted mean of monthly medians
   const medMs = (ch, ms) => { let s = 0, w = 0; ms.forEach(m => { const x = (qby[m] || {})[ch] || {}, v = num(x.human_frt_median_min); if (v == null) return; const k = num(x.ai_handovers) || 1; s += v * k; w += k; }); return w ? s / w : null; };
-  const chg = (now, was, fmt, real) => (now == null || was == null) ? '' : real === false && Math.abs(now - was) >= 5e-4 ? '<span style="color:var(--ink);">no clear change (' + (now > was ? '+' : '−') + fmt(Math.abs(now - was)).replace(' pts', '') + ')</span> vs ' + CXP.span(prior) : (Math.abs(now - was) < 1e-9 ? '<span style="color:var(--ink);">flat vs ' + CXP.span(prior) + '</span>' :
+  const chg = (now, was, fmt, real, n) => (now == null || was == null) ? '' : real === false && Math.abs(now - was) >= 5e-4 ? '<span title="' + whyBlack((now - was) * 100, n) + '" style="font-weight:700;color:var(--ink);">' + (now > was ? '▲ ' : '▼ ') + fmt(Math.abs(now - was)) + '</span> vs ' + CXP.span(prior) : (Math.abs(now - was) < 1e-9 ? '<span style="color:var(--ink);">no change vs ' + CXP.span(prior) + '</span>' :
     '<span style="font-weight:700;color:' + (now < was ? CXP.GREEN : CXP.RED) + ';">' + (now < was ? '▼ ' : '▲ ') + fmt(Math.abs(now - was)) + '</span> vs ' + CXP.span(prior));
   const hoRows = [['Email', 'email', 'email_human_frt_avg_min', 'email_sent', '#B0842A'], ['Chat', 'chat', 'chat_human_frt_avg_min', 'chat_created', '#3B4A3A'], ['SMS', 'sms', 'sms_human_frt_avg_min', 'sms_conversations', '#8A3C3A']]
     .map(([l, ch, fk, wk, col]) => ({ l, col, ho: handoverMs(ch, sel), hoP: hoPriorOk ? handoverMs(ch, prior) : null, frt: wavgM(sel, fk, wk), frtP: hoPriorOk ? wavgM(prior, fk, wk) : null,
@@ -9637,7 +9645,7 @@ function renderQualityPage(force) {
       '<div style="display:flex;flex-direction:column;gap:5px;min-width:0;">' +
         '<div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;height:22px;background:#F0EBE2;border-radius:6px;overflow:hidden;"><div style="width:' + Math.min(100, r.ho.v * 100).toFixed(1) + '%;height:100%;background:' + r.col + ';"></div></div>' +
         '<span style="font:700 16px Lato;color:var(--ink);min-width:54px;text-align:right;">' + CXP.p1(r.ho.v) + '</span></div>' +
-        '<div style="font:400 11px Lato;color:var(--muted);">' + CXP.n0(r.ho.h) + ' of ' + CXP.n0(r.ho.c) + ' AI tickets' + (r.hoP ? ' · ' + chg(r.ho.v, r.hoP.v, d => (d * 100).toFixed(1) + ' pts', realRate(r.ho.v, r.hoP.v, r.ho.c, r.hoP.c)) : '') + '</div></div>' +
+        '<div style="font:400 11px Lato;color:var(--muted);">' + CXP.n0(r.ho.h) + ' of ' + CXP.n0(r.ho.c) + ' AI tickets' + (r.hoP ? ' · ' + chg(r.ho.v, r.hoP.v, d => (d * 100).toFixed(1) + ' pts', realRate(r.ho.v, r.hoP.v, r.ho.c, r.hoP.c), [r.ho.c, r.hoP.c, 'AI tickets']) : '') + '</div></div>' +
       '<div><div style="font:600 22px/1 \'Playfair Display\';color:var(--ink);">' + (r.ho.h ? fmtH(r.med != null ? r.med : r.frt) : 'no handoffs') + '</div>' +
         '<div style="font:400 11px/1.35 Lato;color:var(--muted);margin-top:4px;">' + (!r.ho.h ? '' : r.med != null ? 'typical (median)' + (r.medP != null ? ' · ' + chg(r.med, r.medP, fmtH) : '') + (r.frt != null ? '<br>average ' + fmtH(r.frt) : '') :
           (r.frt != null ? 'average' + (r.frtP != null ? ' · ' + chg(r.frt, r.frtP, fmtH) : '') : '')) + '</div></div></div>').join('') +
@@ -9715,7 +9723,7 @@ const cxSq = Object.assign(CXP.ns('sq', renderQualityPage), {
         '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font:600 30px/1 \'Playfair Display\';color:var(--ink);">' + (a ? a.v.toFixed(0) + '%' : '—') + '</span>' +
           (a ? '<span style="font:700 12px/1 Lato;color:' + (ok ? 'var(--sage-deep)' : '#AF4848') + ';">' + (ok ? 'meets' : 'below') + ' ' + GOAL + '% goal</span>' : '') + '</div>' +
         '<div style="font:400 11px/1.35 Lato;color:var(--muted);">' + (a ? CXP.n0(a.n) + ' replies' + (a.p80 != null ? ' · 80% within ' + fmtMin(a.p80) : '') : 'no replies') +
-          (d != null && cxDetail.realPts(a.v, pv.v, a.n, pv.n) === false ? ' · <span style="color:var(--ink);">no clear change (' + (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1) + ')</span> vs ' + CXP.lab(prevM) :
+          (d != null && cxDetail.realPts(a.v, pv.v, a.n, pv.n) === false ? ' · <span title="' + whyBlack(d, [a.n, pv.n, 'replies']) + '" style="font-weight:700;color:var(--ink);">' + (d >= 0 ? '▲ up ' : '▼ down ') + Math.abs(d).toFixed(1) + ' pts</span> vs ' + CXP.lab(prevM) :
             d != null ? ' · <span style="font-weight:700;color:' + (d >= 0 ? 'var(--sage-deep)' : '#AF4848') + ';">' + (d >= 0 ? '▲ up ' : '▼ down ') + Math.abs(d).toFixed(1) + ' pts</span> vs ' + CXP.lab(prevM) : '') + '</div>' +
         '<div style="margin-top:auto;padding-top:4px;">' + svg + '</div></div>';
     };
@@ -9792,7 +9800,7 @@ function renderPhoneSalesPage(force) {
   const delta = (now, base) => {
     if (now == null || base == null || !base) return '';
     const ch = now / base - 1, flat = Math.abs(ch) < 0.005;
-    const txt = (flat ? '\u2248 same' : (ch > 0 ? '\u25B2 +' : '\u25BC ') + (ch * 100).toFixed(1) + '%') + ' vs ' + prevLabel;
+    const txt = (Math.abs(ch) < 0.0005 ? 'no change' : (ch > 0 ? '\u25B2 +' : '\u25BC ') + (ch * 100).toFixed(1) + '%') + ' vs ' + prevLabel;
     if (yoyCross) return amber(txt, true);
     return pill(txt, flat ? 'var(--ink);box-shadow:inset 0 0 0 1.5px #B8AF9F' : (ch > 0 ? GREEN : RED), flat ? '#fff' : (ch > 0 ? '#E8EFE6' : '#F6E4E1')) + (yoyPart.length ? partialDaggerHtml(yoyPart) : '');
   };
@@ -9905,11 +9913,10 @@ function renderPhoneSalesPage(force) {
         web: (G90.web_new.revenue_90d + G90.web_repeat.revenue_90d) / wO, webMix: pv('web_new') * (1 - pRep) + pv('web_repeat') * pRep }; })() : null;
     // ---- comparison rows (bottom of each card) ----
     const GOOD = 'var(--sage-deep)', BAD = '#AF4848', FLAT = 'var(--ink)';
-    const same = (now, was) => '<span title="The difference is within normal month-to-month variation" style="font:400 11px/1 Lato;color:var(--ink);white-space:nowrap;">no clear change (' + (now >= was ? '+' : '−') + Math.abs((now - was) * 100).toFixed(1) + ')</span>';
     const noise = (now, was, n) => n && n[0] && n[1] && Math.abs(now - was) >= 5e-4 && !cxDetail.realPts(now * 100, was * 100, n[0], n[1]);
-    const chip = (d, txt, good) => d == null ? '' : '<span style="font:700 11px/1 Lato;color:' + (good == null || Math.abs(d) < 1e-9 ? FLAT : (good ? GOOD : BAD)) + ';white-space:nowrap;">' + (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + txt + '</span>';
+    const chip = (d, txt, good, why) => d == null ? '' : '<span' + (good == null ? ' title="' + (why || CONTEXT_TIP) + '"' : '') + ' style="font:700 11px/1 Lato;color:' + (good == null || Math.abs(d) < 1e-9 ? FLAT : (good ? GOOD : BAD)) + ';white-space:nowrap;">' + (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + txt + '</span>';
     const dPct = (now, was, upGood) => now == null || was == null || !was ? '' : chip(now / was - 1, (now >= was ? '+' : '−') + Math.abs((now / was - 1) * 100).toFixed(1) + '%', upGood == null ? null : (now >= was) === upGood);
-    const dPts = (now, was, upGood, n) => now == null || was == null ? '' : noise(now, was, n) ? same(now, was) : chip(now - was, (now >= was ? '+' : '−') + Math.abs((now - was) * 100).toFixed(1) + ' pts', upGood == null ? null : (now >= was) === upGood);
+    const dPts = (now, was, upGood, n) => now == null || was == null ? '' : chip(now - was, (now >= was ? 'up ' : 'down ') + Math.abs((now - was) * 100).toFixed(1) + ' pts', upGood == null || noise(now, was, n) ? null : (now >= was) === upGood, noise(now, was, n) ? whyBlack((now - was) * 100, n) : '');
     const crow = (lab, val, d, tip) => '<div' + (tip ? ' title="' + tip + '"' : '') + ' style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 12px/1.35 Lato;color:' + MUTED + ';"><span>' + lab + '</span><span style="text-align:right;"><b style="color:var(--ink);font-weight:700;">' + val + '</b>' + (d ? ' ' + d : '') + '</span></div>';
     const cmp = rows => { rows = rows.filter(Boolean); return rows.length ? '<div style="margin-top:auto;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:3px;">' + rows.join('') + '</div>' : ''; };
     const noPrior = crow(prevLab, 'no data', '');
@@ -9922,7 +9929,7 @@ function renderPhoneSalesPage(force) {
       '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:' + ACC + ';color:#fff;font:700 11px/20px Lato;text-align:center;flex-shrink:0;">' + n + '</span>' +
       '<span style="font:700 12px/1.2 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + ACC + ';">' + title + '</span></div>' +
       '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;"><span style="font:600 32px/1 \'Playfair Display\';color:var(--ink);">' + big + '</span>' +
-      (delta ? '<span style="font:400 11px/1 Lato;color:' + MUTED + ';white-space:nowrap;">' + delta + ' vs ' + shortPrev + '</span>' : '') + '</div>' +
+      (delta ? '<span style="font:400 11px/1.3 Lato;color:' + MUTED + ';">' + delta + ' vs ' + shortPrev + '</span>' : '') + '</div>' +
       lines.filter(Boolean).map(l => '<div style="font:400 12px/1.35 Lato;color:' + MUTED + ';">' + l + '</div>').join('') + '</div>';
     const passed = purchase - auto;
     const prShare = (a, b) => a == null || !b ? null : a / b;
@@ -9930,17 +9937,17 @@ function renderPhoneSalesPage(force) {
     const routing = [
       step('A1', 'Purchase-intent calls', n0(purchase), prv.purchase == null ? '' : dPct(purchase, prv.purchase, true), [
         ink('+' + n0(pre)) + ' pre-purchase calls (product questions, promo codes)']),
-      step('A2', 'Resolved by Flip', purchase ? (auto / purchase * 100).toFixed(1) + '%' : '—', prv.purchase == null ? '' : dPts(prShare(auto, purchase), prShare(prv.auto, prv.purchase), false, [purchase, prv.purchase]), [
+      step('A2', 'Resolved by Flip', purchase ? (auto / purchase * 100).toFixed(1) + '%' : '—', prv.purchase == null ? '' : dPts(prShare(auto, purchase), prShare(prv.auto, prv.purchase), false, [purchase, prv.purchase, 'purchase-intent calls']), [
         n0(auto) + ' of ' + n0(purchase) + '; Flip can’t take orders']),
-      step('A3', 'Reached a rep', reached == null ? '—' : pc(prShare(reached, purchase)), reached == null || prv.reached == null ? '' : dPts(prShare(reached, purchase), prShare(prv.reached, prv.purchase), true, [purchase, prv.purchase]), reached == null ? [
+      step('A3', 'Reached a rep', reached == null ? '—' : pc(prShare(reached, purchase)), reached == null || prv.reached == null ? '' : dPts(prShare(reached, purchase), prShare(prv.reached, prv.purchase), true, [purchase, prv.purchase, 'purchase-intent calls']), reached == null ? [
         'pending: read from FlipCX’s abandon counts (' + (cur.reachMissing.length === FMs.length ? 'backfill queued' : 'missing ' + cur.reachMissing.map(mLab).join(', ')) + ')'] : [
         ink(n0(reached)) + ' calls · ' + n0(cur.flipHang) + ' hung up on Flip, ' + n0(cur.queueHang) + ' waiting for a rep']),
     ];
     const outcomes = [
-      step('B1', 'Conversion', conv == null ? '—' : pc(conv), prv.conv == null ? '' : dPts(conv, prv.conv, true, [connected, prv.connected]), orders == null ? ['orders for ' + periodLab + ' aren’t closed yet'] : [
+      step('B1', 'Conversion', conv == null ? '—' : pc(conv), prv.conv == null ? '' : dPts(conv, prv.conv, true, [connected, prv.connected, 'connected calls']), orders == null ? ['orders for ' + periodLab + ' aren’t closed yet'] : [
         n0(orders) + ' orders ÷ ' + n0(connected) + ' agent-connected calls (any reason)']),
       step('B2', 'Phone upfront AOV', aov == null ? '—' : usd2(aov), prv.aov == null ? '' : dPct(aov, prv.aov, true), ['per new phone order, at checkout (UltraCart)']),
-      step('B3', 'Post-purchase upsell rate', attach != null ? pc(attach) : '—', attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true, [orders, prv.orders]), !cur.adM.length ? [
+      step('B3', 'Post-purchase upsell rate', attach != null ? pc(attach) : '—', attach == null || prv.attach == null ? '' : dPts(attach, prv.attach, true, [orders, prv.orders, 'orders']), !cur.adM.length ? [
         'tracked from ' + mLab(FN.addons_from || '2026-08')] : [n0(cur.adBaseOrders) + ' orders with a post-purchase upsell · ' + usd0(cur.adRev)]),
       step('B4', '90-day value per order', per90 == null ? '—' : usd0(per90), per90p == null ? '' : dPct(per90, per90p, true), V ? [
         mLab(v90m) + ' orders: ' + usd0(perUp) + ' upfront → ' + ink(usd0(per90)) + ' with rebills and repeats',
@@ -9956,12 +9963,12 @@ function renderPhoneSalesPage(force) {
     const C = (v, d, w) => ({ v: v, d: d || '', w: w || '' });
     const shr = (a, b) => prShare(a, b);
     // Gaps written as words so no header has to be decoded: over time "up/down", against web "phone … higher/lower".
-    const wordChip = (d, txt, good) => chip(d, txt, good);
+    const wordChip = (d, txt, good, why) => chip(d, txt, good, why);
     const fmtP = x => Math.abs(x * 100).toFixed(1);
     const tPct = (now, was, upGood) => now == null || was == null || !was ? '' : wordChip(now / was - 1, (now >= was ? 'up ' : 'down ') + fmtP(now / was - 1) + '%', upGood == null ? null : (now >= was) === upGood);
-    const tPts = (now, was, upGood, n) => now == null || was == null ? '' : noise(now, was, n) ? same(now, was) : wordChip(now - was, (now >= was ? 'up ' : 'down ') + fmtP(now - was) + ' pts', upGood == null ? null : (now >= was) === upGood);
+    const tPts = (now, was, upGood, n) => now == null || was == null ? '' : wordChip(now - was, (now >= was ? 'up ' : 'down ') + fmtP(now - was) + ' pts', upGood == null || noise(now, was, n) ? null : (now >= was) === upGood, noise(now, was, n) ? whyBlack((now - was) * 100, n) : '');
     const vPct = (now, was, upGood) => now == null || was == null || !was ? '' : wordChip(now / was - 1, 'phone ' + fmtP(now / was - 1) + '% ' + (now >= was ? 'higher' : 'lower'), upGood == null ? null : (now >= was) === upGood);
-    const vPts = (now, was, upGood, n) => now == null || was == null ? '' : noise(now, was, n) ? same(now, was) : wordChip(now - was, 'phone ' + fmtP(now - was) + ' pts ' + (now >= was ? 'higher' : 'lower'), upGood == null ? null : (now >= was) === upGood);
+    const vPts = (now, was, upGood, n) => now == null || was == null ? '' : wordChip(now - was, 'phone ' + fmtP(now - was) + ' pts ' + (now >= was ? 'higher' : 'lower'), upGood == null || noise(now, was, n) ? null : (now >= was) === upGood, noise(now, was, n) ? 'Based on only ' + n0(n[0]) + ' phone ' + n[2] + ', so it\u2019s too early to tell.' : '');
     // ---- trend data: each of the last 6 months on its own, phone and (where it exists) web ----
     const lastM = FMs[FMs.length - 1];
     const back = (m, k) => { let y = +m.slice(0, 4), mo = +m.slice(5) - k; while (mo < 1) { mo += 12; y--; } return y + '-' + String(mo).padStart(2, '0'); };
@@ -10003,13 +10010,13 @@ function renderPhoneSalesPage(force) {
     const usd2f = v => usd2(v), pcf = v => pc(v), n0f = v => n0(v), usd0f = v => usd0(v);
     const rowsT = [
       { n: 'A1', lab: 'Purchase-intent calls', now: n0(purchase), prev: prv.purchase == null ? null : C(n0(prv.purchase), tPct(purchase, prv.purchase, true)), why: 'Phone only' },
-      { n: 'A2', lab: 'Resolved by Flip', now: pc(shr(auto, purchase)), prev: prv.purchase == null ? null : C(pc(shr(prv.auto, prv.purchase)), tPts(shr(auto, purchase), shr(prv.auto, prv.purchase), false, [purchase, prv.purchase])), why: 'Phone only' },
-      { n: 'A3', lab: 'Reached a rep', now: reached == null ? '—' : pc(shr(reached, purchase)), prev: prv.reached == null ? null : C(pc(shr(prv.reached, prv.purchase)), reached == null ? '' : tPts(shr(reached, purchase), shr(prv.reached, prv.purchase), true, [purchase, prv.purchase])), why: 'Phone only' },
-      { n: 'B1', lab: 'Conversion', now: pc(conv), prev: prv.conv == null ? null : C(pc(prv.conv), tPts(conv, prv.conv, true, [connected, prv.connected])), why: 'No web equivalent¹' },
+      { n: 'A2', lab: 'Resolved by Flip', now: pc(shr(auto, purchase)), prev: prv.purchase == null ? null : C(pc(shr(prv.auto, prv.purchase)), tPts(shr(auto, purchase), shr(prv.auto, prv.purchase), false, [purchase, prv.purchase, 'purchase-intent calls'])), why: 'Phone only' },
+      { n: 'A3', lab: 'Reached a rep', now: reached == null ? '—' : pc(shr(reached, purchase)), prev: prv.reached == null ? null : C(pc(shr(prv.reached, prv.purchase)), reached == null ? '' : tPts(shr(reached, purchase), shr(prv.reached, prv.purchase), true, [purchase, prv.purchase, 'purchase-intent calls'])), why: 'Phone only' },
+      { n: 'B1', lab: 'Conversion', now: pc(conv), prev: prv.conv == null ? null : C(pc(prv.conv), tPts(conv, prv.conv, true, [connected, prv.connected, 'connected calls'])), why: 'No web equivalent¹' },
       { n: 'B2', lab: 'Phone upfront AOV', now: aov == null ? '—' : usd2(aov), prev: prv.aov == null ? null : C(usd2(prv.aov), tPct(aov, prv.aov, true), cur.webAov != null && prv.webAov != null ? tPct(cur.webAov, prv.webAov, true) : ''),
         web: cur.webAov == null ? null : C(usd2(cur.webAov), vPct(aov, cur.webAov, true)), mix: cur.webAov == null ? null : C(usd2(cur.webAovMix), vPct(aov, cur.webAovMix, true)) },
-      { n: 'B3', lab: 'Post-purchase upsell rate²', now: attach == null ? '—' : pc(attach), prev: attach == null || prv.attach == null ? null : C(pc(prv.attach), tPts(attach, prv.attach, true, [orders, prv.orders]), cur.webAttach != null && prv.webAttach != null ? tPts(cur.webAttach, prv.webAttach, true, [cur.webOrders, prv.webOrders]) : ''),
-        web: cur.webAttach == null ? null : C(pc(cur.webAttach), vPts(attach, cur.webAttach, true, [orders, cur.webOrders])), mix: cur.webAttachMix == null ? (cur.webAttach == null ? null : C('—', '')) : C(pc(cur.webAttachMix), vPts(attach, cur.webAttachMix, true, [orders, cur.webOrders])) },
+      { n: 'B3', lab: 'Post-purchase upsell rate²', now: attach == null ? '—' : pc(attach), prev: attach == null || prv.attach == null ? null : C(pc(prv.attach), tPts(attach, prv.attach, true, [orders, prv.orders, 'orders']), cur.webAttach != null && prv.webAttach != null ? tPts(cur.webAttach, prv.webAttach, true, [cur.webOrders, prv.webOrders, 'web orders']) : ''),
+        web: cur.webAttach == null ? null : C(pc(cur.webAttach), vPts(attach, cur.webAttach, true, [orders, cur.webOrders, 'orders'])), mix: cur.webAttachMix == null ? (cur.webAttach == null ? null : C('—', '')) : C(pc(cur.webAttachMix), vPts(attach, cur.webAttachMix, true, [orders, cur.webOrders, 'orders'])) },
       { n: 'B4', lab: '90-day value / order³', now: per90 == null ? '—' : usd0(per90), prev: per90p == null ? null : C(usd0(per90p), tPct(per90, per90p, true), v90s && webPrevB4 != null ? tPct(v90s.web, webPrevB4, true) : ''),
         web: v90s ? C(usd0(v90s.web), vPct(per90, v90s.web, true)) : null, mix: v90s ? C(usd0(v90s.webMix), vPct(per90, v90s.webMix, true)) : null,
         nowTag: v90m ? 'orders placed in ' + MN[+v90m.slice(5) - 1] : null, prevTag: v90p ? 'orders placed in ' + MN[+v90p.slice(5) - 1] : null,
@@ -10475,7 +10482,7 @@ function renderReturns(force) {
     let delta;
     if (kind === 'usd') delta = (now >= base ? '+' : '\u2212') + usd(Math.abs(now - base));
     else delta = (now >= base ? '+' : '\u2212') + (Math.abs(now - base) * 100).toFixed(kind === 'share' ? 1 : 2) + ' pts';
-    const txt = (flat ? 'No clear change' : (now > base ? '\u25B2 ' : '\u25BC ') + delta) + ' vs ' + period(prior) + ' (was ' + was + ')';
+    const txt = (now === base ? 'No change' : (now > base ? '\u25B2 ' : '\u25BC ') + delta) + ' vs ' + period(prior) + ' (was ' + was + ')';
     return pill(txt, flat ? 'var(--ink);box-shadow:inset 0 0 0 1.5px #B8AF9F' : (now > base ? RED : GREEN), flat ? '#fff' : (now > base ? '#F6E4E1' : '#E8EFE6'));
   };
   const card = (title, big, sub, extra) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;min-width:0;">' +
@@ -10705,7 +10712,7 @@ function renderReturns(force) {
     if (b && b.bRate != null && a.bRate != null) {
       if (!finalCmp) chg = '<span style="color:var(--ink);">not final</span>';
       else { const up = a.bRate > b.bRate, flat = within(a.bRate, b.bRate, [nOf(a.bottles, a.bRate), nOf(b.bottles, b.bRate)]) || Math.abs((a.bRate - b.bRate) / b.bRate) < 0.02;
-        chg = '<span style="display:inline-block;font:700 12px/1 Lato;border-radius:10px;padding:4px 8px;color:' + (flat ? 'var(--ink);box-shadow:inset 0 0 0 1.5px #B8AF9F' : (up ? RED : GREEN)) + ';background:' + (flat ? '#fff' : (up ? '#F6E4E1' : '#E8EFE6')) + ';">' + (flat ? 'no clear change' : (up ? '\u25B2 ' : '\u25BC ') + ptsTxt(a.bRate, b.bRate)) + '</span>'; } }
+        chg = '<span' + (flat ? ' title="' + whyBlack((a.bRate - b.bRate) * 100, [nOf(a.bottles, a.bRate), nOf(b.bottles, b.bRate), 'bottles sold']) + '"' : '') + ' style="display:inline-block;font:700 12px/1 Lato;border-radius:10px;padding:4px 8px;color:' + (flat ? 'var(--ink);box-shadow:inset 0 0 0 1.5px #B8AF9F' : (up ? RED : GREEN)) + ';background:' + (flat ? '#fff' : (up ? '#F6E4E1' : '#E8EFE6')) + ';">' + (a.bRate === b.bRate ? 'no change' : (up ? '\u25B2 ' : '\u25BC ') + ptsTxt(a.bRate, b.bRate)) + '</span>'; } }
     const pill2 = (txt, st) => '<span style="display:inline-block;min-width:58px;text-align:right;padding:3px 8px;border-radius:8px;' + st + '">' + txt + '</span>';
     const bar = '<div style="position:relative;height:22px;display:flex;align-items:center;justify-content:flex-end;">' +
       '<div style="position:absolute;left:0;top:3px;bottom:3px;width:' + ((a.usd || 0) / maxUsd * 100).toFixed(1) + '%;background:#D6E3D3;border-radius:3px;"></div>' +
@@ -11392,14 +11399,15 @@ const cxDetail = (() => {
     if (o.now == null || o.was == null || (!o.pts && !o.was)) return '';
     const d = o.pts ? o.now - o.was : (o.now / o.was - 1) * 100, mag = o.pts ? Math.abs(d).toFixed(1) : Math.abs(d).toFixed(0);
     // Colour is only ever a verdict: green = better, red = worse. Grey is only ever a method change, always with *.
-    // Everything else is said in words, in plain text: no clear change, or a count / cost that has no good or bad direction.
-    const plain = (t, tip) => '<span' + (tip ? ' title="' + tip + '"' : '') + ' style="font-weight:400;color:var(--ink);">' + t + '</span>';
+    // Every change has the same form: caret, direction, amount. Black = not enough to call either way, or a count /
+    // cost that has no good or bad direction (the hover text says which).
+    const plain = (t, tip) => '<span' + (tip ? ' title="' + tip + '"' : '') + ' style="font-weight:700;color:var(--ink);">' + t + '</span>';
     if (Number(mag) === 0) return plain('no change');
     const big = !o.pts && o.now / o.was >= 2, size = big ? (o.now / o.was).toFixed(1) + '×' : mag + (o.pts ? ' pts' : '%'), txt = (d > 0 ? '▲ up ' : '▼ down ') + size;
     if (o.brks && o.brks.length) return greyChangeHtml(txt, o.brks);
-    if (!o.better) return plain((d > 0 ? 'up ' : 'down ') + size);
-    if (o.real === false) return plain('no clear change (' + (d > 0 ? '+' : '\u2212') + mag + (o.pts ? '' : '%') + ')', 'The difference is within normal month-to-month variation');
-    if (o.real == null && o.pts) return plain((d > 0 ? 'up ' : 'down ') + size + ', not graded', 'No count of surveys or tickets for one of these periods, so the change can\u2019t be tested');
+    if (!o.better) return plain(txt, CONTEXT_TIP);
+    if (o.real === false) return plain(txt, whyBlack(d, o.n));
+    if (o.real == null && o.pts) return plain(txt, 'Not graded: there is no count of surveys or tickets for one of these periods');
     return '<span style="font-weight:700;color:' + ((o.better === 'up' ? d > 0 : d < 0) ? G : R) + ';">' + txt + '</span>';
   };
   const ticks = (lo, hi, n) => { const raw = (hi - lo) / (n || 4) || 1, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => s >= raw) || raw;
@@ -11455,7 +11463,7 @@ const cxDetail = (() => {
         h += '<tr><th scope="row" style="' + stick + bt + 'text-align:left;white-space:nowrap;padding:' + (r.sub ? '0 8px 6px 16px' : '6px 8px 6px 4px') + ';font-weight:' + w + ';font-size:' + (r.sub ? 12 : 13) + 'px;color:' + (r.color || c) + ';">' + r.label + '</th>' +
           r.v.map((x, i) => { const st = r.star && r.star.indexOf(i) >= 0; return '<td style="' + cell + bt + (r.sub ? 'padding-top:0;font-size:12px;' : '') + 'color:' + (st ? GREY : c) + ';font-weight:' + (i === n - 1 && !r.sub ? '700' : w) + ';' + (i === n - 1 ? 'background:#F5F2EA;' : '') + '">' + (x == null ? '–' : r.fmt(x)) + (st ? '&nbsp;*' : '') + '</td>'; }).join('') +
           '<td style="' + cell + bt + 'padding-left:14px;' + (r.sub ? 'padding-top:0;font-size:12px;' : '') + '">' + (r.noChg ? '' : (() => { const now = r.v[n - 1], was = r.prev;
-            return change({ now, was, pts: r.pts, better: r.better, real: r.pts ? (r.n ? realPts(now, was, r.n[0], r.n[1]) : null) : r.real, brks: cross(r.ids, [pv], [last]) }).replace(/font-weight:700;/g, r.sub ? 'font-weight:400;' : 'font-weight:700;'); })()) + '</td></tr>';
+            return change({ now, was, pts: r.pts, better: r.better, real: r.pts ? (r.n ? realPts(now, was, r.n[0], r.n[1]) : null) : r.real, n: r.n, brks: cross(r.ids, [pv], [last]) }).replace(/font-weight:700;/g, r.sub ? 'font-weight:400;' : 'font-weight:700;'); })()) + '</td></tr>';
       });
     });
     return h + '</tbody></table></div>';
@@ -11490,7 +11498,7 @@ const cxDetail = (() => {
     const live = CH.map(c => [c[0], val(last, c[2]), val(pv, c[2]), c]).filter(x => x[1] != null);
     const top = live.slice().sort((a, b) => b[1] - a[1])[0];
     const drop = live.filter(x => x[2] != null && x[1] < x[2] && !cross([x[3][2]], [pv], [last]).length && realPts(x[1], x[2], den(last, x[3]), den(pv, x[3]))).sort((a, b) => (a[1] - a[2]) - (b[1] - b[2]))[0];
-    const lead = now == null ? '' : 'AI handled <b>' + Math.round(now) + '%</b> of all contacts in ' + CXP.lab(last) + (was != null && !sup ? (!realPts(now, was, tot(last), tot(pv)) ? ', no clear change from ' + short(pv) : ', ' + upDown(now - was) + ' from ' + short(pv)) : '') + '. ' +
+    const lead = now == null ? '' : 'AI handled <b>' + Math.round(now) + '%</b> of all contacts in ' + CXP.lab(last) + (was != null && !sup ? (!realPts(now, was, tot(last), tot(pv)) ? ', little changed from ' + short(pv) : ', ' + upDown(now - was) + ' from ' + short(pv)) : '') + '. ' +
       (top ? top[0] + ' is highest at <b>' + Math.round(top[1]) + '%</b>' + (drop ? '; <b>' + drop[0] + ' slipped ' + Math.abs(drop[1] - drop[2]).toFixed(1) + ' points</b> to ' + Math.round(drop[1]) + '%' : '') + '.' : '');
     open({ title: 'Automation by channel, by month', months: ms, lead,
       charts: chart({ months: ms, series: CH.map(c => ({ name: c[0], color: c[1], text: c[4], v: ms.map(m => val(m, c[2])) })).filter(s => s.v.some(v => v != null)), fmt: v => Math.round(v) + '%', ids: ['chat_automation_rate', 'email_automation_rate'], title: '' }),
@@ -11519,7 +11527,7 @@ const cxDetail = (() => {
     const real = cn != null && cp != null && realPts(cn, cp, calls(last), calls(pv));
     const two = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px;';
     open({ title: 'Phone and chat sales, by month', months: ms,
-      lead: cn == null ? '' : 'Agents turned <b>' + cn.toFixed(1) + '%</b> of connected calls into orders in ' + CXP.lab(last) + (cp != null ? (real ? ', ' + upDown(cn - cp) + ' from ' + short(pv) : ', no clear change from ' + short(pv)) : '') + (a ? '. The average phone order was <b>$' + Math.round(a) + '</b>' + (ap ? ', against $' + Math.round(ap) + ' in ' + short(pv) : '') : '') + '.',
+      lead: cn == null ? '' : 'Agents turned <b>' + cn.toFixed(1) + '%</b> of connected calls into orders in ' + CXP.lab(last) + (cp != null ? (real ? ', ' + upDown(cn - cp) + ' from ' + short(pv) : ', little changed from ' + short(pv)) : '') + (a ? '. The average phone order was <b>$' + Math.round(a) + '</b>' + (ap ? ', against $' + Math.round(ap) + ' in ' + short(pv) : '') : '') + '.',
       charts: '<div style="' + two + '">' + chart({ months: ms, W: 560, H: 190, series: [{ name: '', color: '#6B4770', v: ms.map(conv) }], fmt: p1, tick: v => v + '%', ids: ['phone_conversion_rate'], title: 'Phone conversion' }) +
         chart({ months: ms, W: 560, H: 190, series: [{ name: 'Phone', color: '#6B4770', v: ms.map(rp) }, { name: 'Chat', color: '#243024', v: ms.map(rc) }], fmt: $2, tick: v => '$' + v, ids: ['revenue_per_call', 'chat_sales_revenue'], title: 'New-order revenue per contact' }) + '</div>',
       groups: [{ name: 'Phone', rows: [
@@ -11633,7 +11641,7 @@ function renderExecChannel() {
   const cell = (x, goal, suf, ids, score, extra) => {
     if (!x || x.now == null) return '<td style="padding:8px 14px 8px 0;vertical-align:middle;"><span style="font:400 14px Lato;color:' + GREY + ';">' + (score ? 'No surveys yet' : 'No data') + '</span></td>';
     const g = goal ? grade(x.now, goal) : null, col = g ? g[0] : 'var(--ai)';
-    const brks = hasPrev ? X.cross(ids, was, now) : [], ch = hasPrev ? X.change({ now: x.now, was: x.was, pts: true, better: 'up', real: real(x, score), brks }) : '';
+    const brks = hasPrev ? X.cross(ids, was, now) : [], ch = hasPrev ? X.change({ now: x.now, was: x.was, pts: true, better: 'up', real: real(x, score), n: [x.n, x.pn, score ? 'surveys' : 'contacts'], brks }) : '';
     return '<td style="padding:8px 14px 8px 0;vertical-align:middle;min-width:150px;"><div style="display:flex;align-items:center;gap:8px;"><span style="font:600 25px/1 \'Playfair Display\';color:var(--ink);">' + Math.round(x.now) + suf + '</span>' +
       (g ? '<span role="img" aria-label="' + g[2] + '" title="' + g[2] + '" style="width:18px;height:18px;border-radius:50%;background:' + g[0] + ';color:#fff;font:700 11px/18px Lato;text-align:center;">' + g[1] + '</span>' : '') + '</div>' +
       '<div style="position:relative;height:7px;background:#F1ECE3;border-radius:4px;margin:5px 0;max-width:230px;"><div style="height:7px;border-radius:4px;width:' + Math.min(100, x.now).toFixed(1) + '%;background:' + col + ';"></div>' + (goal ? '<div style="position:absolute;top:-3px;height:13px;width:2px;left:' + goal + '%;background:var(--ink);"></div>' : '') + '</div>' +
@@ -11641,7 +11649,7 @@ function renderExecChannel() {
   };
   // Under each digital channel: how fast a PERSON replied when one had to (the first-reply figure above counts AI replies).
   const person = p => { if (!p || p.now == null) return ''; const ok = Math.round(p.now) >= D.personGoal;
-    const ch = hasPrev && p.was != null ? X.change({ now: p.now, was: p.was, pts: true, better: 'up', real: real(p), brks: [] }) : '';
+    const ch = hasPrev && p.was != null ? X.change({ now: p.now, was: p.was, pts: true, better: 'up', real: real(p), n: [p.n, p.pn, 'replies'], brks: [] }) : '';
     return '<div title="Of ' + X.n0(p.n) + ' tickets a person replied to, the share answered within target. Goal ' + D.personGoal + '%." style="font:400 12px/1.3 Lato;color:' + MUT + ';margin-top:4px;white-space:nowrap;">By a person: <b style="color:' + (ok ? 'var(--sage-deep)' : '#AF4848') + ';">' + Math.round(p.now) + '%</b> ' + (p.since ? '(since ' + CXP.esc(p.since) + ') ' : '') + ch + '</div>'; };
   const CH = [['phone', 'Phone', '#6B4770', ['voice_csat'], ['voice_sla_pct'], ['flip_automation_rate']], ['email', 'Email', '#8A6A1F', ['email_automation_rate'], ['email_automation_rate'], ['email_automation_rate']],
               ['chat', 'Chat', '#243024', ['chat_automation_rate'], ['chat_automation_rate'], ['chat_automation_rate']], ['sms', 'SMS', '#8A3C3A', ['sms_automation_rate'], ['sms_automation_rate'], ['sms_automation_rate']]];
@@ -11683,7 +11691,7 @@ function renderExecChannel() {
   const linkS = 'color:var(--sage-deep);font-weight:700;';
   root.innerHTML = '<div style="display:grid;grid-template-columns:' + (wide ? 'minmax(0,1fr) minmax(440px,35%)' : 'minmax(0,1fr)') + ';gap:14px;">' +
     '<div style="' + card + 'padding:15px 22px 12px;min-width:0;display:flex;flex-direction:column;">' + head('By channel · ' + CXP.esc(D.label) + (hasPrev ? ' vs ' + CXP.esc(wasLab) : '')) + '<div title="Written from this period\u2019s figures. The channel named is the one with the largest effect on the overall score: its share of contacts times its distance below goal." style="font:400 15px/1.4 Lato;color:var(--ink);margin:6px 0 4px;">' + lead + '</div>' + tbl +
-      '<div style="font:400 12px/1.45 Lato;color:' + MUT + ';margin-top:auto;padding-top:6px;">Black tick = goal. <b style="color:var(--sage-deep);">Green</b> = better, <b style="color:#AF4848;">red</b> = worse.' + (/cxMethodology\(\)" title/.test(tbl + money + work) ? ' Grey with * = mostly a method or platform change.' : '') + ' “By a person” goal: ' + D.personGoal + '%. <a href="javascript:void(0)" onclick="cxExecGoals()" style="' + linkS + '">Goals</a> · <a href="javascript:void(0)" onclick="cxMethodology()" style="' + linkS + '">Methodology changes</a></div></div>' +
+      '<div style="font:400 12px/1.45 Lato;color:' + MUT + ';margin-top:auto;padding-top:6px;">Black tick = goal. <b style="color:var(--sage-deep);">Green</b> = better, <b style="color:#AF4848;">red</b> = worse, <b style="color:var(--ink);">black</b> = not enough to call either way.' + (/cxMethodology\(\)" title/.test(tbl + money + work) ? ' Grey with * = mostly a method or platform change.' : '') + ' “By a person” goal: ' + D.personGoal + '%. <a href="javascript:void(0)" onclick="cxExecGoals()" style="' + linkS + '">Goals</a> · <a href="javascript:void(0)" onclick="cxMethodology()" style="' + linkS + '">Methodology changes</a></div></div>' +
     '<div style="display:grid;grid-template-rows:auto auto 1fr;gap:12px;min-width:0;">' + money + work + why + '</div></div>';
   root.__key = key;
 }
@@ -13707,10 +13715,10 @@ class Component extends DCLogic {
     // falls back to MoM only, same pattern used on the Revenue report.
     const volPct = (curr, prev) => (prev > 0 ? ((curr - prev) / prev) * 100 : null);
     const volArrow = (curr, prev) => { const p = volPct(curr, prev); return p == null || p >= 0 ? '▲' : '▼'; };
-    // Contact counts carry no verdict (fewer contacts can simply mean fewer orders), so they are plain text with no arrow, as on the
+    // Contact counts carry no verdict (fewer contacts can simply mean fewer orders), so they are black, not green or red, as on the
     // Executive Summary. Human workload per 100 orders is the graded measure.
     const volColor = () => 'var(--ink)';
-    const volWords = (curr, prev, p) => Math.abs(p) < 0.05 ? 'no change' : (p >= 0 ? 'up ' : 'down ') + volChange(curr, prev, p);
+    const volWords = (curr, prev, p) => Math.abs(p) < 0.05 ? 'no change' : (p >= 0 ? '▲ up ' : '▼ down ') + volChange(curr, prev, p);
     // >=100% (more than doubled) reads as an "x" multiplier instead of a wall of digits, same
     // treatment used everywhere else on this dashboard.
     const volChange = (curr, prev, p) => Math.abs(p) >= 100 ? (curr / prev).toFixed(1) + 'x' : Math.abs(Math.round(p * 10) / 10) + '%';
@@ -15771,7 +15779,7 @@ class Component extends DCLogic {
     // Saves out of save-or-cancel calls: coloured only when the change is bigger than normal variation for that many calls.
     const subNoise = (curr, prev, n) => cxDetail.realPts(curr, prev, trailing.reduce((a, r) => a + (r.subCancelCalls || 0) + (r.savedSubsSTS || 0), 0), n) === false && Math.abs(curr - prev) >= 0.05;
     const ptsColor = (curr, prev, n) => subNoise(curr, prev, n) ? 'var(--ink)' : curr >= prev ? 'var(--sage-deep)' : '#AF4848';
-    const ptsLabel = (curr, prev, suffix, n) => { const d = ptsDelta(curr, prev); if (subNoise(curr, prev, n)) return 'no clear change (' + (d >= 0 ? '+' : '−') + Math.abs(Math.round(d * 10) / 10) + ')' + suffix.replace(' MoM', ' vs last month').replace(' YoY', ' vs last year'); return (d >= 0 ? '▲ +' : '▼ ') + Math.abs(Math.round(d * 10) / 10) + ' pts' + suffix; };
+    const ptsLabel = (curr, prev, suffix, n) => { const d = ptsDelta(curr, prev); return (d >= 0 ? '▲ +' : '▼ ') + Math.abs(Math.round(d * 10) / 10) + ' pts' + suffix.replace(' MoM', ' vs last month').replace(' YoY', ' vs last year'); };
     const subMoMSuffix = trailing.length > 1 ? ' vs Prior Period' : ' MoM';
     const hasSubMoM = hasSaveRate && subConsecutive && subMoMMatchesSelection && subMoMPct != null;
     const hasSubYoY = hasSaveRate && subYoYMatchesSelection && subYoYPct != null;
