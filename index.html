@@ -5441,6 +5441,21 @@ html[data-cx-swap]::view-transition-old(cx-side) { animation: cxSideOut .42s cub
 @keyframes cxFadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cxSideIn { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes cxSideOut { from { transform: none; } to { transform: translateX(-100%); } }
+/* One look for every change on every page (cxChangeChips below sets data-chg). */
+[data-chg] { display: inline-block; border-radius: 999px !important; padding: 3px 9px !important; font-weight: 700 !important; line-height: 1.15 !important; border: 1px solid transparent !important; box-shadow: none !important; white-space: nowrap; text-decoration: none; }
+[data-chg] * { color: inherit !important; }
+[data-chg="good"] { color: #3F5E3E !important; background: #E1EBDF !important; }
+[data-chg="bad"] { color: #963636 !important; background: #F7E0DC !important; }
+[data-chg="flat"] { color: #4A453B !important; background: #EDE7DB !important; }
+[data-chg="method"] { color: #7A7364 !important; background: #fff !important; border: 1px dashed #B8AF9F !important; }
+[data-chg-wrap] { background: none !important; border: 0 !important; padding: 0 !important; gap: 5px !important; }
+[data-chg-key] [data-chg="method"] { display: none; }
+section:has([data-chg="method"]:not([data-chg-key] *)) [data-chg-key] [data-chg="method"], [data-exec-channel]:has([data-chg="method"]:not([data-chg-key] *)) [data-chg-key] [data-chg="method"] { display: inline-block; }
+[data-exec-channel] [data-chg] { padding: 2px 8px !important; line-height: 1.05 !important; }
+@media (min-width: 861px) { div:has(> [data-page-desc] > [data-chg-key]) { flex: 1 1 0; min-width: 0; } }   /* the key never pushes Time Period onto its own row */
+[data-chg-key] { display: inline-flex; align-items: center; gap: 6px; margin-left: 0; font: 400 12px/1 'Lato'; color: var(--muted); vertical-align: middle; }
+[data-howto]:has(+ [data-chg-key]) { margin-right: 14px; }
+section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: none; }
 /* Hover feedback for every other button, link and clickable row or card, matching the Executive Summary tiles. cxHover (script below)
    sets data-cxh the first time something is pointed at. The tint is an inset shadow laid over the button's own background, so a
    button that turns "selected" while pointed at keeps its colour, and nothing changes size. */
@@ -5860,7 +5875,7 @@ html[data-cx-swap]::view-transition-old(cx-side) { animation: cxSideOut .42s cub
         <div>
           <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Contact Center</h1>
           <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:8px;">{{ rangeLabel }}</div>
-          <div data-page-desc="" style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:6px;">How many contacts came in, on which channels, and how many the AI handled. <button type="button" data-howto="cc" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button></div>
+          <div data-page-desc="" style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:6px;">How many contacts came in, on which channels, and how many the AI handled. <button type="button" data-howto="cc" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button><span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div>
         </div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
         <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
@@ -6240,7 +6255,7 @@ html[data-cx-swap]::view-transition-old(cx-side) { animation: cxSideOut .42s cub
               <span role="button" tabindex="0" sc-camel-on-click="{{ goToRevRetention }}" style="cursor:pointer;font:700 13px/1 'Lato';letter-spacing:.03em;text-transform:uppercase;padding:8px 14px;white-space:nowrap;background:{{ revRetentionTabBg }};color:{{ revRetentionTabColor }};">Subscriptions Retained</span>
             </div>
           </div>
-          <div data-page-desc="" style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:6px;">Sales the contact center touched: phone orders, chat-assisted orders and saved subscriptions. <button type="button" data-howto="rev" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button></div>
+          <div data-page-desc="" style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:6px;">Sales the contact center touched: phone orders, chat-assisted orders and saved subscriptions. <button type="button" data-howto="rev" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button><span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div>
         </div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 14px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
         <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
@@ -6506,7 +6521,7 @@ html[data-cx-swap]::view-transition-old(cx-side) { animation: cxSideOut .42s cub
         <div>
           <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Cost per Contact</h1>
           <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);max-width:520px;line-height:1.3;margin-top:8px;">{{ roiWindowLabel }}<sc-if value="{{ roiHasRange }}" hint-placeholder-val="{{ false }}"> · {{ roiRangeLabel }}</sc-if></div>
-          <div data-page-desc="" style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:6px;">What we spend, what a contact costs, and whether staffing matches the work. <button type="button" data-howto="cpc" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button></div>
+          <div data-page-desc="" style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:6px;">What we spend, what a contact costs, and whether staffing matches the work. <button type="button" data-howto="cpc" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button><span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div>
         </div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
         <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
@@ -6564,7 +6579,7 @@ html[data-cx-swap]::view-transition-old(cx-side) { animation: cxSideOut .42s cub
         <div>
           <h1 style="font:500 30px/1 'Playfair Display';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">ROI</h1>
           <div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 'Lato';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);max-width:520px;line-height:1.3;margin-top:8px;">{{ roiWindowLabel }}<sc-if value="{{ roiHasRange }}" hint-placeholder-val="{{ false }}"> · {{ roiRangeLabel }}</sc-if></div>
-          <div data-page-desc="" style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:6px;">What the contact center costs against the revenue it brings in. <button type="button" data-howto="roi" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button></div>
+          <div data-page-desc="" style="font:400 13px/1.35 'Lato';color:var(--muted);margin-top:6px;">What the contact center costs against the revenue it brings in. <button type="button" data-howto="roi" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 'Lato';color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button><span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div>
         </div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
         <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
@@ -9267,7 +9282,7 @@ const CXP = {
     '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + acc + ';">' + title + '</h1>' +
     '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">' +
     '<span style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);">' + period + '</span></div>' +
-    (blurb ? '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">' + blurb + '</div>' : '') + '</div>' +
+    (blurb ? '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">' + blurb + '<span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div>' : '') + '</div>' +
     '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%;">' + CXP.tpBox(right) + (outside || '') + '</div></div>',
   detailBtn: (fn, acc) => '<button type="button" onclick="' + fn + '" style="background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + acc + ';border:1.5px solid ' + acc + ';border-radius:6px;padding:6px 9px;">Detailed view ⤢</button>',
   card: (title, big, lines, acc, bigColor) => '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:6px;">' +
@@ -9736,7 +9751,7 @@ function renderQualityPage(force) {
   const header = '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">' +
     '<div><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:var(--sage-deep);letter-spacing:-.01em;">Service Quality</h1>' +
     '<div style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:8px;">' + CXP.span(sel) + (prior.length ? ' · vs ' + CXP.span(prior) : '') + '</div>' +
-    '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">How satisfied customers are, how fast they get an answer, and how often the AI hands off to a person. <button type="button" data-howto="sq" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button></div></div>' +
+    '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">How satisfied customers are, how fast they get an answer, and how often the AI hands off to a person. <button type="button" data-howto="sq" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button><span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div></div>' +
     '<div style="display:flex;align-items:center;gap:10px;">' + CXP.tpBox(pickerHtml) + CXP.detailBtn('cxSq.detail()', ACC) + '</div></div>';
   root.style.cssText = 'display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;';
   root.innerHTML = header +
@@ -10266,7 +10281,7 @@ function renderPhoneSalesPage(force) {
         '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + ACC + ';">Phone Funnel</h1>' +
         '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">' +
         '<span style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);">' + periodLab + '</span></div>' +
-        '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">How purchase calls are routed, then what agent calls turn into. Two different bases, so not one funnel.</div></div>' +
+        '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">How purchase calls are routed, then what agent calls turn into. Two different bases, so not one funnel.<span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div></div>' +
         '<div style="display:flex;align-items:center;gap:10px;">' + CXP.tpBox(picker) +
         '<span onclick="psFunnelDetail()" title="Every month, every step" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 Lato;letter-spacing:.03em;text-transform:uppercase;color:' + ACC + ';border:1.5px solid ' + ACC + ';border-radius:6px;padding:6px 9px;">Detailed view ⤢</span></div></div>' +
       '<div style="font:700 12px/1.3 Lato;letter-spacing:.05em;text-transform:uppercase;color:' + MUTED + ';margin-top:4px;">A · Routing of purchase-intent calls <span style="font-weight:400;text-transform:none;letter-spacing:0;">(FlipCX call reasons; denominator = purchase-intent calls)</span></div>' +
@@ -10454,7 +10469,7 @@ function renderPhoneSalesPage(force) {
     '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
       '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + ACC + ';">Promotions</h1>' +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;"><span style="display:inline-block;background:#EFEAE0;border-radius:20px;padding:5px 14px;font:700 12px/1 Lato;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);">' + yearLabel + '</span></div>' +
-      '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">New phone orders on sale days vs regular days, from the marketing calendar. Higher is better. <button type="button" data-howto="promo" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button></div></div>' +
+      '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">New phone orders on sale days vs regular days, from the marketing calendar. Higher is better. <button type="button" data-howto="promo" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button><span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div></div>' +
       CXP.tpBox('<span style="display:inline-flex;border:2px solid ' + ACC + ';border-radius:8px;overflow:hidden;">' + years.map(yBtn).join('') + '</span>') +
       '</div>' +
     '<div style="display:flex;flex-direction:column;gap:12px;">' + kpis +
@@ -10839,7 +10854,7 @@ function renderReturns(force) {
   root.innerHTML =
     '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
       '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + TEAL + ';">Returns</h1>' +
-      periodLine + '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">Returns by order month from ' + lbl(start) + '; recent months keep filling in for about 90 days. Lower is better. <button type="button" data-howto="returns" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button></div></div>' + picker + '</div>' +
+      periodLine + '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">Returns by order month from ' + lbl(start) + '; recent months keep filling in for about 90 days. Lower is better. <button type="button" data-howto="returns" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button><span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div></div>' + picker + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">' +
       card('Return rate \u00b7 % of orders returned', pct(A.rate), A.returns.toLocaleString() + ' returns', '<div>' + badge(A.rate, P && P.rate, 'rate', P && [nOf(A.returns, A.rate), nOf(P.returns, P.rate)]) + '</div>') +
       card('Revenue returned \u00b7 $ value of returned items', usd(A.usd), pct(A.usdPct) + ' of revenue',
@@ -10867,7 +10882,7 @@ function renderReturns(force) {
     proot.innerHTML =
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">' +
         '<div style="min-width:0;flex:1;"><h1 style="font:500 30px/1 \'Playfair Display\';margin:0;color:' + TEAL + ';">Returns by Product</h1>' +
-        periodLine + '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">Which products drive returns, by bottle return rate and revenue returned. Same period as Returns. <button type="button" data-howto="rbp" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button></div></div>' + CXP.tpBox(mkPicker('p')) + '</div>' +
+        periodLine + '<div data-page-desc="" style="font:400 13px/1.35 Lato;color:var(--muted);margin-top:6px;">Which products drive returns, by bottle return rate and revenue returned. Same period as Returns. <button type="button" data-howto="rbp" style="background:none;border:0;padding:0 0 0 4px;font:700 12px/1 Lato;color:var(--sage-deep);text-decoration:underline;cursor:pointer;white-space:nowrap;">ⓘ How it’s measured</button><span data-chg-key=""><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span></div></div>' + CXP.tpBox(mkPicker('p')) + '</div>' +
       (prodCards ? '<div style="display:grid;grid-template-columns:repeat(' + picks.length + ',minmax(0,1fr));gap:12px;">' + prodCards + '</div>' + prodLegend : '') + allTable +
       '<div style="font:400 11px/1.4 Lato;color:' + MUTED + ';margin-top:10px;">Bottle return rate = bottles returned ÷ bottles sold; AfterShip returns from ' + lbl(start) + ' orders.</div><div data-howto-src="rbp" hidden>Bottle return rate = bottles returned \u00f7 bottles sold on orders placed in the period; revenue returned = value of returned items; Power BI returns model (returns created through AfterShip), from ' + lbl(start) + ' orders. Periods are summed before dividing. Comparisons are with the same number of months immediately before the selection.</div>';
     proot.dataset.key = key;
@@ -11026,6 +11041,28 @@ document.addEventListener('click', e => {
     return parseFloat(c.paddingLeft) >= 5 && parseFloat(c.paddingRight) >= 5 ? 'seg' : 'link';
   };
   document.addEventListener('pointerover', e => { const t = e.target && e.target.nodeType === 1 && target(e.target); if (!t) return; const k = kind(t); if (k) { if (t.getAttribute('data-cxh') !== k) t.setAttribute('data-cxh', k); } else t.removeAttribute('data-cxh'); }, true);
+})();
+
+// One look for every change marker: finds text that is a caret + amount and labels it good / bad / flat / method from the colour the
+// page gave it, so all pages match without each one styling its own.
+(function cxChangeChips() {
+  const RE = /^[\u2063\s]*[\u25B2\u25BC]\s*(?:up |down |phone )?[+\u2212-]?\$?[\d.,]+/, COL = { 'var(--sage-deep)': 'good', 'rgb(95, 125, 94)': 'good', 'var(--ink)': 'flat', 'rgb(175, 72, 72)': 'bad', 'rgb(30, 29, 28)': 'flat', 'rgb(138, 131, 119)': 'method' };
+  const txt = e => (e.textContent || '').replace(/[\u2063\u2060]/g, '').trim(), one = e => RE.test(txt(e)) && (txt(e).match(/[\u25B2\u25BC]/g) || []).length === 1;
+  const state = el => { if (el.closest('.cx-defgrey') || el.querySelector('.cx-defgrey') || /cxMethodology/.test(el.getAttribute('onclick') || '')) return 'method';
+    for (const x of [el, ...el.querySelectorAll('span,b')]) { const bg = COL[x.style.backgroundColor] || COL[x.style.background]; if (bg && bg !== 'flat') return bg; const c = COL[x.style.color]; if (c) return c; }
+    const up = el.parentElement && COL[el.parentElement.style.color]; return up || ''; };
+  const mark = () => { const seen = new Set(); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; const hits = [];
+    while ((n = w.nextNode())) if (/[\u25B2\u25BC]/.test(n.nodeValue)) hits.push(n);
+    hits.forEach(n => { let e = n.parentElement; if (!e || e.closest('svg,button,[role="button"],[data-chg-key]')) return;
+      while (e.parentElement && txt(e.parentElement) === txt(e) && !/^(TD|SECTION|BODY)$/.test(e.parentElement.tagName)) e = e.parentElement;
+      while (e && !RE.test(txt(e)) && e.parentElement && txt(e.parentElement).length < 48) e = e.parentElement;
+      if (/^(TD|DIV)$/.test(e.tagName)) { const k = [...e.children].filter(one); if (k.length === 1 && txt(k[0]) === txt(e)) e = k[0]; }
+      if (!one(e) || txt(e).length > 48 || seen.has(e)) return; const st = state(e); if (!st) return; seen.add(e);
+      if (e.getAttribute('data-chg') !== st) e.setAttribute('data-chg', st);
+      let p = e.parentElement; for (let k = 0; k < 3 && p; k++, p = p.parentElement) if (/245, 242, 238|#F5F2EE/i.test(p.style.background + p.style.backgroundColor) && RE.test(txt(p)) && txt(p).length < 110) { p.setAttribute('data-chg-wrap', ''); break; } });
+    document.querySelectorAll('[data-chg]').forEach(e => { if (!seen.has(e) && !e.closest('[data-chg-key]')) e.removeAttribute('data-chg'); }); };   // a pill that is no longer one change
+  const start = () => { mark(); new MutationObserver(mark).observe(document.body, { childList: true, subtree: true, characterData: true }); };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 
 // Change markers read as words on every page (style rule, Dec 2026): "▲ 23.4% YoY" -> "▲ up 23.4% vs last year",
@@ -11717,10 +11754,10 @@ function renderExecChannel() {
   const grade = (v, goal) => { const r = Math.round(v); return r >= goal ? ['var(--sage-deep)', '\u2713', 'meets the goal'] : r >= goal - 2 ? ['#B9852F', '!', 'just below goal'] : ['#AF4848', '!', 'below goal']; };
   const real = (x, score) => x.now != null && x.was != null && (score ? X.realScore : X.realPts)(x.now, x.was, x.n, x.pn);
   const cell = (x, goal, suf, ids, score, extra) => {
-    if (!x || x.now == null) return '<td style="padding:8px 14px 8px 0;vertical-align:middle;"><span style="font:400 14px Lato;color:' + GREY + ';">' + (score ? 'No surveys yet' : 'No data') + '</span></td>';
+    if (!x || x.now == null) return '<td style="padding:5px 14px 5px 0;vertical-align:middle;"><span style="font:400 14px Lato;color:' + GREY + ';">' + (score ? 'No surveys yet' : 'No data') + '</span></td>';
     const g = goal ? grade(x.now, goal) : null, col = g ? g[0] : 'var(--ai)';
     const brks = hasPrev ? X.cross(ids, was, now) : [], ch = hasPrev ? X.change({ now: x.now, was: x.was, pts: true, better: 'up', real: real(x, score), n: [x.n, x.pn, score ? 'surveys' : 'contacts'], brks }) : '';
-    return '<td style="padding:8px 14px 8px 0;vertical-align:middle;min-width:150px;"><div style="display:flex;align-items:center;gap:8px;"><span style="font:600 25px/1 \'Playfair Display\';color:var(--ink);">' + Math.round(x.now) + suf + '</span>' +
+    return '<td style="padding:5px 14px 5px 0;vertical-align:middle;min-width:150px;"><div style="display:flex;align-items:center;gap:8px;"><span style="font:600 25px/1 \'Playfair Display\';color:var(--ink);">' + Math.round(x.now) + suf + '</span>' +
       (g ? '<span role="img" aria-label="' + g[2] + '" title="' + g[2] + '" style="width:18px;height:18px;border-radius:50%;background:' + g[0] + ';color:#fff;font:700 11px/18px Lato;text-align:center;">' + g[1] + '</span>' : '') + '</div>' +
       '<div style="position:relative;height:7px;background:#F1ECE3;border-radius:4px;margin:5px 0;max-width:230px;"><div style="height:7px;border-radius:4px;width:' + Math.min(100, x.now).toFixed(1) + '%;background:' + col + ';"></div>' + (goal ? '<div style="position:absolute;top:-3px;height:13px;width:2px;left:' + goal + '%;background:var(--ink);"></div>' : '') + '</div>' +
       '<div style="font:700 12px/1.2 Lato;">' + (ch || '<span style="color:' + GREY + ';font-weight:400;">no earlier figure</span>') + '</div>' + (extra || '') + '</td>';
@@ -11769,7 +11806,7 @@ function renderExecChannel() {
   const linkS = 'color:var(--sage-deep);font-weight:700;';
   root.innerHTML = '<div style="display:grid;grid-template-columns:' + (wide ? 'minmax(0,1fr) minmax(440px,35%)' : 'minmax(0,1fr)') + ';gap:14px;">' +
     '<div style="' + card + 'padding:15px 22px 12px;min-width:0;display:flex;flex-direction:column;">' + head('By channel · ' + CXP.esc(D.label) + (hasPrev ? ' vs ' + CXP.esc(wasLab) : '')) + '<div title="Written from this period\u2019s figures. The channel named is the one with the largest effect on the overall score: its share of contacts times its distance below goal." style="font:400 15px/1.4 Lato;color:var(--ink);margin:6px 0 4px;">' + lead + '</div>' + tbl +
-      '<div style="font:400 12px/1.45 Lato;color:' + MUT + ';margin-top:auto;padding-top:6px;">Black tick = goal. <b style="color:var(--sage-deep);">Green</b> = better, <b style="color:#AF4848;">red</b> = worse, <b style="color:var(--ink);">black</b> = not enough to call either way.' + (/cxMethodology\(\)" title/.test(tbl + money + work) ? ' Grey with * = mostly a method or platform change.' : '') + ' “By a person” goal: ' + D.personGoal + '%. <a href="javascript:void(0)" onclick="cxExecGoals()" style="' + linkS + '">Goals</a> · <a href="javascript:void(0)" onclick="cxMethodology()" style="' + linkS + '">Methodology changes</a></div></div>' +
+      '<div style="font:400 12px/1.45 Lato;color:' + MUT + ';margin-top:auto;padding-top:6px;">Black tick = goal. '+'<span data-chg-key="" style="margin:0 8px 0 4px;"><span data-chg="good">Better</span><span data-chg="bad">Worse</span><span data-chg="flat" title="Shown without a verdict: the change is too small or rests on too little data to call, or it is a cost or count that is not good or bad in itself. Point at a change for its reason.">Not graded</span><span data-chg="method" title="Mostly reflects a change in method or platform, not performance.">Method change *</span></span>'+' “By a person” goal: ' + D.personGoal + '%. <a href="javascript:void(0)" onclick="cxExecGoals()" style="' + linkS + '">Goals</a> · <a href="javascript:void(0)" onclick="cxMethodology()" style="' + linkS + '">Methodology changes</a></div></div>' +
     '<div style="display:grid;grid-template-rows:auto auto 1fr;gap:12px;min-width:0;">' + money + work + why + '</div></div>';
   root.__key = key;
 }
