@@ -5422,22 +5422,25 @@ a:hover{color:var(--ink-deep);}
   [data-fit] div[style*="min-height:0"]:not([role="dialog"] *):not([style*="position:absolute"] *) { min-height: auto !important; }
 }
 [data-nav-chev] { transition: background 200ms ease, color 200ms ease; }
-/* Executive Summary <-> full dashboard: the two sit side by side and the view glides across, solid like the sidebar's page glide (no
-   fading through each other). The dashboard is to the right, as the arrow on "Open full dashboard" says; going back reverses it. */
-html[data-cx-swap] [data-app-shell] { view-transition-name: cx-dash; }
+/* Executive Summary <-> full dashboard: only the sidebar glides, in from the left or back out. The page beside it does not move: the old
+   one fades out completely before the new one fades in, so their text never overlaps. */
+html[data-cx-swap] [data-sidebar] { view-transition-name: cx-side; }
+html[data-cx-swap] [data-scroll-container] { view-transition-name: cx-main; }
 html[data-cx-swap] [data-exec-page] { view-transition-name: cx-exec; }
 html[data-cx-swap]::view-transition { background: var(--cream); }
 html[data-cx-swap]::view-transition-old(root), html[data-cx-swap]::view-transition-new(root) { animation: none; opacity: 0; }
 html[data-cx-swap]::view-transition-group(*) { animation: none; }
-html[data-cx-swap]::view-transition-new(cx-dash), html[data-cx-swap]::view-transition-old(cx-dash), html[data-cx-swap]::view-transition-new(cx-exec), html[data-cx-swap]::view-transition-old(cx-exec) { animation-duration: .9s; animation-timing-function: cubic-bezier(.37,0,.5,1); animation-fill-mode: both; mix-blend-mode: normal; opacity: 1; }
-html[data-cx-swap]::view-transition-new(cx-dash) { animation-name: cxInRight; }
-html[data-cx-swap]::view-transition-old(cx-exec) { animation-name: cxOutLeft; }
-html[data-cx-swap]::view-transition-new(cx-exec) { animation-name: cxInLeft; }
-html[data-cx-swap]::view-transition-old(cx-dash) { animation-name: cxOutRight; }
-@keyframes cxInRight { from { transform: translateX(100%); } to { transform: none; } }
-@keyframes cxOutLeft { from { transform: none; } to { transform: translateX(-100%); } }
-@keyframes cxInLeft { from { transform: translateX(-100%); } to { transform: none; } }
-@keyframes cxOutRight { from { transform: none; } to { transform: translateX(100%); } }
+html[data-cx-swap]::view-transition-group(cx-side) { z-index: 2; }
+html[data-cx-swap]::view-transition-old(cx-exec), html[data-cx-swap]::view-transition-old(cx-main) { animation: cxFadeOut .15s ease-out both; mix-blend-mode: normal; }
+html[data-cx-swap]::view-transition-new(cx-main) { animation: cxFadeIn .28s ease-out .15s both; mix-blend-mode: normal; }
+html[data-cx-swap]::view-transition-new(cx-exec) { animation: cxFadeIn .28s ease-out .15s both; mix-blend-mode: normal; }
+html[data-cx-swap]::view-transition-new(cx-side) { animation: cxSideIn .42s cubic-bezier(.37,0,.3,1) .06s both; mix-blend-mode: normal; }
+html[data-cx-swap]::view-transition-old(cx-side) { animation: cxSideOut .42s cubic-bezier(.37,0,.3,1) both; mix-blend-mode: normal; }
+@media (max-width: 860px) { html[data-cx-swap]::view-transition-new(cx-side) { animation: cxFadeIn .28s ease-out .15s both; } html[data-cx-swap]::view-transition-old(cx-side) { animation: cxFadeOut .15s ease-out both; } }
+@keyframes cxFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cxFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cxSideIn { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes cxSideOut { from { transform: none; } to { transform: translateX(-100%); } }
 /* Hover feedback for every other button, link and clickable row or card, matching the Executive Summary tiles. cxHover (script below)
    sets data-cxh the first time something is pointed at. The tint is an inset shadow laid over the button's own background, so a
    button that turns "selected" while pointed at keeps its colour, and nothing changes size. */
@@ -12149,8 +12152,8 @@ class Component extends DCLogic {
     const m = months[j];
     this.setState({ reportMonth: m, ccFilterMonths: [m], revFilterMonths: [m] });
   };
-  // Moving between the Executive Summary and the full dashboard: the view glides across from one to the other, the way the
-  // sidebar's own links glide. Uses the browser's view transitions; where those are missing, or when the person has asked for
+  // Moving between the Executive Summary and the full dashboard: the sidebar glides in or out and the page beside it
+  // changes with a short fade. Uses the browser's view transitions; where those are missing, or when the person has asked for
   // reduced motion, the change is immediate. The new page is put in its final place before it is shown.
   viewSwap = (dir, change) => {
     const root = document.documentElement, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
