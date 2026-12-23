@@ -5422,6 +5422,22 @@ a:hover{color:var(--ink-deep);}
   [data-fit] div[style*="min-height:0"]:not([role="dialog"] *):not([style*="position:absolute"] *) { min-height: auto !important; }
 }
 [data-nav-chev] { transition: background 200ms ease, color 200ms ease; }
+/* Executive Summary <-> full dashboard: the two sit side by side and the view glides across, solid like the sidebar's page glide (no
+   fading through each other). The dashboard is to the right, as the arrow on "Open full dashboard" says; going back reverses it. */
+html[data-cx-swap] [data-app-shell] { view-transition-name: cx-dash; }
+html[data-cx-swap] [data-exec-page] { view-transition-name: cx-exec; }
+html[data-cx-swap]::view-transition { background: var(--cream); }
+html[data-cx-swap]::view-transition-old(root), html[data-cx-swap]::view-transition-new(root) { animation: none; opacity: 0; }
+html[data-cx-swap]::view-transition-group(*) { animation: none; }
+html[data-cx-swap]::view-transition-new(cx-dash), html[data-cx-swap]::view-transition-old(cx-dash), html[data-cx-swap]::view-transition-new(cx-exec), html[data-cx-swap]::view-transition-old(cx-exec) { animation-duration: .6s; animation-timing-function: cubic-bezier(.45,0,.15,1); animation-fill-mode: both; mix-blend-mode: normal; opacity: 1; }
+html[data-cx-swap]::view-transition-new(cx-dash) { animation-name: cxInRight; }
+html[data-cx-swap]::view-transition-old(cx-exec) { animation-name: cxOutLeft; }
+html[data-cx-swap]::view-transition-new(cx-exec) { animation-name: cxInLeft; }
+html[data-cx-swap]::view-transition-old(cx-dash) { animation-name: cxOutRight; }
+@keyframes cxInRight { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes cxOutLeft { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes cxInLeft { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes cxOutRight { from { transform: none; } to { transform: translateX(100%); } }
 /* Hover feedback for every other button, link and clickable row or card, matching the Executive Summary tiles. cxHover (script below)
    sets data-cxh the first time something is pointed at. The tint is an inset shadow laid over the button's own background, so a
    button that turns "selected" while pointed at keeps its colour, and nothing changes size. */
@@ -6767,7 +6783,7 @@ a:hover{color:var(--ink-deep);}
 </div>
 </sc-if>
 <sc-if value="{{ showExecSummary }}" hint-placeholder-val="{{ false }}">
-<div style="height:100vh;overflow-y:auto;background:var(--cream);font-family:'Lato',sans-serif;box-sizing:border-box;">
+<div data-exec-page="" style="height:100vh;overflow-y:auto;background:var(--cream);font-family:'Lato',sans-serif;box-sizing:border-box;">
   <div style="max-width:1560px;margin:0 auto;padding:16px 48px 6px;">
 
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
@@ -11418,7 +11434,7 @@ function renderSaves() {
 }
 window.renderSaves = renderSaves;
 (function () {
-  let t = null; const run = () => { clearTimeout(t); t = setTimeout(() => { fitSplitLabels(); try { renderStaffing(); } catch (e) { console.warn('staffing', e); } try { renderRevTrend(); } catch (e) { console.warn('revtrend', e); } try { renderSaves(); } catch (e) { console.warn('saves', e); } try { renderRoiBars(); } catch (e) { console.warn('roibars', e); } try { renderCostMix(); } catch (e) { console.warn('costmix', e); } try { renderHours(); } catch (e) { console.warn('hours', e); } try { renderReturns(); } catch (e) { console.warn('returns page', e); } try { renderPhoneSalesPage(); } catch (e) { console.warn('phone sales page', e); } try { renderRetentionPage(); } catch (e) { console.warn('retention page', e); } try { renderQualityPage(); } catch (e) { console.warn('quality page', e); } try { renderExecChannel(); } catch (e) { console.warn('exec channel', e); } try { renderDeckExtras(); } catch (e) { console.warn('deck extras', e); } try { if (window.__cxMarkBreaks) window.__cxMarkBreaks(); } catch (e) { console.warn('breaks', e); } }, 60); };
+  let t = null; const draw = () => { fitSplitLabels(); try { renderStaffing(); } catch (e) { console.warn('staffing', e); } try { renderRevTrend(); } catch (e) { console.warn('revtrend', e); } try { renderSaves(); } catch (e) { console.warn('saves', e); } try { renderRoiBars(); } catch (e) { console.warn('roibars', e); } try { renderCostMix(); } catch (e) { console.warn('costmix', e); } try { renderHours(); } catch (e) { console.warn('hours', e); } try { renderReturns(); } catch (e) { console.warn('returns page', e); } try { renderPhoneSalesPage(); } catch (e) { console.warn('phone sales page', e); } try { renderRetentionPage(); } catch (e) { console.warn('retention page', e); } try { renderQualityPage(); } catch (e) { console.warn('quality page', e); } try { renderExecChannel(); } catch (e) { console.warn('exec channel', e); } try { renderDeckExtras(); } catch (e) { console.warn('deck extras', e); } try { if (window.__cxMarkBreaks) window.__cxMarkBreaks(); } catch (e) { console.warn('breaks', e); } }; const run = () => { clearTimeout(t); t = setTimeout(draw, 60); }; window.__cxDrawNow = draw;
   window.addEventListener('resize', run); window.addEventListener('load', run);
   // Charts drawn at their card's size bail out while the page is hidden (passphrase gate, hidden tab). A size change
   // isn't a DOM mutation, so watch the body and every chart root for size changes and redraw when they get room.
@@ -12133,8 +12149,36 @@ class Component extends DCLogic {
     const m = months[j];
     this.setState({ reportMonth: m, ccFilterMonths: [m], revFilterMonths: [m] });
   };
-  goToExecSummary = () => { this.setState({ showExecSummary: true }); this.ensureScorecardsLoaded(); this.ensurePhoneSalesLoaded(); this.navPush('exec-summary'); };
-  backToDashboardFromExec = () => { this.setState({ showExecSummary: false, activeSection: 'contact-center' }, () => { this.navPush('contact-center'); this.goToInitialHash(); }); };
+  // Moving between the Executive Summary and the full dashboard: the view glides across from one to the other, the way the
+  // sidebar's own links glide. Uses the browser's view transitions; where those are missing, or when the person has asked for
+  // reduced motion, the change is immediate. The new page is put in its final place before it is shown.
+  viewSwap = (dir, change) => {
+    const root = document.documentElement, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this._swap) { try { this._swap.skipTransition(); } catch (e) {} }
+    if (!document.startViewTransition || still || !this.state.landed || this.state.showReportDeck || document.visibilityState !== 'visible') { change(); return; }
+    root.setAttribute('data-cx-swap', dir);
+    const there = () => dir === 'exec' ? document.querySelector('[data-exec-cards]') : document.querySelector('[data-app-shell]');
+    this._placing = true;
+    const t = this._swap = document.startViewTransition(() => new Promise(done => {
+      change(); const t0 = Date.now();
+      // Dashboard: draw every page now and aim at the chosen one until its position stops moving, so nothing shifts once it is visible.
+      let last = null, same = 0;
+      const look = () => { const age = Date.now() - t0;
+        if (age > 900) return done();
+        if (!there() || age < (dir === 'exec' ? 30 : 70)) return setTimeout(look, 15);
+        if (dir === 'exec') return done();
+        const h = (location.hash || '').replace('#', ''), c = this.containerRef.current;
+        if (last === null) { try { window.__cxDrawNow && window.__cxDrawNow(); } catch (e) {} }
+        if (h && c) { const was = this._fromPop; this._fromPop = true; this.goToSectionFromHash(h); this._fromPop = was; }
+        const at = c ? Math.round(c.scrollTop) : 0; same = at === last ? same + 1 : 0; last = at;
+        if (same >= 1) done(); else setTimeout(look, 15); };
+      setTimeout(look, 15);
+    }));
+    const end = () => { if (this._swap !== t) return; this._swap = null; this._placing = false; root.removeAttribute('data-cx-swap'); };
+    t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); t.finished.then(end, end);
+  };
+  goToExecSummary = () => { if (this.state.showExecSummary) return; this.viewSwap('exec', () => { this.setState({ showExecSummary: true }); this.ensureScorecardsLoaded(); this.ensurePhoneSalesLoaded(); this.navPush('exec-summary'); }); };
+  backToDashboardFromExec = () => this.viewSwap('dash', () => this.setState({ showExecSummary: false, activeSection: 'contact-center' }, () => { this.navPush('contact-center'); this.goToInitialHash(); }));
   setExecSubMode = (mode) => this.setState({ execSubMode: mode });
 
   // Executive Summary: same 4-card "at a glance" view for non-technical stakeholders. Blends
@@ -12543,12 +12587,12 @@ class Component extends DCLogic {
         Object.keys(D).forEach(k => {
           o['execDef_' + k] = () => cxDrill.open({ title: D[k][0], period: periodLabel, html: '<div style="font:400 14px/1.5 Lato;color:var(--ink);max-width:680px;">' + D[k][1] +
             '<p style="color:var(--muted);font-size:13px;">Monthly figures from the CX Metrics feed. Automation includes AI, flows and auto-responses, per Gorgias. A change shown in grey with * spans a method or platform change, so it isn\u2019t graded better or worse; trend charts show every month. <a href="javascript:void(0)" onclick="cxMethodology()" style="color:var(--sage-deep);font-weight:700;">Methodology changes</a>. “By channel” shows the per-channel breakdown behind each number.</p></div>' });
-          o['execGo_' + k] = () => { this.setState({ showExecSummary: false }); setTimeout(() => { this.goToSectionFromHash(go[k]); this.navPush(go[k]); }, 60); };
+          o['execGo_' + k] = () => this.viewSwap('dash', () => { this.setState({ showExecSummary: false }); setTimeout(() => { this.goToSectionFromHash(go[k]); this.navPush(go[k]); }, 60); });
         });
         // "Details behind this number" and "Also in the dashboard" tiles: straight to that page.
         ['service-quality', 'contact-center', 'cost-per-contact', 'roi', 'revenue', 'promotions', 'phone-funnel', 'retention', 'returns', 'returns-products'].forEach(h => {
           // Same path as opening a deep link: it re-aims after the pages above the target finish drawing.
-          o['execNav_' + h.replace(/-/g, '_')] = () => { this.setState({ showExecSummary: false }, () => { this.navPush(h); this.goToInitialHash(); }); };
+          o['execNav_' + h.replace(/-/g, '_')] = () => this.viewSwap('dash', () => this.setState({ showExecSummary: false }, () => { this.navPush(h); this.goToInitialHash(); }));
         });
         return o; })(),
       execCardsDisplay: this.state.execSubMode === 'detailed' ? 'none' : 'grid',
@@ -13326,7 +13370,7 @@ class Component extends DCLogic {
     const prevSnap = c.style.scrollSnapType;
     c.style.scrollSnapType = 'none';
     this._jumping = true;
-    c.scrollTo({ top, behavior: this.state.landed ? 'smooth' : 'instant' });   // behind the loading screen, go straight there
+    c.scrollTo({ top, behavior: this.state.landed && !this._placing ? 'smooth' : 'instant' });   // behind the loading screen, go straight there
     const restore = () => { c.style.scrollSnapType = prevSnap; c.removeEventListener('scrollend', restore); if (this._jumping) { this._jumping = false; this.handleScroll(); } };
     c.addEventListener('scrollend', restore);
     setTimeout(restore, 1000);
@@ -13348,9 +13392,10 @@ class Component extends DCLogic {
     if (this.state.showReportDeck) { if (/^\d+$/.test(hash)) return; this.backToDashboard(); }
     this._fromPop = true;
     try {
-      if (hash === 'exec-summary') { if (!this.state.showExecSummary) this.goToExecSummary(); }
+      const quiet = f => () => { this._fromPop = true; try { f(); } finally { this._fromPop = false; } };   // Back / Forward never adds history
+      if (hash === 'exec-summary') { if (!this.state.showExecSummary) this.viewSwap('exec', quiet(() => { this.setState({ showExecSummary: true }); this.ensureScorecardsLoaded(); this.ensurePhoneSalesLoaded(); })); }
+      else if (this.state.showExecSummary) this.viewSwap('dash', () => { this.setState({ showExecSummary: false }); setTimeout(quiet(() => this.goToSectionFromHash(hash || 'contact-center')), 30); });
       else {
-        if (this.state.showExecSummary) this.setState({ showExecSummary: false });
         if (hash) setTimeout(() => { this._fromPop = true; this.goToSectionFromHash(hash); this._fromPop = false; }, 30);
         else { const c = this.containerRef.current; if (c) this.smoothScrollTo(c, 0); }
       }
