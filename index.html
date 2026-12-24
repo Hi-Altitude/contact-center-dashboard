@@ -6571,7 +6571,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
 
       <div data-staffing-root="" style="flex:0 0 auto;"></div>
       <div data-hours-root="" style="flex:0 0 auto;"></div>
-      <div data-howto-src="cpc" hidden>Platform costs from the CX Metrics feed · Split by vendor using invoiced totals: Chatty (chat, through Aug 2026), Gorgias (Email, Chat &amp; SMS from Sep 2026, incl. Helpdesk &amp; SMS fees), FlipCX (phone)<p><b>Where the money goes:</b> monthly spend from the CX Metrics feed. People = the Grupo NOA invoice (in-house salaries and bonuses are not included). AI platforms = FlipCX plus Gorgias’s AI cost. Agent tools = everything else: Gorgias helpdesk and SMS, Dialpad, PCI Pal, and the earlier helpdesk before Sep 2026. Spend per order uses company orders excluding Amazon.</p><p><b>Staffing vs need (phone):</b> agents needed to answer 80% of calls within 60 seconds. For each month: Erlang C at the average calls per open hour and at 1.5× (busy hours), averaged; plus 30% for breaks, training and off-phone work; divided by a full-time month (173 hours). Uses calls reaching a person plus abandons, Dialpad handle time, and the open hours in force each day (from the #cc-daily-updates announcements). Good to about ±1.5 agents. Phone agents = 5+ days of inbound calls in the month; hybrid agents also handled digital tickets and are counted once, under phone. Digital agents = 100+ digital conversations.</p><p><b>Where agents’ time goes:</b> an estimate built from the statuses agents set in Dialpad (on a call, available, email, order verification, supervisor duties, break and so on), grouped into six buckets and applied as shares to the Grupo NOA invoiced hours for the month (scaled to the full month when only part is invoiced). When an agent’s statuses add up to more than 12 hours in a day, usually because a status was left on after the shift, that day is replaced by the agent’s typical (median) day for the month. The figures describe the team as a whole and are rounded to the nearest 10 hours; they can’t be broken down by agent or day. “Available for calls” is compared with the waiting time the staffing model says answering 80% of calls in 60 seconds needs.</p></div>
+      <div data-howto-src="cpc" hidden>Platform costs from the CX Metrics feed · Split by vendor using invoiced totals: Chatty (chat, through Aug 2026), Gorgias (Email, Chat &amp; SMS from Sep 2026, incl. Helpdesk &amp; SMS fees), FlipCX (phone)<p><b>Where the money goes:</b> monthly spend from the CX Metrics feed. People = the Grupo NOA invoice (agent bonuses included; in-house salaries are not). AI platforms = FlipCX plus Gorgias’s AI cost. Agent tools = everything else: Gorgias helpdesk and SMS, Dialpad, PCI Pal, and the earlier helpdesk before Sep 2026. Spend per order uses company orders excluding Amazon. Cost per contact uses the same total spend: AI cost ÷ automated contacts, everything else ÷ person-handled contacts, and all of it ÷ all contacts.</p><p><b>Staffing vs need (phone):</b> agents needed to answer 80% of calls within 60 seconds. For each month: Erlang C at the average calls per open hour and at 1.5× (busy hours), averaged; plus 30% for breaks, training and off-phone work; divided by a full-time month (173 hours). Uses calls reaching a person plus abandons, Dialpad handle time, and the open hours in force each day (from the #cc-daily-updates announcements). Good to about ±1.5 agents. Phone agents = 5+ days of inbound calls in the month; hybrid agents also handled digital tickets and are counted once, under phone. Digital agents = 100+ digital conversations.</p><p><b>Where agents’ time goes:</b> an estimate built from the statuses agents set in Dialpad (on a call, available, email, order verification, supervisor duties, break and so on), grouped into six buckets and applied as shares to the Grupo NOA invoiced hours for the month (scaled to the full month when only part is invoiced). When an agent’s statuses add up to more than 12 hours in a day, usually because a status was left on after the shift, that day is replaced by the agent’s typical (median) day for the month. The figures describe the team as a whole and are rounded to the nearest 10 hours; they can’t be broken down by agent or day. “Available for calls” is compared with the waiting time the staffing model says answering 80% of calls in 60 seconds needs.</p></div>
     </section>
 
     <section data-report-section="" data-screen-label="Cost &amp; ROI" data-fit="" ref="{{ roiSectionRef }}" style="height:100vh;overflow-y:auto;padding:14px 24px 8px;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;">
@@ -7479,7 +7479,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
     </div>
   </section>
 
-  <section data-label="Revenue &amp; ROI" data-speaker-notes="Auto-filled. Includes Sub Revenue Saved and Net Margin, new this report." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:56px 80px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:16px;">
+  <section data-label="Revenue &amp; ROI" data-speaker-notes="Auto-filled. Includes Sub Revenue Saved and Net Margin, new this report." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:44px 80px 16px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:13px;">
     <div>
       <h1 style="font:600 46px/1 'Playfair Display';color:#5F7D5E;margin:0;">Revenue &amp; ROI</h1>
       <div style="display:inline-block;background:#E8EFE6;border-radius:18px;padding:6px 16px;font:700 14px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:#5F7D5E;margin-top:10px;">{{ revPeriodLabel }}</div>
@@ -7516,7 +7516,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
     </div>
     </sc-if>
     <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0;">
-      <div style="background:#fff;border:1px solid #E1DACE;border-radius:16px;padding:22px 28px;display:flex;flex-direction:column;height:100%;box-sizing:border-box;">
+      <div style="background:#fff;border:1px solid #E1DACE;border-radius:16px;padding:18px 28px 16px;display:flex;flex-direction:column;height:100%;box-sizing:border-box;">
         <div style="font:700 17px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:#5F7D5E;margin-bottom:14px;">Revenue by Source</div>
         <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -7569,9 +7569,9 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
           </div>
         </div>
       </div>
-      <div style="background:#fff;border:1px solid #E1DACE;border-radius:16px;padding:22px 28px;display:flex;flex-direction:column;height:100%;box-sizing:border-box;">
+      <div style="background:#fff;border:1px solid #E1DACE;border-radius:16px;padding:18px 28px 16px;display:flex;flex-direction:column;height:100%;box-sizing:border-box;">
         <div style="font:700 17px/1 'Lato';letter-spacing:.08em;text-transform:uppercase;color:#5F7D5E;margin-bottom:14px;">ROI / Net Margin <span style="font:400 14px/1 'Lato';color:#7A756C;text-transform:none;">(new framing)</span></div>
-        <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+        <div style="display:flex;flex-direction:column;gap:9px;flex:1;">
           <div style="display:flex;justify-content:space-between;"><span style="font:700 17px/1 'Lato';color:#7A756C;">Basis</span><span style="font:700 17px/1 'Lato';">{{ roiRevBasisLabel }}</span></div>
           <div style="display:flex;justify-content:space-between;"><span style="font:700 17px/1 'Lato';color:#7A756C;">All-In Cost / Contact</span><span style="font:600 27px/1 'Playfair Display';">{{ allInCpcLabel }}</span></div>
           <div style="height:1px;background:#E1DACE;margin:4px 0;"></div>
@@ -7600,7 +7600,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
               <span style="color:#5F7D5E;">● Margin {{ roiBarProfitPct }}%</span>
             </div>
           </div>
-          <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:36px;background:#F5F2EE;border-radius:10px;padding:16px;">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:36px;background:#F5F2EE;border-radius:10px;padding:10px 16px;">
             <div style="text-align:center;">
               <div style="font:600 clamp(28px,4vw,44px)/1 'Playfair Display';color:{{ marginColor }};white-space:nowrap;">{{ roiMultiplierLabel }}</div>
               <div style="font:700 14px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:#7A756C;margin-top:6px;">Return Multiplier</div>
@@ -7611,7 +7611,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
               <div style="font:700 14px/1.2 'Lato';letter-spacing:.06em;text-transform:uppercase;color:#7A756C;margin-top:6px;">Margin per Contact</div>
             </div>
           </div>
-          <div style="font:400 14px/1.4 'Lato';color:#7A756C;">Net Margin = {{ roiRevBasisLabel }} revenue per contact minus All-In Cost per Contact ({{ allInCpcLabel }}), summed across the selected period.</div>
+          <div style="font:400 14px/1.4 'Lato';color:#7A756C;">Net margin = {{ roiRevBasisLabel }} revenue minus all contact center costs, agent bonuses included.</div>
         </div>
       </div>
     </div>
@@ -7751,7 +7751,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
     </sc-if>
   </section>
 
-  <section data-label="Channel Scorecards II" data-speaker-notes="Efficiency and revenue metrics — handle/resolution time, ASA, and channel revenue." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:56px 80px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:18px;">
+  <section data-label="Channel Scorecards II" data-speaker-notes="Efficiency and revenue metrics — handle/resolution time, ASA, and channel revenue." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:46px 80px 18px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:14px;">
     <h1 style="font:600 46px/1 'Playfair Display';color:#5F7D5E;margin:0;">Channel Scorecards — Efficiency &amp; Revenue</h1>
     <sc-if value="{{ hasScorecards }}" hint-placeholder-val="{{ false }}">
     <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;min-height:0;">
@@ -7802,7 +7802,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
           <sc-if value="{{ hasSmsAht }}" hint-placeholder-val="{{ true }}"><div><div style="display:flex;align-items:baseline;gap:8px;"><span style="font:600 32px/1 'Playfair Display';">{{ smsAhtLabel }}</span><sc-if value="{{ hasSmsAhtDot }}" hint-placeholder-val="{{ false }}"><span style="width:9px;height:9px;border-radius:50%;background:{{ smsAhtDotColor }};flex-shrink:0;"></span></sc-if></div><div style="font:700 14px/1.2 'Lato';letter-spacing:.05em;text-transform:uppercase;color:#7A756C;margin-top:5px;">Avg First Human Reply<sc-if value="{{ hasSmsAhtDot }}" hint-placeholder-val="{{ false }}"><span style="font-weight:400;text-transform:none;letter-spacing:0;color:#B9B2A4;"> · Target {{ smsAhtTargetLabel }}</span></sc-if></div><sc-if value="{{ hasSmsAhtTrend }}" hint-placeholder-val="{{ false }}"><div style="font:700 14px/1 'Lato';background:#F5F2EE;border-radius:10px;padding:3px 8px;margin-top:5px;display:inline-flex;gap:7px;white-space:nowrap;"><sc-if value="{{ hasSmsAhtMom }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ smsAhtMomColor }};">{{ smsAhtMomArrow }} {{ smsAhtMomRest }}</span></span></sc-if><sc-if value="{{ hasSmsAhtYoy }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ smsAhtYoyColor }};">{{ smsAhtYoyArrow }} {{ smsAhtYoyRest }}</span></span></sc-if></div></sc-if></div></sc-if>
           <sc-if value="{{ hasSmsResolution }}" hint-placeholder-val="{{ true }}"><div style="padding-left:24px;border-left:1px solid #E1DACE;"><div style="font:600 32px/1 'Playfair Display';">{{ smsResolutionLabel }}</div><div style="font:700 14px/1.2 'Lato';letter-spacing:.05em;text-transform:uppercase;color:#7A756C;margin-top:5px;">Avg First Resolution (legacy)</div><sc-if value="{{ hasSmsResolutionTrend }}" hint-placeholder-val="{{ false }}"><div style="font:700 14px/1 'Lato';background:#F5F2EE;border-radius:10px;padding:3px 8px;margin-top:5px;display:inline-flex;gap:7px;white-space:nowrap;"><sc-if value="{{ hasSmsResolutionMom }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ smsResolutionMomColor }};">{{ smsResolutionMomArrow }} {{ smsResolutionMomRest }}</span></span></sc-if><sc-if value="{{ hasSmsResolutionYoy }}" hint-placeholder-val="{{ false }}"><span><span style="color:{{ smsResolutionYoyColor }};">{{ smsResolutionYoyArrow }} {{ smsResolutionYoyRest }}</span></span></sc-if></div></sc-if></div></sc-if>
         </div>
-        <div style="font:400 14px/1.4 'Lato';color:#7A756C;">First Response vs. First Resolution — speed to reply vs. speed to fully close.</div>
+        <sc-if value="{{ hasSmsResolution }}" hint-placeholder-val="{{ false }}"><div style="font:400 14px/1.4 'Lato';color:#7A756C;">First Response vs. First Resolution — speed to reply vs. speed to fully close.</div></sc-if>
 <sc-if value="{{ hasSmsEffSparks }}" hint-placeholder-val="{{ false }}">
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:4px;flex:1;align-content:center;">
             <sc-for list="{{ smsEffSparks }}" as="s" hint-placeholder-count="2">
@@ -8055,7 +8055,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
     </sc-if>
   </section>
 
-  <section data-label="Retention" data-speaker-notes="Phone vs web: still subscribed at 30/60/90 days, and whether the first rebill was paid (cadence-matched)." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:48px 80px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:14px;">
+  <section data-label="Retention" data-speaker-notes="Phone vs web: still subscribed at 30/60/90 days, and whether the first rebill was paid (cadence-matched)." style="background:#F5F2EE;color:#1E1D1C;display:flex;flex-direction:column;padding:46px 80px 18px;font-family:'Lato',sans-serif;box-sizing:border-box;gap:10px;">
     <div data-deck-ret-root="" style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;"></div>
   </section>
 
@@ -8567,6 +8567,14 @@ function applyCostDefinition(feed) {
       if (v.cost_total > 0) v.cost_total = Number(v.cost_total) + v.cost_kustomer;
     }
     if (v.cost_bonus === undefined) v.cost_bonus = m.month < '2026-10' ? (Number(v.bonus_payout_total) || 0) : (Number(v.cost_bonus_invoiced) || 0);
+    // Cost per contact uses that same total (Dec 2026): all contacts = total cost / all contacts. The AI platforms' cost is the AI part and
+    // everything else (labor, agent bonuses, helpdesk, phone system) is the person part, so the two always add up to the total.
+    const total = Number(v.cost_total) || 0, ai = Number(v.cost_ai_platform) || 0, all = Number(v.contacts_total) || 0, hum = Number(v.contacts_human) || 0;
+    if (total > 0) {
+      v.cost_human_tracked = Math.max(0, total - ai);
+      if (all > 0 && v.cost_per_contact_blended != null) v.cost_per_contact_blended = total / all;
+      if (hum > 0 && v.cost_per_contact_human != null) v.cost_per_contact_human = v.cost_human_tracked / hum;
+    }
   });
   return feed;
 }
@@ -8865,7 +8873,9 @@ let FEED_BREAKS_RUNTIME = [];
 const FEED_FIELD_IDS = { emailVol: 'email_sent', chatVol: 'chat_created', smsVol: 'sms_conversations',
   totalContactsAllChannels: 'contacts_total', totalContactsHumanOnly: 'contacts_human', chatOrders: 'chat_sales_revenue',
   agentCostPerContact: 'cost_per_contact_human', aiCostPerContact: 'cost_per_contact_ai', blendedCostPerContact: 'cost_per_contact_blended',
-  voiceVol: 'voice_calls_answered_total', phoneOrders: 'phone_new_revenue', rebill: 'phone_rebill_revenue' };
+  voiceVol: 'voice_calls_answered_total', phoneOrders: 'phone_new_revenue', rebill: 'phone_rebill_revenue',
+  voiceSla: 'voice_sla_pct', voiceAbandon: 'voice_true_abandon_rate', phoneRevenue: 'phone_new_revenue', phoneAov: 'phone_aov', phoneAht: 'voice_aht_min',
+  chatRevenue: 'chat_sales_revenue', chatAov: 'chat_sales_aov', contactsPerOrder: 'contacts_per_order' };
 // Shopify launch (web orders moved from UltraCart to Shopify, Mar 2025). Feed.gs carries this break; the copy here only
 // fills in until a feed built with the updated Feed.gs arrives, so the flag never depends on deploy order.
 // Outside benchmarks shown as markers. Every entry needs a source a skeptical reader can check; leave a metric out rather
@@ -9041,7 +9051,7 @@ function applyVerifiedMetrics(feed) {
   const def = { automation_rate_omni: ['Blended workload automation', '(FlipCX automated calls + Gorgias automated interactions) / (FlipCX inbound calls + Gorgias billable workload for chat, email and SMS). Includes Shopping Assistant and other automation features; not support containment. From Oct 2026.'],
     contacts_total: ['Total workload (FlipCX inbound + Gorgias billable)', 'FlipCX inbound calls + Gorgias billable workload (automated interactions + human-handled tickets), chat, email and SMS. From Oct 2026.'],
     contacts_human: ['Human-handled contacts', 'Dialpad calls answered by an agent + Gorgias human-handled tickets (billable workload minus automated interactions). From Oct 2026.'],
-    cost_per_contact_human: ['Human cost per contact', 'Includes BPO labor (excl. bonus), Gorgias helpdesk and SMS (non-AI share), Dialpad, PCI Pal. Excludes FlipCX, Gorgias AI, bonuses and in-house salaries. Divided by human-handled contacts. From Oct 2026.'],
+    cost_per_contact_human: ['Human cost per contact', 'Includes BPO labor and agent bonuses, Gorgias helpdesk and SMS (non-AI share), Dialpad, PCI Pal. Excludes FlipCX, Gorgias AI and in-house salaries. Divided by human-handled contacts. From Oct 2026.'],
     contacts_per_order: ['Workload per order', 'Total workload / company orders excl. Amazon. From Oct 2026.'] };
   Object.keys(def).forEach(id => { if (cat[id]) { cat[id].label = def[id][0]; cat[id].definition = def[id][1]; } });
   return feed;
@@ -9079,7 +9089,7 @@ function feedToRows(feed) {
       ...(() => { if (v.verified_v !== 1) return {}; const P = verifiedParts(v), hum = (k, a) => P.channels[k] != null && a != null ? P.channels[k] - Number(a) : null;
         return { emailHumanTickets: hum('email', v.email_ai_contacts), chatHumanTickets: hum('chat', v.chat_ai_contacts), smsHumanTickets: hum('sms', v.sms_ai_contacts) }; })(),
       contactsAutomated: v.verified_v === 1 ? nul(v.contacts_ai) : null, contactsUnanswered: v.verified_v === 1 ? nul(v.contacts_unanswered) : null,
-      humanCostTracked: v.verified_v === 1 ? nul(v.cost_human_tracked) : null, metricsVerified: v.verified_v === 1,
+      humanCostTracked: nul(v.cost_human_tracked), metricsVerified: v.verified_v === 1,
       aiPlatformCostTotal: !gTotal ? sheetAi : Math.max(sheetAi, z(v.cost_flipcx) + z(v.cost_chatty) + gTotal),
       gorgiasCostPerAutomatedContact: z(v.cost_per_ai_contact_gorgias),
       dialpadExpense: z(v.cost_dialpad), pciPalExpense: z(v.cost_pcipal),
@@ -9087,7 +9097,8 @@ function feedToRows(feed) {
       gorgiasHumanShare: gTotal ? Math.max(0, gTotal - (aiCh + aiEm + aiSm)) : 0,
       grupoNoaLaborCostTotal: z(v.cost_labor),
       bonusCost: z(v.cost_bonus), kustomerExpense: z(v.cost_kustomer), costTotal: nul(v.cost_total), laborCoverage: v.labor_coverage || null,
-      flipCxCostActual: z(v.cost_flipcx), chattyCostActual: z(v.cost_chatty), // 0, not null: the dashboard treats null as 'estimate the split' gorgiasCostActual: gTotal,
+      flipCxCostActual: z(v.cost_flipcx), chattyCostActual: z(v.cost_chatty), // 0, not null: the dashboard treats null as 'estimate the split'
+      gorgiasCostActual: gTotal,
       gorgiasAiContactsAll: cCh + cEm + cSm, totalBonusPayout: z(v.bonus_payout_total),
       chattyCostPerAiChat: z(v.cost_per_ai_chat_chatty_legacy), flipCostPerAutomatedCall: z(v.cost_per_automated_call_flipcx),
       chattyCostRaw: z(v.cost_chatty), gorgiasAiSpend: z(v.cost_gorgias_ai),
@@ -9341,7 +9352,7 @@ function firstRebillTable(feed) {
 // samples look uncertain without reading anything. The month-by-month table moves to Detail.
 // Phone vs web comparison block: one row per measure, two bars on one 0-100% scale (phone colour vs grey), the gap in a
 // chip that is coloured only when the gap is bigger than its 95% margin. x = { rate, n } (n = how many the rate is out of).
-function cxPairBlock(title, sub, rows, wide, rightHtml, foot, unit) {
+function cxPairBlock(title, sub, rows, wide, rightHtml, foot, unit, noLegend) {   // noLegend: the report slide explains the chips once, under its second chart
   const PH = 'var(--phone-deep)', WEB = '#8A8273', K = !!window.__CX_PAIR_COMPACT; // compact = two blocks side by side
   const ci = x => { const se = Math.sqrt(x.rate * (1 - x.rate) / x.n) * 1.96; return [Math.max(0, x.rate - se), Math.min(1, x.rate + se)]; };
   const bar = (x, col, who) => !x ? '<div style="height:30px;display:flex;align-items:center;font:400 14px Lato;color:var(--muted);">' + who + ': not due yet</div>' :
@@ -9369,7 +9380,7 @@ function cxPairBlock(title, sub, rows, wide, rightHtml, foot, unit) {
       '<div><div style="font:700 ' + (K ? 15 : 16) + 'px/1.2 Lato;color:var(--ink);">' + r.name + '</div>' + (r.sub ? '<div style="font:400 12px/1.3 Lato;color:var(--muted);margin-top:2px;">' + r.sub + '</div>' : '') + '</div>' +
       (dim ? '<div style="font:700 15px Lato;color:var(--muted);">' + (r.emptyText || 'Not available yet') + '</div><div></div>' : '<div style="display:flex;flex-direction:column;gap:' + (K ? 5 : 7) + 'px;">' + bar(p, PH, 'Phone') + bar(w, WEB, 'Web') + '</div>' + chip) + '</div>';
   }).join('');
-  const legend = K ? (foot ? '<div style="margin-top:6px;font:400 12px/1.4 Lato;color:var(--muted);">' + foot + '</div>' : '') :
+  const legend = noLegend ? '' : K ? (foot ? '<div style="margin-top:6px;font:400 12px/1.4 Lato;color:var(--muted);">' + foot + '</div>' : '') :
     '<div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:8px;font:400 12px/1.4 Lato;color:var(--muted);">' +
       '<span><b style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--sage-deep);color:#fff;font:700 11px/1.3 Lato;">Real difference</b> bigger than normal ups and downs for this many subscriptions</span>' +
       '<span><b style="display:inline-block;padding:2px 8px;border-radius:999px;' + NO_VERDICT_PILL + 'font:700 11px/1.3 Lato;">Too few yet</b> not enough customers on the smaller side to tell a gap this size from chance; wait for more months</span>' +
@@ -9437,7 +9448,7 @@ function renderDeckExtras() {
       const ms = sel.map(r => r.month);
       rr.innerHTML = '<h1 style="font:600 46px/1 \'Playfair Display\';color:#5F7D5E;margin:0;">Retention: phone vs web</h1>' +
         '<div style="zoom:1.25;display:flex;flex-direction:column;gap:12px;">' +
-        (sel.length ? cxPairBlock('Still subscribed?', '% of new subscriptions not cancelled · ' + CXP.span(ms) + ' first orders (latest months with 90-day data)', still, true) : '<div>No retention data for this period.</div>') +
+        (sel.length ? cxPairBlock('Still subscribed?', '% of new subscriptions not cancelled · ' + CXP.span(ms) + ' first orders (latest months with 90-day data)', still, true, '', '', '', true) : '<div>No retention data for this period.</div>') +
         firstRebillPanel(feed, true, rmK, true) + '</div>';
       rr.dataset.key = key;
     }
@@ -11192,7 +11203,7 @@ function renderCostMix(force) {
   const right = '<div style="min-width:0;' + (wide ? 'border-left:1px solid var(--line);padding-left:20px;' : 'border-top:1px solid var(--line);padding-top:10px;') + 'display:flex;flex-direction:column;gap:9px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;"><span style="font:700 11px/1.2 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUT + ';">What a contact costs · ' + CXP.esc(CXP.lab(last.m)) + '</span>' +
     '<button type="button" data-costtrend-btn="" style="background:none;border:1px solid var(--sage-deep);border-radius:6px;padding:3px 8px;font:700 11px/1 Lato;color:var(--sage-deep);cursor:pointer;white-space:nowrap;">Trend ⤢</button></div>' +
-    cRow(last.hum, C.people, 'Handled by a person', 'BPO labor + agent tools ÷ person-handled contacts') +
+    cRow(last.hum, C.people, 'Handled by a person', 'BPO labor, bonuses + agent tools ÷ person-handled contacts') +
     cRow(last.aiC, C.ai, 'Handled by AI', 'AI platform cost ÷ automated contacts') +
     cRow(last.bl, 'var(--ink)', 'All contacts', 'Total spend ÷ all contacts') +
     '<div style="font:400 12px/1.4 Lato;color:' + MUT + ';">' + (ratio ? 'A person-handled contact costs ' + ratio + '× an automated one. ' : '') +
@@ -11587,7 +11598,7 @@ const cxDetail = (() => {
     const n = months.length, consec = CXP.consec(months), html = (lead ? '<div style="font:400 15.5px/1.45 Lato;color:var(--ink);margin:-2px 50px 6px 0;">' + lead + '</div>' : '') +
       (charts || '') + table(months, groups) +
       '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:9px;">' + (note ? note + ' ' : '') +
-      'Green = better, red = worse; grey = small enough to be normal noise, or not graded' + (/cxMethodology/.test(table(months, groups)) ? '; grey with * = mostly reflects a method or platform change' : '') + '. <a href="javascript:void(0)" onclick="cxMethodology()" style="color:var(--sage-deep);font-weight:700;">Methodology changes</a></div>';
+      'Green = better, red = worse; tan = not graded (too small to call, or a count)' + (/cxMethodology/.test(table(months, groups)) ? '; grey with * = mostly reflects a method or platform change' : '') + '. <a href="javascript:void(0)" onclick="cxMethodology()" style="color:var(--sage-deep);font-weight:700;">Methodology changes</a></div>';
     cxDrill.open({ title, width: 1200, period: (n === 1 ? CXP.lab(months[0]) : CXP.lab(months[0]) + ' – ' + CXP.lab(months[n - 1])) + (consec ? '' : ' (' + n + ' months)'), html });
     const sc = document.querySelector('[data-cx-drill] [data-dv-scroll]'); if (sc) sc.scrollLeft = sc.scrollWidth; // long ranges open on the latest month
   };
@@ -11690,7 +11701,7 @@ const cxDetail = (() => {
         { name: 'AI cost per automated contact, by platform', rows: [
           { label: 'FlipCX (phone)', color: '#6B4770', v: ms.map(F), prev: F(pv), fmt: $2, better: 'down' }, { label: 'Gorgias (email, chat, SMS)', color: '#3D7C7C', v: ms.map(Go), prev: Go(pv), fmt: $2, better: 'down', star, ids: ['cost_per_ai_contact_gorgias'] },
           { label: 'Chatty (chat, through Aug 2026)', v: ms.map(Ch), prev: Ch(pv), fmt: $2, better: 'down' }] }],
-      note: (si >= 0 ? '* Gorgias AI went live Sep 16, so Sep carries about a full month of its cost against half a month of contacts. ' : '') + (si >= 0 || ms.indexOf('2026-10') >= 0 ? 'Person-handled cost also includes part of the Gorgias helpdesk from Sep 2026, and contacts are counted a new way from Oct 2026, which raised it. ' : '') + (partial ? CXP.lab(last) + ' labor covers ' + partial[1] + ' days invoiced so far. ' : '') });
+      note: (si >= 0 ? '* Gorgias AI went live Sep 16, so Sep carries about a full month of its cost against half a month of contacts. ' : '') + 'Every cost is included: labor, agent bonuses and all tools. ' + (ms.indexOf('2026-10') >= 0 ? 'Contacts are counted a new way from Oct 2026, which raised person-handled cost. ' : '') + (partial ? CXP.lab(last) + ' labor covers ' + partial[1] + ' days invoiced so far. ' : '') });
   };
 
   // d: { labels, basis, prevCalc, items: [{ month, rev, buckets: [{ key, name, v }] }] } built by the ROI page, so both use one cost split.
@@ -12948,7 +12959,9 @@ class Component extends DCLogic {
     // Every point gets its own dot + value label (not just the endpoints) — evenly spaced via
     // flexbox, which lines up with the polyline's equally-spaced x positions below.
     // Email, chat and SMS on-time is the helpdesk's first-reply SLA in every month, so trends run unbroken.
-    const SLA_NEW = {}, SLA_FROM = monthIdx('Sep 2026');
+    // First reply and resolution time are different measures from Oct 2026 (Gorgias): a person's reply after the AI hands off, and the
+    // median ticket. Earlier months timed any first reply and averaged. They are never compared with, or drawn joined to, each other.
+    const SLA_NEW = { emailAht: 1, chatAht: 1, smsAht: 1, emailResolution: 1, smsResolution: 1, chatResolution: 1 }, SLA_FROM = monthIdx('Oct 2026');
     const slaOld = (field, row) => !!SLA_NEW[field] && !!row && monthIdx(row.month) < SLA_FROM;
     const slaSplit = (field) => !!SLA_NEW[field] && r && monthIdx(r.month) >= SLA_FROM;
     const spark = (field, color, fmt) => {
@@ -12983,8 +12996,8 @@ class Component extends DCLogic {
       const up = cur > prv, good = higherIsBetter ? up : !up;
       return { has: true, arrow: up ? '▲' : '▼', color: good ? 'var(--sage-deep)' : '#AF4848', rest: (Math.abs((cur - prv) / prv) * 100).toFixed(1) + '%' + (suffix || ' MoM') };
     };
-    // Rates (on time, abandon, one-touch, resolution, conversion) change in percentage points, not percent.
-    const isRate = f => /(Sla|Abandon|Fcr|Resolution|Conversion)$/.test(f);
+    // Rates (on time, abandon, one-touch, conversion) change in percentage points, not percent.
+    const isRate = f => /(Sla|Abandon|Fcr|Conversion)$/.test(f);
     const badgeF = (field, cur, prv, higherIsBetter, suffix) => {
       const b = badge(cur, prv, higherIsBetter, suffix);
       return b.has && isRate(field) ? Object.assign(b, { rest: Math.abs(cur - prv).toFixed(1) + ' pts' + (suffix || ' MoM') }) : b;
@@ -12992,7 +13005,7 @@ class Component extends DCLogic {
     // Every displayed metric gets its OWN MoM + YoY, consolidated into a single compact pill (rather
     // than a card-level pill tied to only one of several numbers) so each stat's trend sits directly
     // under that stat instead of forcing the reader to match a stray badge to the right number.
-    const trendFields = {};
+    const trendFields = {}, BREAK_FIELDS = { chatConversion: ['chatRevenue', 'chatVol'] };
     [
       ['voiceSla', true], ['voiceAbandon', false], ['phoneCsat', true], ['phoneRevenue', true], ['phoneAov', true],
       ['emailSla', true], ['emailAht', false], ['emailFcr', true], ['emailCsat', true],
@@ -13004,6 +13017,9 @@ class Component extends DCLogic {
     ].forEach(([field, higher]) => {
       const mom = badgeF(field, r[field], p && !(slaSplit(field) && slaOld(field, p)) ? p[field] : null, higher);
       const yoy = badgeF(field, r[field], py && !(slaSplit(field) && slaOld(field, py)) ? py[field] : null, higher, ' YoY');
+      // Same method-change flag as every other page (grey with *).
+      const flag = (b, prev) => { if (b.has && prev) { const x = (BREAK_FIELDS[field] || [field]).map(f => feedCrosses(f, [r], [prev])).find(q => q > 0); if (x) b.rest = feedDagger(b.rest, x); } };
+      flag(mom, p); flag(yoy, py);
       const cap = field.charAt(0).toUpperCase() + field.slice(1);
       trendFields['has' + cap + 'Mom'] = mom.has; trendFields[field + 'MomArrow'] = mom.arrow; trendFields[field + 'MomColor'] = mom.color; trendFields[field + 'MomRest'] = mom.rest;
       trendFields['has' + cap + 'Yoy'] = yoy.has; trendFields[field + 'YoyArrow'] = yoy.arrow; trendFields[field + 'YoyColor'] = yoy.color; trendFields[field + 'YoyRest'] = yoy.rest;
@@ -14439,15 +14455,15 @@ class Component extends DCLogic {
     const selContacts = selRows.reduce((a, r) => a + (r.totalContactsAllChannels || 0), 0);
     const selRevenue = selRows.reduce((a, r) => a + revOfRow(r), 0);
     // Verified months: total tracked human cost / total human-handled contacts (sum before dividing). Legacy months: as recorded.
-    const allVerified = selRows.length && selRows.every(r => r.metricsVerified && r.humanCostTracked != null && r.totalContactsHumanOnly);
-    const selHumanCpc = allVerified ? selRows.reduce((a, r) => a + r.humanCostTracked, 0) / selRows.reduce((a, r) => a + r.totalContactsHumanOnly, 0) : avg(selRows, 'agentCostPerContact'), selAiCpc = avg(selRows, 'aiCostPerContact'), selBlendedCpc = avg(selRows, 'blendedCostPerContact');
+    const allVerified = selRows.length && selRows.every(r => r.humanCostTracked != null && r.totalContactsHumanOnly);
+    const selHumanCpc = allVerified ? selRows.reduce((a, r) => a + r.humanCostTracked, 0) / selRows.reduce((a, r) => a + r.totalContactsHumanOnly, 0) : avg(selRows, 'agentCostPerContact'), selAiCpc = avg(selRows, 'aiCostPerContact'), selBlendedCpc = selContacts > 0 ? selRows.reduce((a, r) => a + allInMonthlyCost(r), 0) / selContacts : avg(selRows, 'blendedCostPerContact');
     const revPerContact = selContacts > 0 ? selRevenue / selContacts : 0;
     // Incremental automation savings = what an all-human baseline would have cost the selected
     // period (Total Contacts × Agent Cost/Contact) minus the actual blended Human+AI cost — the
     // savings actually realized at today's real automation mix, not a 100%-automation ceiling.
     const automationSavings = selRows.reduce((a, r) => a + (r.totalContactsAllChannels > 0 && r.agentCostPerContact != null && r.blendedCostPerContact != null ? r.totalContactsAllChannels * (r.agentCostPerContact - r.blendedCostPerContact) : 0), 0);
     const isSingleMonth = selRows.length <= 1;
-    const netProfit = selRevenue - selRows.reduce((a, r) => a + (r.totalContactsAllChannels || 0) * (r.blendedCostPerContact || 0), 0);
+    const netProfit = selRevenue - selRows.reduce((a, r) => a + allInMonthlyCost(r), 0);   // the one total-cost definition: agent bonuses included
     const momDelta = (curr, prevVal) => prevVal ? ((curr - prevVal) / prevVal) * 100 : null;
     // Once a change exceeds 100% (more than doubled), an "x" multiplier (curr ÷ prev) reads better
     // than a wall of digits like "+340%" — same treatment used for the Revenue report's YoY badges.
