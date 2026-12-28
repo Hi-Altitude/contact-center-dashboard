@@ -10970,6 +10970,7 @@ const cxDrill = (() => {
   return { open, close, isOpen: () => !!el };
 })();
 window.cxDrill = cxDrill;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-hours-btn]'); if (b) cxDetail.hours(b.dataset.hoursBtn); });
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-spend-btn]')) cxDetail.spend(window.__CX_SPEND_WIN || []); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-costtrend-btn]'); if (b) { const t = document.querySelector('[data-costtrend-open]'); if (t) t.click(); } });
 
@@ -11226,10 +11227,26 @@ function renderHours(force) {
   let ownerLine = '';
   if (owner && invoiced) { const m = x => x != null ? '$' + (rate * x / 3600).toFixed(2) : '—';
     ownerLine = '<div style="margin-top:6px;padding:5px 8px;background:#F5F2EE;border-radius:6px;font:400 11.5px/1.4 Lato;color:var(--ink);"><b>Only you see this · marginal cost per contact</b> at $' + rate.toFixed(2) + '/h × handle time: phone ' + m(aht * 60) + ', email ' + m(v.email_handle_sec) + ', chat ' + m(v.chat_handle_sec) + ', SMS ' + m(v.sms_handle_sec) + '. One more contact in agent time alone, for rate talks; leaves out waiting time and breaks.</div>'; }
+  // Billed hours by month, small, with the detailed view behind Trend (cxDetail.hours). Whole-month invoices only: a month still
+  // being invoiced keeps the plain text.
+  const HM = cxDetail.hourMonths(mk), narrowH = root.clientWidth < 1080;
+  const hours = HM.length < 2 || HM[HM.length - 1] !== mk ? '' : (() => {
+    const hv = HM.map(m => byM[m].labor_hours), now = hv[hv.length - 1], d = Math.round((now / hv[0] - 1) * 100);
+    // A line with its first and last values written at the ends, so it reads as a trend on its own.
+    const n = hv.length, W = narrowH ? 90 : 130, H = 30, lo = Math.min(...hv), hi = Math.max(...hv), X = i => 4 + i * (W - 8) / (n - 1), Y = x => H - 4 - (x - lo) / ((hi - lo) || 1) * (H - 8), int = x => Math.round(x).toLocaleString('en-US');
+    const pts = hv.map((x, i) => X(i).toFixed(1) + ',' + Y(x).toFixed(1)), spark = JSON.stringify(hv.map((x, i) => [+X(i).toFixed(1), +Y(x).toFixed(1), CXP.lab(HM[i]), int(x) + ' hours', '']));
+    const svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" data-hours-spark="" data-spark="' + CXP.esc(spark) + '" data-spark-col="#4E6280" role="img" aria-label="Hours billed by month, ' + CXP.lab(HM[0]) + ' to ' + CXP.lab(mk) + '" style="display:block;overflow:visible;cursor:crosshair;flex:none;">' +
+      '<path d="M' + pts.join('L') + 'L' + X(n - 1).toFixed(1) + ',' + H + 'L' + X(0).toFixed(1) + ',' + H + 'Z" fill="#4E6280" opacity=".1"/><path d="M' + pts.join('L') + '" fill="none" stroke="#4E6280" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="' + X(0).toFixed(1) + '" cy="' + Y(hv[0]).toFixed(1) + '" r="2.5" fill="#fff" stroke="#4E6280" stroke-width="1.5"/><circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(now).toFixed(1) + '" r="3.5" fill="#4E6280"/></svg>';
+    const mL = m => CXP.MN[+m.slice(5) - 1] + ' ' + m.slice(2, 4), end = (x, m, al, on) => '<div style="text-align:' + al + ';font:400 11px/1.25 Lato;color:' + MUT + ';white-space:nowrap;"><span style="font-size:13px;font-weight:' + (on ? 700 : 400) + ';color:' + (on ? 'var(--ink)' : MUT) + ';">' + int(x) + '</span><br>' + mL(m) + '</div>';
+    return '<div style="display:flex;justify-content:space-between;align-items:center;gap:' + (root.clientWidth < 700 ? '8px 16px;flex-wrap:wrap' : '20px') + ';"><div style="min-width:0;"><div style="display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;">' + '<span style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Where agents’ time goes · ' + CXP.esc(CXP.lab(mk)) + '</span>' + '<span style="font:400 12px/1.2 Lato;color:' + MUT + ';">estimate from Dialpad statuses, whole team only</span></div>' +
+      '<div style="font:400 13px/1.4 Lato;color:var(--ink);margin-top:3px;">' + CXP.esc(head) + '</div></div>' +
+      '<div data-hours-box="" style="display:flex;align-items:center;gap:8px;flex:none;margin:-3px 0 -2px;"><div style="text-align:right;white-space:nowrap;margin-right:4px;"><div style="font:700 11px/1.3 Lato;letter-spacing:.06em;text-transform:uppercase;color:' + MUT + ';">Hours billed</div><div style="font:700 12px/1.3 Lato;color:var(--ink);">' + (Math.abs(d) < 1 ? 'no change' : d < 0 ? '▼ down ' + -d + '%' : '▲ up ' + d + '%') + '</div></div>' + end(hv[0], HM[0], 'right', false) + svg + end(now, mk, 'left', true) +
+      '<button type="button" data-hours-btn="' + mk + '" style="background:none;border:1px solid var(--sage-deep);border-radius:6px;padding:3px 8px;font:700 11px/1 Lato;color:var(--sage-deep);cursor:pointer;white-space:nowrap;margin-left:6px;">Trend ⤢</button></div></div>'; })();
   root.innerHTML = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px 8px;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Where agents’ time goes · ' + CXP.esc(CXP.lab(mk)) + '</span>' +
+    (hours ? hours : '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Where agents’ time goes · ' + CXP.esc(CXP.lab(mk)) + '</span>' +
     '<span style="font:700 12px Lato;color:var(--ink);">' + r10(paid) + (invoiced ? ' paid hours' : ' logged hours') + ' <span style="font-weight:400;color:' + MUT + ';">\u00b7 ' + (invoiced ? 'estimate from Dialpad statuses, whole team only' : 'Dialpad statuses, whole team only; hourly invoices began Oct 2025') + (noSup ? '; no separate supervision status before Nov 2025' : '') + '</span></span></div>' +
-    '<div style="font:400 13px/1.4 Lato;color:var(--ink);margin-top:3px;">' + CXP.esc(head) + '</div>' + bar + keyRow +
+    '<div style="font:400 13px/1.4 Lato;color:var(--ink);margin-top:3px;">' + CXP.esc(head) + '</div>') + bar + keyRow +
     '' + ownerLine + '</div>';
 }
 // Revenue trend by source, drawn at the size of its card (the old fixed 1400×600 drawing shrank to the middle
@@ -11752,7 +11769,22 @@ const cxDetail = (() => {
         { name: 'What the customer is worth', rows: [R1('90-day value per order', per90, $0, { bold: true }), R1('times the upfront order', mult, v => '×' + v.toFixed(2), { sub: true })] }],
       note: '– = not tracked that month: purchase and pre-purchase calls start Jun 2026, all call reasons Sep 2026, upsells Aug 2026, and 90-day value needs 90 days. Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale. Pre-purchase = product questions, promo codes, gift cards, points. Reached an agent = passed on minus callers who hung up first. Conversion counts every agent-connected call, not only purchase calls. 90-day value = everything the customer bought within 90 days of that first phone order.' });
   };
-  return { funnel, automation, revenue, sales, saves, cost, spend, roi, change, realPts, realScore, cross, ymOf, prevYm, $0, n0 };
+  // Billed hours by month: the 13 months up to the one asked for, whole-month invoices only.
+  const hourMonths = to => { const mv = feedVals(); return Object.keys(mv).filter(m => m <= to && num(mv[m].labor_hours) > 0 && !/partial/.test(mv[m].labor_coverage || '')).sort().slice(-13); };
+  const hours = to => {
+    const mv = feedVals(), ms = hourMonths(to); if (ms.length < 2) return;
+    const g = k => m => num((mv[m] || {})[k]), H = g('labor_hours'), C = g('voice_calls_answered'), last = ms[ms.length - 1], pv = prevYm(last), yaM = (+last.slice(0, 4) - 1) + last.slice(4), base = ms.indexOf(yaM) >= 0 ? yaM : ms[0], ya = base < pv ? base : null;
+    const staff = {}; (((window.__CX_FEED || {}).staffing || {}).months || []).forEach(x => { staff[x.month] = num(x.total_agents); });
+    const pc = f => { const a = f(base), b = f(last); return a && b != null ? Math.round((b / a - 1) * 100) : null; }, dir = d => Math.abs(d) < 1 ? 'about level' : (d < 0 ? 'down' : 'up') + ' <b>' + Math.abs(d) + '%</b>', h = pc(H), c = pc(C);
+    const row = (label, f, x) => Object.assign({ label, v: ms.map(f), prev: f(pv), prevYa: ya ? f(ya) : null, fmt: n0, better: null }, x || {});
+    open({ title: 'Billed hours, by month', months: ms, ya,
+      lead: 'Grupo NOA billed <b>' + n0(H(last)) + '</b> hours in ' + CXP.lab(last) + ', ' + dir(h) + (Math.abs(h) < 1 ? ' with ' : ' from ') + CXP.lab(base) + '.' + (c != null ? ' Calls answered by agents ' + (Math.abs(c) < 1 ? 'held about level' : (c < 0 ? 'fell' : 'rose') + ' <b>' + Math.abs(c) + '%</b>') + ' over the same time.' : ''),
+      charts: chart({ months: ms, series: [{ name: 'Hours', color: '#4E6280', v: ms.map(H) }], fmt: n0, tick: n0, title: 'Hours billed' }),
+      groups: [{ name: '', rows: [row('Hours billed', H, { bold: true, color: '#4E6280' }), row('Agents', m => staff[m] == null ? null : staff[m]), row('Calls answered by agents', C)] }],
+      key: 'Changes in hours are not graded',
+      note: 'Hours come from the Grupo NOA invoices, split by service day; Nov 2025 was the first full month billed by the hour. Agents = everyone who handled calls or tickets that month.' + (h < 0 && c < h ? ' Hours fall more slowly than calls because the phone line needs a minimum crew to answer on time (see Staffing vs need).' : '') });
+  };
+  return { hours, hourMonths, funnel, automation, revenue, sales, saves, cost, spend, roi, change, realPts, realScore, cross, ymOf, prevYm, $0, n0 };
 })();
 window.cxDetail = cxDetail;
 
