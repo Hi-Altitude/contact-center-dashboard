@@ -11194,7 +11194,7 @@ function renderHours(force) {
     { id: 'status_breaks_training_h', k: 'Breaks, training', c: '#CFC7B8', sub: 'incl. small other statuses', plus: 'status_other_h' }];
   const keys = feed.months.filter(m => m.values.cost_total > 0 && m.values.cost_labor != null).map(m => m.month).sort();
   const win = keys.length ? cxCostWindow(keys) : [];
-  // Any month with Dialpad statuses. Invoice hours start Oct 2026; before that the corrected logged hours are the base.
+  // Any month with Dialpad statuses. Invoice hours start Nov 2025 (first full month billed by the hour); before that the corrected logged hours are the base.
   const has = k => { const v = byM[k] || {}; return B.some(b => v[b.id] > 0); };
   const mk = win.filter(has).pop();
   const MUT = 'var(--muted)', ACC = 'var(--sage-deep)';
@@ -11228,7 +11228,7 @@ function renderHours(force) {
     ownerLine = '<div style="margin-top:6px;padding:5px 8px;background:#F5F2EE;border-radius:6px;font:400 11.5px/1.4 Lato;color:var(--ink);"><b>Only you see this · marginal cost per contact</b> at $' + rate.toFixed(2) + '/h × handle time: phone ' + m(aht * 60) + ', email ' + m(v.email_handle_sec) + ', chat ' + m(v.chat_handle_sec) + ', SMS ' + m(v.sms_handle_sec) + '. One more contact in agent time alone, for rate talks; leaves out waiting time and breaks.</div>'; }
   root.innerHTML = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px 8px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';">Where agents’ time goes · ' + CXP.esc(CXP.lab(mk)) + '</span>' +
-    '<span style="font:700 12px Lato;color:var(--ink);">' + r10(paid) + (invoiced ? ' paid hours' : ' logged hours') + ' <span style="font-weight:400;color:' + MUT + ';">\u00b7 ' + (invoiced ? 'estimate from Dialpad statuses, whole team only' : 'Dialpad statuses, whole team only; invoice hours start Oct 2026') + (noSup ? '; no separate supervision status before Nov 2025' : '') + '</span></span></div>' +
+    '<span style="font:700 12px Lato;color:var(--ink);">' + r10(paid) + (invoiced ? ' paid hours' : ' logged hours') + ' <span style="font-weight:400;color:' + MUT + ';">\u00b7 ' + (invoiced ? 'estimate from Dialpad statuses, whole team only' : 'Dialpad statuses, whole team only; hourly invoices began Oct 2025') + (noSup ? '; no separate supervision status before Nov 2025' : '') + '</span></span></div>' +
     '<div style="font:400 13px/1.4 Lato;color:var(--ink);margin-top:3px;">' + CXP.esc(head) + '</div>' + bar + keyRow +
     '' + ownerLine + '</div>';
 }
@@ -11681,7 +11681,9 @@ const cxDetail = (() => {
     const R1 = (label, f, x) => Object.assign({ label, v: ms.map(f), prev: f(pv), prevYa: ya ? f(ya) : null, fmt: $0, better: null, life: true }, x || {});
     const sums = SPEND.map(([name, col, items]) => ({ name, col, items, f: val([].concat(...items.map(i => i[1]))) }));
     const groups = sums.map(s => ({ name: '', rows: [R1(s.name, s.f, { bold: true, color: s.col })].concat(s.items.map(([l, ks]) => R1('<span style="padding-left:12px;">' + l + '</span>' + life(ks), val(ks)))) }));
-    if (g('labor_hours')(last)) groups[0].rows.splice(2, 0, R1('<span style="padding-left:12px;">hours billed</span>', g('labor_hours'), { sub: true, fmt: n0, life: false }));
+    // Hours are on the invoices since hourly billing began (Oct 13, 2025), so Nov 2025 is the first full month.
+    const hrs = g('labor_hours'), noHrs = hrs(last) && (ms.some(m => !hrs(m)) || (ya && !hrs(ya)));
+    if (hrs(last)) groups[0].rows.splice(2, 0, R1('<span style="padding-left:12px;">hours billed</span>', hrs, { sub: true, fmt: n0, life: false }));
     groups.push({ name: '', rows: [R1('Total', tot, { bold: true })] });
     // Lead: the total, then how each group moved, in dollars.
     const base = ya || (all.indexOf(pv) >= 0 && pv >= from ? pv : null), now = tot(last), was = base ? tot(base) : null, mvd = base ? sums.map(s => [s.name, (s.f(last) || 0) - (s.f(base) || 0)]) : [];
@@ -11705,7 +11707,7 @@ const cxDetail = (() => {
     const both = ms.filter(m => g('cost_kustomer')(m) > 0 && g('cost_gorgias')(m) > 0);
     open({ title: 'Where the money goes, by item', months: ms, lead, charts: '', groups, ya, after,
       key: bm.length ? 'Budget colors: green = under, amber = within 2% over, red = more than 2% over' : 'Changes in cost are not graded',
-      note: 'BPO labor is what we paid Grupo NOA (after the 3% early-payment discount), without agent bonuses, split by service days; in-house salaries are not included.' + (ms.some(m => g('cost_dialpad_credits')(m) > 0) ? ' Dialpad calling credits are on record from Mar 24, 2026.' : '') + ' Annual and quarterly plans are spread across the days they cover.' +
+      note: 'BPO labor is what we paid Grupo NOA (after the 3% early-payment discount), without agent bonuses, split by service days; in-house salaries are not included.' + (noHrs ? ' Billed hours start Nov 2025, the first full month Grupo NOA billed by the hour instead of by contact.' : '') + (ms.some(m => g('cost_dialpad_credits')(m) > 0) ? ' Dialpad calling credits are on record from Mar 24, 2026.' : '') + ' Annual and quarterly plans are spread across the days they cover.' +
         (both.length ? ' ' + both.map(m => CXP.lab(m)).join(' and ') + (both.length > 1 ? ' carry' : ' carries') + ' both helpdesks: Gorgias billing began Aug 4 and Kustomer ran through Sep 30.' : '') +
         (part ? ' ' + CXP.lab(last) + ' labor covers ' + part[1] + ' days invoiced so far.' : '') + (win[0] < from ? ' Starts ' + CXP.lab(from) + ', the first month with every cost on record.' : '') +
         (!bm.length && firstB > last ? ' Spend vs budget by item appears here from ' + CXP.lab(firstB) + '.' : '') });
