@@ -6571,7 +6571,7 @@ section:not(:has([data-chg]:not([data-chg-key] *))) [data-chg-key] { display: no
 
       <div data-staffing-root="" style="flex:0 0 auto;"></div>
       <div data-hours-root="" style="flex:0 0 auto;"></div>
-      <div data-howto-src="cpc" hidden>Platform costs from the CX Metrics feed · Split by vendor using invoiced totals: Chatty (chat, through Aug 2026), Gorgias (Email, Chat &amp; SMS from Sep 2026, incl. Helpdesk &amp; SMS fees), FlipCX (phone)<p><b>Where the money goes:</b> monthly spend from the CX Metrics feed. People = the Grupo NOA invoice (agent bonuses included; in-house salaries are not). AI platforms = FlipCX plus Gorgias’s AI cost. Agent tools = everything else: Gorgias helpdesk and SMS, Dialpad, PCI Pal, and the earlier helpdesk before Sep 2026. Spend per order uses company orders excluding Amazon. Cost per contact uses the same total spend: AI cost ÷ automated contacts, everything else ÷ person-handled contacts, and all of it ÷ all contacts.</p><p><b>Staffing vs need (phone):</b> agents needed to answer 90% of calls within 60 seconds, the same goal phone is graded on. For each month: Erlang C at the average calls per open hour and at 1.5× (busy hours), averaged; plus 30% for breaks, training and off-phone work; divided by a full-time month (173 hours). Uses calls reaching a person plus abandons, Dialpad handle time, and the open hours in force each day (from the #cc-daily-updates announcements). Good to about ±1.5 agents. Phone agents = 5+ days of inbound calls in the month; hybrid agents also handled digital tickets and are counted once, under phone. Digital agents = 100+ digital conversations.</p><p><b>Where agents’ time goes:</b> an estimate built from the statuses agents set in Dialpad (on a call, available, email, order verification, supervisor duties, break and so on), grouped into six buckets and applied as shares to the Grupo NOA invoiced hours for the month (scaled to the full month when only part is invoiced). When an agent’s statuses add up to more than 12 hours in a day, usually because a status was left on after the shift, that day is replaced by the agent’s typical (median) day for the month. The figures describe the team as a whole and are rounded to the nearest 10 hours; they can’t be broken down by agent or day. “Available for calls” is compared with the waiting time the staffing model says answering 90% of calls in 60 seconds needs.</p></div>
+      <div data-howto-src="cpc" hidden>Platform costs from the CX Metrics feed · Split by vendor using invoiced totals: Chatty (chat, through Aug 2026), Gorgias (Email, Chat &amp; SMS from Sep 2026, incl. Helpdesk &amp; SMS fees), FlipCX (phone)<p><b>Where the money goes:</b> monthly spend from the CX Metrics feed. People = the Grupo NOA invoice as paid, after the 3% early-payment discount (agent bonuses included; in-house salaries are not). AI platforms = FlipCX plus Gorgias’s AI cost. Agent tools = everything else: Gorgias helpdesk and SMS, Dialpad (plan and calling credits), PCI Pal, and the earlier helpdesk before Sep 2026. Spend per order uses company orders excluding Amazon. Cost per contact uses the same total spend: AI cost ÷ automated contacts, everything else ÷ person-handled contacts, and all of it ÷ all contacts.</p><p><b>Staffing vs need (phone):</b> agents needed to answer 90% of calls within 60 seconds, the same goal phone is graded on. For each month: Erlang C at the average calls per open hour and at 1.5× (busy hours), averaged; plus 30% for breaks, training and off-phone work; divided by a full-time month (173 hours). Uses calls reaching a person plus abandons, Dialpad handle time, and the open hours in force each day (from the #cc-daily-updates announcements). Good to about ±1.5 agents. Phone agents = 5+ days of inbound calls in the month; hybrid agents also handled digital tickets and are counted once, under phone. Digital agents = 100+ digital conversations.</p><p><b>Where agents’ time goes:</b> an estimate built from the statuses agents set in Dialpad (on a call, available, email, order verification, supervisor duties, break and so on), grouped into six buckets and applied as shares to the Grupo NOA invoiced hours for the month (scaled to the full month when only part is invoiced). When an agent’s statuses add up to more than 12 hours in a day, usually because a status was left on after the shift, that day is replaced by the agent’s typical (median) day for the month. The figures describe the team as a whole and are rounded to the nearest 10 hours; they can’t be broken down by agent or day. “Available for calls” is compared with the waiting time the staffing model says answering 90% of calls in 60 seconds needs.</p></div>
     </section>
 
     <section data-report-section="" data-screen-label="Cost &amp; ROI" data-fit="" ref="{{ roiSectionRef }}" style="height:100vh;overflow-y:auto;padding:14px 24px 8px;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;">
@@ -8878,7 +8878,7 @@ const BREAK_INFO = [
   { id: 'flip_calls_total', from: '2026-10', label: 'FlipCX console counts', effect: 'Within 0.2% (Sep 2026 check)' },
   { id: 'voice_true_abandon_rate', from: '2026-10', label: 'Abandon rate recalculated', effect: 'Not measured; treated as a real change in method' },
   { id: 'chat_sales_revenue', from: '2026-10', label: 'Gorgias sales attribution', effect: 'Gorgias AI Sales Agent attribution replaces Chatty' },
-  { id: 'cost_per_contact_blended', from: '2026-10', label: 'Invoice-based contact costs', effect: 'Invoices spread by days replace reported costs' },
+  { id: 'cost_per_contact_blended', from: '2026-10', label: 'Cost per contact recalculated', effect: 'Contacts are counted a new way; the costs themselves did not change method' },
   { id: 'automation_rate_omni', from: '2026-10', label: 'Verified workload counts', effect: 'Not measured; treated as a real change in method' }
 ];
 function breakInfo(b) { return BREAK_INFO.find(i => i.from === b.from && (b.ids || [])[0] === i.id) || BREAK_INFO.find(i => i.from === b.from && (b.ids || []).indexOf(i.id) >= 0) || {}; }
@@ -9024,7 +9024,7 @@ function feedToRows(feed) {
       gorgiasCostPerAutomatedContact: z(v.cost_per_ai_contact_gorgias),
       dialpadExpense: z(v.cost_dialpad), pciPalExpense: z(v.cost_pcipal),
       ccBudgetMonthly: budgetBy[m.month] != null ? budgetBy[m.month] : null, // contact center budget lines for the month, null before Jan 2027
-      gorgiasHumanShare: gTotal ? Math.max(0, gTotal - (aiCh + aiEm + aiSm)) : 0,
+      gorgiasHumanShare: gTotal ? Math.max(0, gTotal - (z(v.cost_gorgias_ai) || (aiCh + aiEm + aiSm))) : 0, // the AI plan can be billed before it has contacts to split across channels
       grupoNoaLaborCostTotal: z(v.cost_labor),
       bonusCost: z(v.cost_bonus), kustomerExpense: z(v.cost_kustomer), costTotal: nul(v.cost_total), laborCoverage: v.labor_coverage || null,
       flipCxCostActual: z(v.cost_flipcx), chattyCostActual: z(v.cost_chatty), // 0, not null: the dashboard treats null as 'estimate the split'
@@ -10970,6 +10970,7 @@ const cxDrill = (() => {
   return { open, close, isOpen: () => !!el };
 })();
 window.cxDrill = cxDrill;
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-spend-btn]')) cxDetail.spend(window.__CX_SPEND_WIN || []); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-costtrend-btn]'); if (b) { const t = document.querySelector('[data-costtrend-open]'); if (t) t.click(); } });
 
 // "ⓘ How it's measured": each page's long definitions live in hidden [data-howto-src] blocks next to the short
@@ -11135,7 +11136,9 @@ function renderCostMix(force) {
       (slot >= 46 || i % 2 === (n - 1) % 2 ? '<text x="' + X(i).toFixed(1) + '" y="' + (Y(r.total) - 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">' + k1(r.total) + '</text>' : '') +
       ((i % every === 0 && i <= n - 1 - every) || i === n - 1 ? '<text x="' + X(i).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10" fill="#8A8273">' + lab(r.m) + '</text>' : ''); }).join('');
   const firstOf = f => allKeys.find(k => (byM[k] || {})[f] > 0);
-  const launches = [['cost_flipcx', 'FlipCX'], ['cost_gorgias', 'Gorgias']].map(([f, nm]) => ({ k: firstOf(f), nm })).filter(o => o.k && o.k !== allKeys[0]);
+  // Gorgias is marked at the switch itself (feed breaks), not at its first bill, which came a month earlier.
+  const gSwitch = (FEED_BREAKS_RUNTIME.find(b => /^Gorgias switch/.test(b.label || '')) || {}).from, gBill = firstOf('cost_gorgias');
+  const launches = [['cost_flipcx', 'FlipCX'], ['cost_gorgias', 'Gorgias']].map(([f, nm]) => { const k = firstOf(f); return { k: nm === 'Gorgias' && k && gSwitch > k ? gSwitch : k, nm }; }).filter(o => o.k && o.k !== allKeys[0]);
   // Platform changes drawn as a break: a dashed line between the last month before and the first month on the new
   // platform, labelled in words so nobody has to remember the dates.
   const brkTxt = { FlipCX: 'FlipCX phone AI starts', Gorgias: 'Helpdesk switches to Gorgias' };
@@ -11162,10 +11165,12 @@ function renderCostMix(force) {
     cRow(last.bl, 'var(--ink)', 'All contacts', 'Total spend ÷ all contacts') +
     '<div style="font:400 12px/1.4 Lato;color:' + MUT + ';">' + (ratio ? 'A person-handled contact costs ' + ratio + '× an automated one. ' : '') +
     'Person-handled cost per contact rises as AI takes contacts, because the phone line still needs a minimum crew (see Staffing vs need).</div></div>';
+  window.__CX_SPEND_WIN = win;
   root.innerHTML = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px 8px;">' +
-    '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';margin-bottom:6px;">Where the money goes · ' + lab(rows[0].m) + (n > 1 ? ' – ' + lab(last.m) : '') + '</div>' +
+    '<div style="font:700 14px/1.2 Lato;letter-spacing:.08em;text-transform:uppercase;color:' + ACC + ';margin-bottom:6px;display:grid;grid-template-columns:' + (wide ? 'minmax(0,64fr) minmax(0,36fr)' : 'minmax(0,1fr)') + ';gap:20px;"><span style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><span>Where the money goes · ' + lab(rows[0].m) + (n > 1 ? ' – ' + lab(last.m) : '') + '</span>' +
+    '<button type="button" data-spend-btn="" style="background:none;border:1px solid var(--sage-deep);border-radius:6px;padding:3px 8px;margin:-3px 0;font:700 11px/1 Lato;letter-spacing:0;text-transform:none;color:var(--sage-deep);cursor:pointer;white-space:nowrap;">Detailed view ⤢</button></span></div>' +
     '<div style="display:grid;grid-template-columns:' + (wide ? 'minmax(0,64fr) minmax(0,36fr)' : 'minmax(0,1fr)') + ';gap:20px;">' + left + right + '</div>' +
-    '<div style="font:400 11px/1.4 Lato;color:' + MUT + ';margin-top:4px;">People = Grupo NOA invoice, agent bonuses included (in-house salaries excluded). Agent tools = helpdesk (Kustomer through Sep 2026, then Gorgias), phone system and payment line. AI platforms = FlipCX and Gorgias AI.' + (launches.length ? ' Platform changes: ' + launches.map(o => o.nm + ' from ' + CXP.lab(o.k)).join(', ') + '.' : '') +
+    '<div style="font:400 11px/1.4 Lato;color:' + MUT + ';margin-top:4px;">People = Grupo NOA invoice as paid, agent bonuses included (in-house salaries excluded). Agent tools = helpdesk (Kustomer through Sep 2026, then Gorgias), phone system and payment line. AI platforms = FlipCX and Gorgias AI.' + (launches.length ? ' Platform changes: ' + launches.map(o => o.nm + ' from ' + CXP.lab(o.k) + (o.nm === 'Gorgias' && gBill < o.k ? ' (billed from ' + CXP.lab(gBill) + ')' : '')).join(', ') + '.' : '') +
     (last.partial ? ' ' + CXP.esc(CXP.lab(last.m)) + ' labor covers ' + CXP.esc(last.partial.replace(/^partial \(|\)$/g, '')) + ' so far.' : '') + '</div></div>';
 }
 // Where agents' time goes: Dialpad agent statuses (corrected upstream: a day over 12 hours is replaced by that agent's
@@ -11519,7 +11524,7 @@ const cxDetail = (() => {
         se.v.forEach((v, i) => { if (v == null) flush(); else seg.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1)); }); flush();
         se.v.forEach((v, i) => { if (v == null) return; const hol = mark && mark.i === i && mark.name === se.name;
           s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="' + (hol ? 4.5 : 2.8) + '" fill="' + (hol ? '#fff' : se.color) + '"' + (hol ? ' stroke="' + se.color + '" stroke-width="2"' : '') + '/>';
-          if (hol) s += '<text x="' + (X(i) - 9).toFixed(1) + '" y="' + (Y(v) + 1).toFixed(1) + '" text-anchor="end" font-size="11.5" fill="' + se.color + '">' + esc(mark.text) + '</text>'; }); });
+          if (hol) s += '<text x="' + (X(i) + 34).toFixed(1) + '" y="' + (Y(v) + 38).toFixed(1) + '" text-anchor="end" font-size="11.5" fill="' + se.color + '">' + esc(mark.text) + '</text>'; }); });
       const endS = series.filter(se => se.v[n - 1] != null), ly = spread(endS.map(se => Y(se.v[n - 1])), 16);
       endS.forEach((se, k) => { s += '<text x="' + (X(n - 1) + 12).toFixed(1) + '" y="' + (ly[k] + 4).toFixed(1) + '" font-size="13" font-weight="700" fill="' + (se.text || se.color) + '">' + esc(se.name) + ' ' + fmt(se.v[n - 1]) + '</text>'; });
     }
@@ -11529,32 +11534,35 @@ const cxDetail = (() => {
   };
   // groups: [{ name, rows: [{ label, color, bold, v, fmt, better, pts, n, ids, sub: true, star, real, noChg }] }]; before = the month
   // just before the last one, for the change column (used even when that month isn't among the months shown).
-  const table = (months, groups) => {
+  const table = (months, groups, ya, tight) => {   // ya = 'YYYY-MM' to add a second change column against that month (rows carry prevYa)
     const n = months.length, last = months[n - 1], pv = prevYm(last), wide = n > 13;
-    const cell = 'padding:6px ' + (n > 9 ? 5 : 10) + 'px;white-space:nowrap;text-align:right;';
+    const cell = 'padding:' + (tight ? 3 : 6) + 'px ' + (n > 9 ? 5 : 10) + 'px;white-space:nowrap;text-align:right;';
     const stick = 'position:sticky;left:0;background:var(--card,#fff);';
     let h = '<div data-dv-scroll="" style="overflow-x:auto;margin-top:6px;"><table style="width:100%;border-collapse:collapse;font:400 13px/1.15 Lato;color:var(--ink);font-variant-numeric:tabular-nums;"><thead><tr><th style="' + stick + '"></th>' +
       months.map((m, i) => '<th scope="col" style="' + cell + 'font:700 11px/1 Lato;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);' + (i === n - 1 ? 'background:#F5F2EA;' : '') + '">' + short(m) + (wide || n === 1 ? " '" + m.slice(2, 4) : '') + '</th>').join('') +
-      '<th scope="col" style="' + cell + 'padding-left:14px;font:700 11px/1 Lato;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);">vs ' + short(pv) + '</th></tr></thead><tbody>';
+      '<th scope="col" style="' + cell + 'padding-left:14px;font:700 11px/1 Lato;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);">vs ' + short(pv) + '</th>' +
+      (ya ? '<th scope="col" style="' + cell + 'padding-left:14px;font:700 11px/1 Lato;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);">vs ' + short(ya) + " '" + ya.slice(2, 4) + '</th>' : '') + '</tr></thead><tbody>';
     groups.forEach((g, gi) => {
-      if (g.name) h += '<tr><th scope="rowgroup" colspan="' + (n + 2) + '" style="text-align:left;padding:' + (gi ? 11 : 6) + 'px 4px 5px;border-top:1px solid #DDD5C7;font:700 11px/1 Lato;letter-spacing:.07em;text-transform:uppercase;color:var(--sage-deep);"><span style="position:sticky;left:4px;">' + g.name + '</span></th></tr>';
+      if (g.name) h += '<tr><th scope="rowgroup" colspan="' + (n + (ya ? 3 : 2)) + '" style="text-align:left;padding:' + (gi ? 11 : 6) + 'px 4px 5px;border-top:1px solid #DDD5C7;font:700 11px/1 Lato;letter-spacing:.07em;text-transform:uppercase;color:var(--sage-deep);"><span style="position:sticky;left:4px;">' + g.name + '</span></th></tr>';
       g.rows.filter(r => r.v.some(x => x != null) || r.keep).forEach(r => {
         const bt = r.sub ? '' : 'border-top:1px solid #F0EBE2;', c = r.sub ? GREY : 'var(--ink)', w = r.bold ? '700' : '400';
-        h += '<tr><th scope="row" style="' + stick + bt + 'text-align:left;white-space:nowrap;padding:' + (r.sub ? '0 8px 6px 16px' : '6px 8px 6px 4px') + ';font-weight:' + w + ';font-size:' + (r.sub ? 12 : 13) + 'px;color:' + (r.color || c) + ';">' + r.label + '</th>' +
+        h += '<tr><th scope="row" style="' + stick + bt + 'text-align:left;white-space:nowrap;padding:' + (r.sub ? '0 8px ' + (tight ? 3 : 6) + 'px 16px' : tight ? '3px 8px 3px 4px' : '6px 8px 6px 4px') + ';font-weight:' + w + ';font-size:' + (r.sub ? 12 : 13) + 'px;color:' + (r.color || c) + ';">' + r.label + '</th>' +
           r.v.map((x, i) => { const st = r.star && r.star.indexOf(i) >= 0; return '<td style="' + cell + bt + (r.sub ? 'padding-top:0;font-size:12px;' : '') + 'color:' + (st ? GREY : c) + ';font-weight:' + (i === n - 1 && !r.sub ? '700' : w) + ';' + (i === n - 1 ? 'background:#F5F2EA;' : '') + '">' + (x == null ? '–' : r.fmt(x)) + (st ? '&nbsp;*' : '') + '</td>'; }).join('') +
-          '<td style="' + cell + bt + 'padding-left:14px;' + (r.sub ? 'padding-top:0;font-size:12px;' : '') + '">' + (r.noChg ? '' : (() => { const now = r.v[n - 1], was = r.prev;
-            return change({ now, was, pts: r.pts, better: r.better, real: r.pts ? (r.n ? realPts(now, was, r.n[0], r.n[1]) : null) : r.real, n: r.n, brks: cross(r.ids, [pv], [last]) }).replace(/font-weight:700;/g, r.sub ? 'font-weight:400;' : 'font-weight:700;'); })()) + '</td></tr>';
+          [[r.prev, pv]].concat(ya ? [[r.prevYa, ya]] : []).map(([was, wm]) => '<td style="' + cell + bt + 'padding-left:14px;' + (r.sub ? 'padding-top:0;font-size:12px;' : '') + '">' + (r.noChg ? '' : (() => { const now = r.v[n - 1];
+            if (r.life && was && now / was >= 10) return '<span style="font-weight:700;color:var(--ink);">up from ' + r.fmt(was) + '</span>';
+            if (r.life && !now !== !was) return '<span style="font-weight:700;color:var(--ink);">' + (now ? 'new' : 'ended') + '</span>';
+            return change({ now, was, pts: r.pts, better: r.better, real: r.pts ? (r.n ? realPts(now, was, r.n[0], r.n[1]) : null) : r.real, n: r.n, brks: cross(r.ids, [wm], [last]) }).replace(/font-weight:700;/g, r.sub ? 'font-weight:400;' : 'font-weight:700;'); })()) + '</td>').join('') + '</tr>';
       });
     });
     return h + '</tbody></table></div>';
   };
-  const open = ({ title, months, lead, charts, groups, note }) => {
+  const open = ({ title, months, lead, charts, groups, note, ya, after, key }) => {
     const n = months.length, consec = CXP.consec(months), html = (lead ? '<div style="font:400 15.5px/1.45 Lato;color:var(--ink);margin:-2px 50px 6px 0;">' + lead + '</div>' : '') +
-      (charts || '') + table(months, groups) +
+      (charts || '') + table(months, groups, ya, !!after) + (after || '') +
       '<div style="font:400 12px/1.45 Lato;color:var(--muted);margin-top:9px;">' + (note ? note + ' ' : '') +
-      'Green = better, red = worse; tan = not graded (too small to call, or a count)' + (/cxMethodology/.test(table(months, groups)) ? '; grey with * = mostly reflects a method or platform change' : '') + '. <a href="javascript:void(0)" onclick="cxMethodology()" style="color:var(--sage-deep);font-weight:700;">Methodology changes</a></div>';
+      (key || 'Green = better, red = worse; tan = not graded (too small to call, or a count)' + (/cxMethodology/.test(table(months, groups)) ? '; grey with * = mostly reflects a method or platform change' : '')) + '. <a href="javascript:void(0)" onclick="cxMethodology()" style="color:var(--sage-deep);font-weight:700;">Methodology changes</a></div>';
     cxDrill.open({ title, width: 1200, period: (n === 1 ? CXP.lab(months[0]) : CXP.lab(months[0]) + ' – ' + CXP.lab(months[n - 1])) + (consec ? '' : ' (' + n + ' months)'), html });
-    const sc = document.querySelector('[data-cx-drill] [data-dv-scroll]'); if (sc) sc.scrollLeft = sc.scrollWidth; // long ranges open on the latest month
+    const sc = document.querySelector('[data-cx-drill] [data-dv-scroll]'); if (sc) { const end = () => { sc.scrollLeft = sc.scrollWidth; }; end(); setTimeout(end, 250); } // long ranges open on the latest month
   };
   const upDown = (d, unit) => (d > 0 ? 'up ' : 'down ') + Math.abs(d).toFixed(1) + (unit || ' points');
 
@@ -11642,7 +11650,7 @@ const cxDetail = (() => {
     const mv = feedVals(), ms = labels.map(ymOf).sort(), last = ms[ms.length - 1], pv = prevYm(last), g = k => m => num((mv[m] || {})[k]);
     const H = g('cost_per_contact_human'), A = m => g('cost_per_contact_ai')(m) || null, T = g('cost_per_contact_blended');
     const F = m => { const c = g('cost_flipcx')(m), n = g('flip_automated')(m); return c && n ? c / n : null; }, Go = m => g('cost_per_ai_contact_gorgias')(m) || null, Ch = m => g('cost_per_ai_chat_chatty_legacy')(m) || null;
-    const si = ms.indexOf('2026-09'), star = si >= 0 ? [si] : [], ids = ['cost_per_contact_human', 'cost_per_contact_ai', 'cost_per_contact_blended'];
+    const si = ms.indexOf('2026-09'), early = ms.filter(m => m < '2026-09' && g('cost_gorgias_ai')(m) > 0), star = early.map(m => ms.indexOf(m)).concat(si >= 0 ? [si] : []), ids = ['cost_per_contact_human', 'cost_per_contact_ai', 'cost_per_contact_blended'];
     const h = H(last), a = A(last), hp = H(pv), ap = A(pv), sup = cross(ids, [pv], [last]).length;
     const partial = ((mv[last] || {}).labor_coverage || '').match(/(\d+) days invoiced/);
     open({ title: 'Cost per contact, by month', months: ms,
@@ -11655,7 +11663,52 @@ const cxDetail = (() => {
         { name: 'AI cost per automated contact, by platform', rows: [
           { label: 'FlipCX (phone)', color: '#6B4770', v: ms.map(F), prev: F(pv), fmt: $2, better: 'down' }, { label: 'Gorgias (email, chat, SMS)', color: '#3D7C7C', v: ms.map(Go), prev: Go(pv), fmt: $2, better: 'down', star, ids: ['cost_per_ai_contact_gorgias'] },
           { label: 'Chatty (chat, through Aug 2026)', v: ms.map(Ch), prev: Ch(pv), fmt: $2, better: 'down' }] }],
-      note: (si >= 0 ? '* Gorgias AI went live Sep 16, so Sep carries about a full month of its cost against half a month of contacts. ' : '') + 'Every cost is included: labor, agent bonuses and all tools. ' + (ms.indexOf('2026-10') >= 0 ? 'Contacts are counted a new way from Oct 2026, which raised person-handled cost. ' : '') + (partial ? CXP.lab(last) + ' labor covers ' + partial[1] + ' days invoiced so far. ' : '') });
+      note: (star.length ? '* Gorgias AI was billed from Aug 4 and went live Sep 16, so its early cost has few or no contacts against it. ' : '') + 'Every cost is included: labor, agent bonuses and all tools. ' + (ms.indexOf('2026-10') >= 0 ? 'Contacts are counted a new way from Oct 2026, which raised person-handled cost. ' : '') + (partial ? CXP.lab(last) + ' labor covers ' + partial[1] + ' days invoiced so far. ' : '') });
+  };
+
+  // Where the money goes, by item. Every figure is a line from the CX Metrics feed; the items add up to Total CC Cost each month.
+  // From the first month with a budget (feed.budget), each vendor is also compared with its budget line.
+  const SPEND = [['People', '#4E6280', [['BPO labor', ['cost_labor']], ['Agent bonuses', ['cost_bonus']]]],
+    ['AI platforms', '#3D7C7C', [['FlipCX (phone)', ['cost_flipcx']], ['Gorgias AI', ['cost_gorgias_ai']], ['Chatty (chat)', ['cost_chatty']]]],
+    ['Agent tools', '#7A6E58', [['Kustomer', ['cost_kustomer']], ['Gorgias helpdesk', ['cost_gorgias_helpdesk']], ['Gorgias SMS', ['cost_gorgias_sms']], ['Dialpad plan', ['cost_dialpad_plan']], ['Dialpad call credits', ['cost_dialpad_credits']], ['PCI Pal (card payments)', ['cost_pcipal']]]]];
+  const spend = win => {
+    const feed = window.__CX_FEED || {}, mv = feedVals(), g = k => m => { const v = mv[m] || {}; return num(v[k === 'cost_dialpad_plan' && v[k] == null ? 'cost_dialpad' : k]); }, all = Object.keys(mv).filter(m => g('cost_total')(m) > 0 && g('cost_labor')(m) != null).sort();
+    const from = all.find(m => g('cost_dialpad')(m) > 0 && g('cost_pcipal')(m) > 0);   // earlier months have no phone system or payment line cost
+    const ms = win.filter(m => m >= from); if (!ms.length) return;
+    const last = ms[ms.length - 1], pv = prevYm(last), yaM = (+last.slice(0, 4) - 1) + last.slice(4), ya = yaM >= from && all.indexOf(yaM) >= 0 ? yaM : null;
+    const val = ks => m => { const x = ks.reduce((a, k) => a + (g(k)(m) || 0), 0); return x > 0 ? x : null; }, tot = g('cost_total'), latest = all[all.length - 1];
+    const life = ks => { const on = all.filter(val(ks)), a = on[0], z = on[on.length - 1]; if (!a || window.innerWidth < 700) return ''; const t = z < latest ? 'through ' + CXP.lab(z) : a > from ? 'from ' + CXP.lab(a) : ''; return t ? ' <span style="font-weight:400;font-size:11.5px;color:' + GREY + ';">' + t + '</span>' : ''; };
+    const R1 = (label, f, x) => Object.assign({ label, v: ms.map(f), prev: f(pv), prevYa: ya ? f(ya) : null, fmt: $0, better: null, life: true }, x || {});
+    const sums = SPEND.map(([name, col, items]) => ({ name, col, items, f: val([].concat(...items.map(i => i[1]))) }));
+    const groups = sums.map(s => ({ name: '', rows: [R1(s.name, s.f, { bold: true, color: s.col })].concat(s.items.map(([l, ks]) => R1('<span style="padding-left:12px;">' + l + '</span>' + life(ks), val(ks)))) }));
+    if (g('labor_hours')(last)) groups[0].rows.splice(2, 0, R1('<span style="padding-left:12px;">hours billed</span>', g('labor_hours'), { sub: true, fmt: n0, life: false }));
+    groups.push({ name: '', rows: [R1('Total', tot, { bold: true })] });
+    // Lead: the total, then how each group moved, in dollars.
+    const base = ya || (all.indexOf(pv) >= 0 && pv >= from ? pv : null), now = tot(last), was = base ? tot(base) : null, mvd = base ? sums.map(s => [s.name, (s.f(last) || 0) - (s.f(base) || 0)]) : [];
+    const dp = was ? Math.round((now / was - 1) * 100) : 0, say = mvd.filter(x => Math.abs(x[1]) >= 1).map((x, i) => (i ? x[0].replace('Agent', 'agent') : x[0]) + (i ? ' ' : ' cost ') + '<b>$' + n0(Math.abs(x[1])) + ' ' + (x[1] > 0 ? 'more' : 'less') + '</b>');
+    const lead = CXP.lab(last) + ' spend was <b>' + $0(now) + '</b>' + (was ? ', ' + (dp ? (dp > 0 ? 'up ' : 'down ') + Math.abs(dp) + '% from ' : 'level with ') + $0(was) + ' in ' + CXP.lab(base) : '') + '.' + (say.length ? ' ' + say.join(', ').replace(/, (?=[^,]*$)/, ' and ') + '.' : '');
+    // Budget: months in view that have both a budget line and an actual, added up.
+    const BL = [['BPO labor', 'bpo_labor', ['cost_labor']], ['Agent bonuses', 'bpo_bonuses', ['cost_bonus']], ['FlipCX', 'flipcx', ['cost_flipcx']], ['Gorgias (AI, helpdesk, SMS)', 'gorgias', ['cost_gorgias_ai', 'cost_gorgias_helpdesk', 'cost_gorgias_sms']], ['Dialpad plan', 'dialpad', ['cost_dialpad_plan']], ['Dialpad call credits', 'dialpad_credits', ['cost_dialpad_credits']], ['PCI Pal', 'pcipal', ['cost_pcipal']]];
+    const bud = {}; (((feed.budget || {}).months) || []).forEach(b => { if (b.cc_total > 0) bud[b.month] = b; });
+    const bm = ms.filter(m => bud[m]), firstB = Object.keys(bud).sort()[0], part = ((mv[last] || {}).labor_coverage || '').match(/(\d+) days invoiced/);
+    let after = '';
+    if (bm.length) {
+      const c = 'padding:4px 10px;text-align:right;white-space:nowrap;border-top:1px solid #F0EBE2;', h = 'padding:3px 10px 5px;text-align:right;font:700 11px/1 Lato;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);';
+      const line = (l, a, b, bold) => { const d = a - b, over = d > 0, near = over && d <= b * 0.02, flat = Math.abs(d) < 1; return '<tr style="font-weight:' + (bold ? 700 : 400) + ';"><th scope="row" style="' + c + 'text-align:left;padding-left:4px;font-weight:inherit;">' + l + '</th><td style="' + c + '">' + $0(a) + '</td><td style="' + c + '">' + $0(b) + '</td><td style="' + c + 'font-weight:700;color:' + (flat ? 'var(--ink)' : !over ? G : near ? '#8C6A3F' : R) + ';">' + (flat ? 'on budget' : $0(Math.abs(d)) + (over ? ' over' : ' under')) + '</td></tr>'; };
+      const S = f => bm.reduce((a, m) => a + (f(m) || 0), 0);
+      after = '<div style="margin-top:7px;border-top:1px solid #DDD5C7;padding-top:8px;"><div style="font:700 11px/1 Lato;letter-spacing:.07em;text-transform:uppercase;color:var(--sage-deep);">Spend vs budget · ' + CXP.span(bm) + '</div>' +
+        (() => { const rows = BL.map(([l, k, ks]) => line(l, S(val(ks)), S(m => num((bud[m].lines || {})[k])))).concat([line('Total', S(tot), S(m => num(bud[m].cc_total)), true)]);
+          const tbl = rs => '<div style="overflow-x:auto;"><table data-spend-budget="" style="border-collapse:collapse;width:100%;font:400 13px/1.15 Lato;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:4px;"><thead><tr><th style="' + h + '"></th><th scope="col" style="' + h + '">Spent</th><th scope="col" style="' + h + '">Budget</th><th scope="col" style="' + h + '">Difference</th></tr></thead><tbody>' + rs.join('') + '</tbody></table></div>';
+          const two = window.innerWidth >= 1000, half = Math.ceil(rows.length / 2);   // side by side, so the pop-up fits on one screen
+          return two ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;">' + tbl(rows.slice(0, half)) + tbl(rows.slice(half)) + '</div>' : tbl(rows); })() + '</div>';
+    }
+    const both = ms.filter(m => g('cost_kustomer')(m) > 0 && g('cost_gorgias')(m) > 0);
+    open({ title: 'Where the money goes, by item', months: ms, lead, charts: '', groups, ya, after,
+      key: bm.length ? 'Budget colors: green = under, amber = within 2% over, red = more than 2% over' : 'Changes in cost are not graded',
+      note: 'BPO labor is what we paid Grupo NOA (after the 3% early-payment discount), without agent bonuses, split by service days; in-house salaries are not included.' + (ms.some(m => g('cost_dialpad_credits')(m) > 0) ? ' Dialpad calling credits are on record from Mar 24, 2026.' : '') + ' Annual and quarterly plans are spread across the days they cover.' +
+        (both.length ? ' ' + both.map(m => CXP.lab(m)).join(' and ') + (both.length > 1 ? ' carry' : ' carries') + ' both helpdesks: Gorgias billing began Aug 4 and Kustomer ran through Sep 30.' : '') +
+        (part ? ' ' + CXP.lab(last) + ' labor covers ' + part[1] + ' days invoiced so far.' : '') + (win[0] < from ? ' Starts ' + CXP.lab(from) + ', the first month with every cost on record.' : '') +
+        (!bm.length && firstB > last ? ' Spend vs budget by item appears here from ' + CXP.lab(firstB) + '.' : '') });
   };
 
   // d: { labels, basis, prevCalc, items: [{ month, rev, buckets: [{ key, name, v }] }] } built by the ROI page, so both use one cost split.
@@ -11697,7 +11750,7 @@ const cxDetail = (() => {
         { name: 'What the customer is worth', rows: [R1('90-day value per order', per90, $0, { bold: true }), R1('times the upfront order', mult, v => '×' + v.toFixed(2), { sub: true })] }],
       note: '– = not tracked that month: purchase and pre-purchase calls start Jun 2026, all call reasons Sep 2026, upsells Aug 2026, and 90-day value needs 90 days. Purchase = the caller asked to order, reorder, start a subscription, get a quote, check stock, buy wholesale or ask about a sale. Pre-purchase = product questions, promo codes, gift cards, points. Reached an agent = passed on minus callers who hung up first. Conversion counts every agent-connected call, not only purchase calls. 90-day value = everything the customer bought within 90 days of that first phone order.' });
   };
-  return { funnel, automation, revenue, sales, saves, cost, roi, change, realPts, realScore, cross, ymOf, prevYm, $0, n0 };
+  return { funnel, automation, revenue, sales, saves, cost, spend, roi, change, realPts, realScore, cross, ymOf, prevYm, $0, n0 };
 })();
 window.cxDetail = cxDetail;
 
